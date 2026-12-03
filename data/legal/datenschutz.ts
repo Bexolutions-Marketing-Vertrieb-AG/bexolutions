@@ -288,6 +288,18 @@ Hierdurch kann es zu Funktionseinschränkungen auf Internetseiten kommen, die Si
     <p>Weitere Informationen finden Sie in der Datenschutzerklärung des Anbieters unter <a href="https://legal.hubspot.com/de/privacy-policy" rel="noopener noreferrer" target="_blank">https://legal.hubspot.com/de/privacy-policy</a>.</p>
   </li>
   <li>
+    <h3 id="tracker-sortlist-radar">Sortlist Radar</h3>
+    <p>Zur Erkennung, welche Organisationen unsere Website besuchen, verwenden wir den Dienst Sortlist Radar der Sortlist SA, Av. Zénobe Gramme 29, 1300 Wavre, Belgien, Website: <a href="https://www.sortlist.com/" rel="noopener noreferrer" target="_blank">https://www.sortlist.com/</a>.</p>
+    <p>Beim Aufruf unserer Seiten wird ein Skript von collector.sortlist.com geladen und Daten an radar.sortlist.com übermittelt.
+    Bearbeitet werden insbesondere: IP-Adresse (daraus abgeleitet Land, Region und Ort), ein pseudonymes Besucherkennzeichen, technische Daten zu Browser, Betriebssystem und Gerät, Geräte- und Browser-Merkmale zur Geräteerkennung (Fingerprint), besuchte Seiten, Verweis-URL, Verweildauer sowie Interaktionen wie Klicks, Downloads und Formulareingaben (ohne Passwortfelder und ohne Felder, deren Name auf sensible Daten hinweist).
+    Soweit möglich, ordnet Sortlist den Besuch einer Organisation zu — nicht der einzelnen Person hinter dem Besuch.</p>
+    <p>Wir verwenden diese Angaben, um B2B-Interessenten zu erkennen und unsere Vertriebsarbeit auszurichten.
+    Rechtsgrundlage ist unser berechtigtes Interesse an der Identifikation von Unternehmensbesuchen (Art. 31 Abs. 1 DSG bzw. Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Sortlist bearbeitet die Daten als Auftragsbearbeiter gemäss seinem Data Processing Agreement.
+    Eine Übermittlung in Drittländer ausserhalb der EU/EWR ist möglich; Sortlist stützt sich dabei auf die im DPA genannten Garantien.</p>
+    <p>Weitere Informationen finden Sie in der Datenschutzerklärung des Anbieters unter <a href="https://www.sortlist.com/privacy" rel="noopener noreferrer" target="_blank">https://www.sortlist.com/privacy</a> und im Data Processing Agreement unter <a href="https://www.sortlist.com/dpa" rel="noopener noreferrer" target="_blank">https://www.sortlist.com/dpa</a>.</p>
+  </li>
+  <li>
     <h3 id="tracker-legally-ok">Legally ok</h3>
     <p>Wir verwenden auf unserer Seite den Dienst Legally ok des Unternehmens Legally ok GmbH, Schochenmühlestrasse 6, 6340 Baar, Schweiz, E-Mail: <a href="mailto:hello@legally-ok.com" rel="noopener noreferrer" target="_blank">hello@legally-ok.com</a>, Website: <a href="https://www.legally-ok.com/" rel="noopener noreferrer" target="_blank">https://www.legally-ok.com/</a>.
     Die Bearbeitung erfolgt ausschliesslich in der Schweiz gemäss dort geltender Datenschutzgesetzgebung.
@@ -399,6 +411,15 @@ Details sind in der folgenden Tabelle aufgeführt:</p>
       <td data-header="Speicherdauer">400 Tage</td>
       <td data-header="Typ">Marketing</td>
     </tr>
+    <tr>
+      <td data-header="Cookie-Name">Sortlist Radar (Local Storage / Geräte-Fingerprint)</td>
+      <td data-header="Server">collector.sortlist.com / radar.sortlist.com</td>
+      <td data-header="Anbieter">Sortlist SA</td>
+      <td data-header="Zweck">Speichert bzw. liest Kennungen und Geräte-Merkmale, um Sitzungen, Klicks, Downloads und Formularinteraktionen zu erfassen und den Besuch einer Organisation zuzuordnen.</td>
+      <td data-header="Rechtsgrundlage">Berechtigtes Interesse</td>
+      <td data-header="Speicherdauer">bis zur Löschung der Browser-Daten</td>
+      <td data-header="Typ">Analyse</td>
+    </tr>
   </tbody>
 </table>
 <p>Sofern Cookies auf Basis Ihrer Einwilligung gesetzt wurden, können Sie Ihre Einwilligung jederzeit in den Cookie-Einstellungen des Cookie-Banners widerrufen.
@@ -502,5 +523,5 @@ Unabhängig davon steht Ihnen gem. Art. 77 Abs. 1 DSGVO die Möglichkeit zur Ver
 Das Beschwerderecht gem. Art. 77 DSGVO steht Ihnen in dem EU-Mitgliedstaat Ihres Aufenthaltsortes, Ihres Arbeitsplatzes und/oder des Ortes des vermeintlichen Verstosses zu, d.h. Sie können die Aufsichtsbehörde, an die Sie sich wenden, aus den oben genannten Orten wählen.
 Die Aufsichtsbehörde, bei der die Beschwerde eingereicht wurde, unterrichtet Sie dann über den Stand und die Ergebnisse Ihrer Eingabe, einschliesslich der Möglichkeit eines gerichtlichen Rechtsbehelfs gem. Art. 78 DSGVO.</p>
 
-<p><strong>Stand: November 2026</strong></p>
+<p><strong>Stand: Dezember 2026</strong></p>
 `.trim()

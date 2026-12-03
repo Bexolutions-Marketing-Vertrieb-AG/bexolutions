@@ -123,10 +123,11 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      script: gtmId
-        ? [
-            {
-              innerHTML: `
+      script: [
+        ...(gtmId
+          ? [
+              {
+                innerHTML: `
               (function () {
                 window.dataLayer = window.dataLayer || [];
                 window.gtag = function gtag(){dataLayer.push(arguments);}
@@ -138,18 +139,36 @@ export default defineNuxtConfig({
                 });
               })()
             `,
-            },
-            {
-              innerHTML: `
+              },
+              {
+                innerHTML: `
                 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
                 })(window,document,'script','dataLayer','${gtmId}');
             `,
-            },
-          ]
-        : [],
+              },
+            ]
+          : []),
+        // Sortlist Radar — B2B company identification on website visits.
+        {
+          innerHTML: `
+  !function(e){"use strict";var a=e&&e.namespace;if(a&&e.profileId&&e.cdn){var r=window[a];if(r&&Array.isArray(r)||(r=window[a]=[]),!r.initialized&&!r._loaded)if(r._loaded)console&&console.warn("[Radar] Duplicate initialization attempted");else{r._loaded=!0;["track","page","identify","group","alias","ready","debug","on","off","once","trackClick","trackSubmit","trackLink","trackForm","pageview","screen","reset","register","setAnonymousId","addSourceMiddleware","addIntegrationMiddleware","addDestinationMiddleware"].forEach((function(e){var i;r[e]=(i=e,function(){var e=window[a];if(e.initialized)return e[i].apply(e,arguments);var r=[].slice.call(arguments);return r.unshift(i),e.push(r),e})})),r.bootstrap=function(){var a=document.createElement("script");a.async=!0,a.type="text/javascript",a.id="__radar__",a.dataset.settings=JSON.stringify(e),a.src="https://"+e.cdn+"/releases/latest/radar.min.js";var r=document.scripts[0];r.parentNode.insertBefore(a,r)},r.bootstrap()}}else"undefined"!=typeof console&&console.error("[Radar] Configuration incomplete")}({
+    "cdn": "collector.sortlist.com",
+    "apiEndpoint": "radar.sortlist.com",
+    "profileId": "roveD6N6IvY",
+    "namespace": "SortlistRadar",
+    features: {
+      sessionTracking: true,
+      formTracking: true,
+      clickTracking: true,
+      downloadTracking: true,
+    },
+  });
+            `,
+        },
+      ],
     },
   },
 } as NuxtConfig)

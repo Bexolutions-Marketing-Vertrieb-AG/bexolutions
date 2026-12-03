@@ -23,6 +23,7 @@ const trackingSections = [
   "Google Ads: Conversion-Tracking und Remarketing",
   "Calendly (Terminbuchung)",
   "HubSpot (Kundenverwaltung)",
+  "Sortlist Radar",
 ]
 
 const removedSections = [
@@ -44,6 +45,7 @@ const allCookies = [
   "_ga_5XRHHZKTTY",
   "_gcl_au",
   "IDE",
+  "Sortlist Radar (Local Storage / Geräte-Fingerprint)",
 ]
 
 async function expectCookieTable(page: Page, scope: string) {
@@ -84,7 +86,7 @@ for (const layout of layouts) {
       }
 
       await expectCookieTable(page, layout.scope)
-      await expect(content.getByText("Stand: November 2026")).toBeVisible()
+      await expect(content.getByText("Stand: Dezember 2026")).toBeVisible()
     })
 
     test("Datenschutz links to the cookie settings page", async ({ page }) => {

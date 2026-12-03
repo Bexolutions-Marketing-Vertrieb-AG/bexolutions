@@ -120,6 +120,15 @@ export const cookieEinstellungenHtml = `
       <td data-header="Speicherdauer">400 Tage</td>
       <td data-header="Typ">Marketing</td>
     </tr>
+    <tr>
+      <td data-header="Cookie-Name">Sortlist Radar (Local Storage / Geräte-Fingerprint)</td>
+      <td data-header="Server">collector.sortlist.com / radar.sortlist.com</td>
+      <td data-header="Anbieter">Sortlist SA</td>
+      <td data-header="Zweck">Speichert bzw. liest Kennungen und Geräte-Merkmale, um Sitzungen, Klicks, Downloads und Formularinteraktionen zu erfassen und den Besuch einer Organisation zuzuordnen.</td>
+      <td data-header="Rechtsgrundlage">Berechtigtes Interesse</td>
+      <td data-header="Speicherdauer">bis zur Löschung der Browser-Daten</td>
+      <td data-header="Typ">Analyse</td>
+    </tr>
   </tbody>
 </table>
 

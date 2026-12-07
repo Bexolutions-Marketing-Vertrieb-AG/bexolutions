@@ -310,26 +310,6 @@
       a: "Schwerpunkt: Schweizer KMU in der Deutschschweiz — Treuhand/Steuerberatung, Gastronomie/Hotellerie, Gesundheit/Medizin sowie lokale Dienstleister. Für etablierte KMU, die systematisch wachsen wollen.",
     },
   ]
-
-  useHead({
-    script: [
-      {
-        type: "application/ld+json",
-        innerHTML: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.a,
-            },
-          })),
-        }),
-      },
-    ],
-  })
 </script>
 
 <template>

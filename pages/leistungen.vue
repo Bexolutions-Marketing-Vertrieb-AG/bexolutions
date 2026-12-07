@@ -230,26 +230,6 @@
     },
   ]
 
-  useHead({
-    script: [
-      {
-        type: "application/ld+json",
-        innerHTML: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.a,
-            },
-          })),
-        }),
-      },
-    ],
-  })
-
   const FAQ_SECTION_TOP = 7139
   const FAQ_LIST_TOP = 206
   const GAP_AFTER_FAQ = 134

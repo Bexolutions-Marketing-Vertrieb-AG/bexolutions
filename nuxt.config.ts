@@ -73,34 +73,20 @@ export default defineNuxtConfig({
         process.env.NUXT_PUBLIC_PREFERRED_SOURCE_ENABLED !== "false",
     },
   },
+  routeRules: {
+    "/**": {
+      headers: {
+        "X-Robots-Tag": "index,follow",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-XSS-Protection": "1; mode=block",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      },
+    },
+  },
   nitro: {
     compressPublicAssets: true,
-    headers: [
-      {
-        key: "X-Robots-Tag",
-        value: "index,follow",
-      },
-      {
-        key: "X-Content-Type-Options",
-        value: "nosniff",
-      },
-      {
-        key: "X-Frame-Options",
-        value: "DENY",
-      },
-      {
-        key: "X-XSS-Protection",
-        value: "1; mode=block",
-      },
-      {
-        key: "Referrer-Policy",
-        value: "strict-origin-when-cross-origin",
-      },
-      {
-        key: "Permissions-Policy",
-        value: "camera=(), microphone=(), geolocation=()",
-      },
-    ],
   },
   typescript: {
     tsConfig: {

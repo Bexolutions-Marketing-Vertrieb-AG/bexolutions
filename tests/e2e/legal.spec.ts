@@ -104,5 +104,15 @@ for (const layout of layouts) {
       await page.goto("/cookie-einstellungen")
       await expectCookieTable(page, layout.scope)
     })
+
+    test("Cookie-Einstellungen is noindex for search engines", async ({
+      page,
+    }) => {
+      await page.goto("/cookie-einstellungen")
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /noindex,\s*nofollow/i,
+      )
+    })
   })
 }

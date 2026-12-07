@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useSeoMeta } from "#app"
   import { definePageMeta, useHead } from "#imports"
   import LegalPage from "~/components/bexo/LegalPage.vue"
   import { useMarketingPageSeo } from "~/composables/useMarketingPageSeo"
@@ -12,6 +13,10 @@
   useHead({
     title: "Cookie-Einstellungen — Bexolutions",
     htmlAttrs: { lang: "de-CH" },
+  })
+
+  useSeoMeta({
+    robots: "noindex, nofollow",
   })
 
   useMarketingPageSeo({

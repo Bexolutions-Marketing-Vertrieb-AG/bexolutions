@@ -1,6 +1,16 @@
 import { expect, test } from "@playwright/test"
 
 test.describe("Homepage smoke", () => {
+  test("has visible FAQ content without FAQPage JSON-LD", async ({ page }) => {
+    await page.goto("/")
+    const html = await page.content()
+    expect(html).not.toContain("FAQPage")
+    await expect(page.getByText("Was macht Bexolutions genau?")).toBeVisible()
+    await expect(
+      page.getByText(/das komplette Marketingsystem für Ihr KMU/),
+    ).toBeVisible()
+  })
+
   test("renders the Bexolutions home at / and toggles the FAQ", async ({
     page,
   }) => {
@@ -43,6 +53,7 @@ test.describe("Homepage smoke", () => {
     expect(sitemapBody).toContain("<urlset")
     expect(sitemapBody).toContain("<loc>")
     expect(sitemapBody).toContain("/wissen")
+    expect(sitemapBody).not.toContain("cookie-einstellungen")
 
     const llmsResponse = await request.get("/llms.txt")
     expect(llmsResponse.ok()).toBeTruthy()

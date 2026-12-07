@@ -19,7 +19,11 @@ export default defineNuxtConfig({
   },
   telemetry: false,
   modules: ["@nuxtjs/tailwindcss", "@nuxt/image", "@nuxtjs/i18n"],
-  css: ["~/assets/css/style.css", "~/assets/css/bexo.css"],
+  css: [
+    "~/assets/css/fonts.css",
+    "~/assets/css/style.css",
+    "~/assets/css/bexo.css",
+  ],
   postcss: {
     plugins: {
       tailwindcss: {},

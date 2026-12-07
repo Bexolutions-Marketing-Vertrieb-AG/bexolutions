@@ -126,16 +126,6 @@
   <!--eslint-disable vue/no-multiple-template-root-->
   <Head>
     <Link rel="icon" href="/favicon.png" type="image/png" />
-    <Link rel="preconnect" href="https://fonts.googleapis.com" />
-    <Link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin="anonymous"
-    />
-    <Link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Jost:wght@400;500&family=Manrope:wght@400;500&display=swap"
-    />
   </Head>
 
   <!-- Google Tag Manager (noscript) -->

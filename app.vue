@@ -4,6 +4,8 @@
 
   const { locale } = useI18n()
   const config = useRuntimeConfig()
+  const siteBaseUrl = String(config.public.siteUrl).replace(/\/$/, "")
+  const organizationSchemaLogoUrl = `${siteBaseUrl}/images/startseite/logo-mark.png`
 
   useHead({
     titleTemplate: (x) => {
@@ -83,7 +85,9 @@
               url: config.public.siteUrl,
               logo: {
                 "@type": "ImageObject",
-                url: config.public.organizationLogo,
+                url: organizationSchemaLogoUrl,
+                width: 320,
+                height: 321,
               },
               telephone: "+41628972244",
               email: "info@bexolutions.ch",
@@ -98,7 +102,6 @@
               sameAs: [
                 "https://www.linkedin.com/company/bexolutions/",
                 "https://www.facebook.com/bexolutions/",
-                "https://www.instagram.com/balaram_entdeckt/",
               ],
             },
             {

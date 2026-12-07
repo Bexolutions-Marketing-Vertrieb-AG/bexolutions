@@ -59,6 +59,17 @@ test.describe("Business details (NAP)", () => {
     expect(org?.address?.postalCode).toBe("5502")
     expect(org?.address?.addressLocality).toBe("Hunzenschwil")
     expect(org?.aggregateRating).toBeUndefined()
+    expect(org?.logo?.url).toMatch(/^https?:\/\//)
+    expect(org?.logo?.url).toContain("/images/startseite/logo-mark.png")
+    expect(org?.logo?.width).toBeGreaterThanOrEqual(112)
+    expect(org?.logo?.height).toBeGreaterThanOrEqual(112)
+    expect(org?.sameAs).toEqual([
+      "https://www.linkedin.com/company/bexolutions/",
+      "https://www.facebook.com/bexolutions/",
+    ])
+    expect(org?.sameAs).not.toContain(
+      "https://www.instagram.com/balaram_entdeckt/",
+    )
   })
 
   test("homepage JSON-LD has no self-serving aggregate rating", async ({

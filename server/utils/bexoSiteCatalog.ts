@@ -155,14 +155,6 @@ export const BEXO_STATIC_PAGES: BexoStaticPage[] = [
     changefreq: "yearly",
     priority: 0.3,
   },
-  {
-    path: "/cookie-einstellungen",
-    title: "Cookie-Einstellungen",
-    summary: "Informationen und Einstellungen zu Cookies auf dieser Website.",
-    kind: "optional",
-    changefreq: "yearly",
-    priority: 0.2,
-  },
 ]
 
 export function normalizeBaseUrl(siteUrl: string) {

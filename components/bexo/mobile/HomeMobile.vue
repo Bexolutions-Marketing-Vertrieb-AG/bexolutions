@@ -147,7 +147,19 @@
         poster-alt="Bexolutions Marketing Agentur Hunzenschwil Aargau"
         class="sm:aspect-video aspect-[4/5] w-full"
       />
-      <div class="absolute inset-0 bg-black/40"></div>
+      <div
+        class="absolute inset-0"
+        aria-hidden="true"
+        style="
+          background:
+            linear-gradient(
+              to top right,
+              rgba(14, 33, 56, 0.7),
+              transparent 60%
+            ),
+            rgba(0, 0, 0, 0.4);
+        "
+      ></div>
       <div class="absolute inset-0 flex flex-col justify-end p-6">
         <h1 class="text-3xl font-semibold leading-tight text-white">
           Better Marketing Systems.

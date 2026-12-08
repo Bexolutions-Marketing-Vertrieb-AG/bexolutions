@@ -310,26 +310,6 @@
       a: "Schwerpunkt: Schweizer KMU in der Deutschschweiz — Treuhand/Steuerberatung, Gastronomie/Hotellerie, Gesundheit/Medizin sowie lokale Dienstleister. Für etablierte KMU, die systematisch wachsen wollen.",
     },
   ]
-
-  useHead({
-    script: [
-      {
-        type: "application/ld+json",
-        innerHTML: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.a,
-            },
-          })),
-        }),
-      },
-    ],
-  })
 </script>
 
 <template>
@@ -351,7 +331,19 @@
             poster-alt="Bexolutions Marketing Agentur Hunzenschwil Aargau"
             class="absolute inset-0 h-full w-full"
           />
-          <div class="absolute inset-0 bg-black/40"></div>
+          <div
+            class="absolute inset-0"
+            aria-hidden="true"
+            style="
+              background:
+                linear-gradient(
+                  to top right,
+                  rgba(14, 33, 56, 0.7),
+                  transparent 60%
+                ),
+                rgba(0, 0, 0, 0.4);
+            "
+          ></div>
 
           <!-- logo mark -->
           <a href="/" aria-label="Bexolutions Startseite">

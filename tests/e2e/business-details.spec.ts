@@ -58,6 +58,36 @@ test.describe("Business details (NAP)", () => {
     expect(org?.address?.streetAddress).toBe("Fabrikweg 1a")
     expect(org?.address?.postalCode).toBe("5502")
     expect(org?.address?.addressLocality).toBe("Hunzenschwil")
+    expect(org?.aggregateRating).toBeUndefined()
+    expect(org?.logo?.url).toMatch(/^https?:\/\//)
+    expect(org?.logo?.url).toContain("/images/startseite/logo-mark.png")
+    expect(org?.logo?.width).toBeGreaterThanOrEqual(112)
+    expect(org?.logo?.height).toBeGreaterThanOrEqual(112)
+    expect(org?.sameAs).toEqual([
+      "https://www.linkedin.com/company/bexolutions/",
+      "https://www.facebook.com/bexolutions/",
+    ])
+    expect(org?.sameAs).not.toContain(
+      "https://www.instagram.com/balaram_entdeckt/",
+    )
+  })
+
+  test("homepage JSON-LD has no self-serving aggregate rating", async ({
+    page,
+  }) => {
+    await page.goto("/")
+    const html = await page.content()
+    expect(html).not.toContain("aggregateRating")
+    expect(html).not.toContain("ratingValue")
+
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents()
+    const org = blocks
+      .map((b) => JSON.parse(b))
+      .flatMap((d) => d["@graph"] ?? [d])
+      .find((n) => n["@type"] === "Organization")
+    expect(org?.aggregateRating).toBeUndefined()
   })
 
   test("footer and contact page show the phone number", async ({ page }) => {

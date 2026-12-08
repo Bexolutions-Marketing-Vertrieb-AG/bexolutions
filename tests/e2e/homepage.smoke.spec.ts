@@ -1,25 +1,45 @@
 import { expect, test } from "@playwright/test"
 
 test.describe("Homepage smoke", () => {
+  test("has visible FAQ content without FAQPage JSON-LD", async ({ page }) => {
+    await page.goto("/")
+    const html = await page.content()
+    expect(html).not.toContain("FAQPage")
+    // Scope to desktop canvas: mobile + desktop FAQ markup both stay in the DOM.
+    const desktop = page.locator(".bexo-canvas-wrap")
+    await expect(
+      desktop.getByText("Was macht Bexolutions genau?"),
+    ).toBeVisible()
+    await expect(
+      desktop.getByText(/Bexolutions entwickelt das komplette Marketingsystem/),
+    ).toBeVisible()
+  })
+
   test("renders the Bexolutions home at / and toggles the FAQ", async ({
     page,
   }) => {
     await page.goto("/")
+    const desktop = page.locator(".bexo-canvas-wrap")
 
     // Hero of the Bexolutions design
-    await expect(page.getByText("Better Marketing Systems.")).toBeVisible()
-    await expect(page.getByAltText("BEXOLUTIONS").first()).toBeVisible()
+    await expect(desktop.getByText("Better Marketing Systems.")).toBeVisible()
+    // Wordmark may sit below the fold in the fixed desktop canvas.
+    await expect(
+      desktop.getByRole("img", { name: "BEXOLUTIONS", exact: true }).first(),
+    ).toBeAttached()
 
-    const faqHeading = page.getByRole("heading", {
+    const faqHeading = desktop.getByRole("heading", {
       name: /Was KMU-Inhaber uns am häufigsten fragen\./,
     })
     await expect(faqHeading).toBeVisible()
 
     // FAQ native <details> accordion: open by default, clicking the summary collapses it
-    const firstFaq = page.locator("details.faq-item").first()
+    const firstFaq = desktop.locator("details.faq-item").first()
     await expect(firstFaq).toHaveAttribute("open", "")
     await expect(
-      page.getByText(/das komplette Marketingsystem für Ihr KMU/),
+      firstFaq.getByText(
+        /Bexolutions entwickelt das komplette Marketingsystem/,
+      ),
     ).toBeVisible()
 
     await firstFaq.locator("summary").click()
@@ -43,6 +63,7 @@ test.describe("Homepage smoke", () => {
     expect(sitemapBody).toContain("<urlset")
     expect(sitemapBody).toContain("<loc>")
     expect(sitemapBody).toContain("/wissen")
+    expect(sitemapBody).not.toContain("cookie-einstellungen")
 
     const llmsResponse = await request.get("/llms.txt")
     expect(llmsResponse.ok()).toBeTruthy()

@@ -37,11 +37,11 @@
 <template>
   <div class="box-border w-full min-w-0 max-w-full overflow-x-clip">
     <BexoSection compact-top>
-      <h1
+      <h2
         class="break-words text-[1.65rem] font-semibold leading-tight text-black sm:text-2xl"
       >
         {{ blog.title.replace(/:\s*$/, "") }}
-      </h1>
+      </h2>
       <p
         v-if="blog.subtitle"
         class="mt-2 break-words text-base font-medium leading-snug text-[#0e2138] sm:text-lg"

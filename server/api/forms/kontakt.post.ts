@@ -6,6 +6,10 @@ import {
   buildKontaktEmailHtml,
   cleanAttribution,
 } from "~/server/utils/kontaktEmail"
+import {
+  buildStorageFailureEmailHtml,
+  storeKontaktSubmission,
+} from "~/server/utils/formSubmissionStore"
 import { sendFormEmail } from "~/server/utils/sendEmail"
 import type { IKontaktForm } from "~/types/dto/IKontaktForm"
 
@@ -25,10 +29,34 @@ export default defineEventHandler(async (event) => {
   })
 
   await sendToHubspot(event, form)
-  await saveContact(form)
+  await storeKontaktSubmission({
+    execute: orbitypeExecute(),
+    form,
+    notifyFailure: async ({ message, payload }) => {
+      await sendFormEmail(event, {
+        subject: "Orbitype: Kontaktanfrage nicht gespeichert",
+        html: buildStorageFailureEmailHtml(message, payload),
+        replyTo: form.email,
+      })
+    },
+  })
 
   return { ok: true }
 })
+
+function orbitypeExecute() {
+  const url = import.meta.env.ORBITYPE_API_SQL_URL
+  const key = import.meta.env.ORBITYPE_API_SQL_KEY
+  if (!url || !key) return null
+
+  return async (sql: string, bindings: Record<string, string>) => {
+    await $fetch(url, {
+      method: "POST",
+      headers: { "X-API-KEY": key },
+      body: { sql, bindings },
+    })
+  }
+}
 
 async function sendToHubspot(event: H3Event, form: IKontaktForm) {
   const config = useRuntimeConfig(event)
@@ -72,35 +100,5 @@ function validateKontaktForm(body: Partial<IKontaktForm>) {
       statusCode: 400,
       statusMessage: "Nachricht ist erforderlich",
     })
-  }
-}
-
-async function saveContact(form: IKontaktForm) {
-  if (
-    !import.meta.env.ORBITYPE_API_SQL_URL ||
-    !import.meta.env.ORBITYPE_API_SQL_KEY
-  ) {
-    return
-  }
-
-  const bindings = {
-    first_name: form.firstName.trim(),
-    last_name: form.lastName.trim(),
-    email: form.email.trim(),
-    phone: form.phone.trim() || "",
-  }
-
-  const sql =
-    "INSERT INTO contacts (first_name, last_name, email, phone)" +
-    " VALUES (:first_name, :last_name, :email, :phone) RETURNING *"
-
-  try {
-    await $fetch(import.meta.env.ORBITYPE_API_SQL_URL, {
-      method: "POST",
-      headers: { "X-API-KEY": import.meta.env.ORBITYPE_API_SQL_KEY },
-      body: { sql, bindings },
-    })
-  } catch {
-    // Email was sent; DB persistence is best-effort.
   }
 }

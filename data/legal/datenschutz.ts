@@ -77,6 +77,8 @@ Nachfolgend erklären wir, was mit diesen Daten geschieht:</p>
   <li>
     <h4>Zweck der Datenbearbeitung</h4>
     <p>Die über unser Kontaktformular bzw. über unsere Kontaktformulare aufgenommenen Daten werden wir nur für die Bearbeitung der konkreten Kontaktanfrage verwenden, die durch das Kontaktformular eingeht.
+    Die Angaben speichern wir zusätzlich in unserer Orbitype-Datenbank, damit wir Anfragen nachvollziehen und für einen gewählten Zeitraum auswerten können.
+    Diese Einträge sind nicht über die Website abrufbar: es gibt keine öffentliche Seite und keine öffentliche Schnittstelle zum Lesen oder Exportieren der Anfragen.
     Bitte beachten Sie, dass wir zur Erfüllung ihrer Kontaktanfrage Ihnen unter Umständen auch E-Mails an die angegebene Adresse senden können.
     Dies hat den Zweck, dass Sie von uns eine Bestätigung erhalten können, dass Ihre Anfrage an uns korrekt weitergeleitet wurde.
     Der Versand dieser Bestätigungs-E-Mail ist jedoch für uns nicht verpflichtend und dient nur Ihrer Information.</p>
@@ -286,6 +288,13 @@ Hierdurch kann es zu Funktionseinschränkungen auf Internetseiten kommen, die Si
     Ein Zugriff durch die HubSpot, Inc. oder weitere Unterauftragsbearbeiter in den USA ist dennoch möglich. HubSpot, Inc. ist unter dem EU-US Data Privacy Framework und dem Swiss-US Data Privacy Framework zertifiziert; die Zertifizierung können Sie unter <a href="https://www.dataprivacyframework.gov/list" rel="noopener noreferrer" target="_blank">https://www.dataprivacyframework.gov/list</a> abrufen.
     HubSpot bearbeitet die Daten als Auftragsbearbeiter gemäss seinem Data Processing Agreement, das Bestandteil der Kundenbedingungen ist.</p>
     <p>Weitere Informationen finden Sie in der Datenschutzerklärung des Anbieters unter <a href="https://legal.hubspot.com/de/privacy-policy" rel="noopener noreferrer" target="_blank">https://legal.hubspot.com/de/privacy-policy</a>.</p>
+  </li>
+  <li>
+    <h3 id="tracker-orbitype-forms">Orbitype (Formularspeicherung)</h3>
+    <p>Die Angaben aus dem Kontaktformular speichern wir in unserer Orbitype-Datenbank (PostgreSQL). Gespeichert werden Anrede, Name, E-Mail-Adresse, Telefonnummer, Unternehmen, Thema, Nachricht und die Herkunft des Besuchs.</p>
+    <p>Wir verwenden diese Einträge, um Anfragen zu bearbeiten und auf Anfrage einen Bericht für einen bestimmten Zeitraum zu erstellen. Die Zahlen entstehen beim Abruf des Berichts aus den gespeicherten Zeilen. Es gibt keinen automatischen monatlichen Lauf.</p>
+    <p>Die gespeicherten Anfragen sind nicht öffentlich. Die Website zeigt sie nicht an und bietet keine Schnittstelle, über die Besucherinnen und Besucher sie lesen oder exportieren können. Zugriff haben nur Personen mit der Orbitype-Datenbank dieses Auftritts.</p>
+    <p>Rechtsgrundlage ist die Durchführung vorvertraglicher Massnahmen auf Ihre Anfrage (Art. 31 Abs. 2 lit. a DSG bzw. Art. 6 Abs. 1 lit. b DSGVO).</p>
   </li>
   <li>
     <h3 id="tracker-sortlist-radar">Sortlist Radar</h3>

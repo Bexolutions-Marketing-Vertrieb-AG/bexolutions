@@ -23,6 +23,7 @@ const trackingSections = [
   "Google Ads: Conversion-Tracking und Remarketing",
   "Calendly (Terminbuchung)",
   "HubSpot (Kundenverwaltung)",
+  "Orbitype (Formularspeicherung)",
   "Sortlist Radar",
 ]
 

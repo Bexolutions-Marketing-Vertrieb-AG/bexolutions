@@ -131,6 +131,15 @@ export const BEXO_STATIC_PAGES: BexoStaticPage[] = [
     priority: 0.8,
   },
   {
+    path: "/google-sichtbarkeit-check",
+    title: "Google-Sichtbarkeit-Check",
+    summary:
+      "Gratis-Check: Wird Ihre Firma im Kartenpaket, in Google Maps und in den Suchergebnissen gefunden?",
+    kind: "primary",
+    changefreq: "monthly",
+    priority: 0.8,
+  },
+  {
     path: "/kontakt",
     title: "Kontakt",
     summary:

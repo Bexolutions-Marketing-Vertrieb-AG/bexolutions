@@ -34,6 +34,7 @@
     title: TITLE,
     description:
       "Wird Ihre Firma bei Google gefunden? Der Gratis-Check zeigt, ob Sie im Kartenpaket, in Google Maps und in den Suchergebnissen erscheinen.",
+    ogImage: "/images/google-sichtbarkeit-check/og.jpg",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Gratis-Check", path: "/google-sichtbarkeit-check" },

@@ -13,6 +13,10 @@ test.describe("Google Sichtbarkeit Check landing", () => {
     await expect(canvas.locator("h1")).toContainText(
       "Wird Ihre Firma bei Google gefunden?",
     )
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /\/images\/google-sichtbarkeit-check\/og\.jpg$/,
+    )
     await expect(canvas.getByText("Musterfirma AG")).toBeVisible()
 
     const cta = canvas.getByRole("link", { name: "Gratis-Check starten" })

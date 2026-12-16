@@ -11,6 +11,7 @@ export type TMarketingPageSeoInput = {
   title: string
   description: string
   ogTitle?: string
+  ogImage?: string
   breadcrumbs?: TMarketingBreadcrumb[]
 }
 
@@ -37,7 +38,10 @@ export function useMarketingPageSeo(input: TMarketingPageSeoInput): void {
   const baseUrl = normalizeBaseUrl(String(config.public.siteUrl))
   const path = normalizePath(input.path)
   const canonicalUrl = path === "/" ? `${baseUrl}/` : `${baseUrl}${path}`
-  const ogImage = `${baseUrl}/og-bexolutions.jpg`
+  const ogImagePath = input.ogImage ?? "/og-bexolutions.jpg"
+  const ogImage = ogImagePath.startsWith("http")
+    ? ogImagePath
+    : `${baseUrl}${ogImagePath.startsWith("/") ? ogImagePath : `/${ogImagePath}`}`
   const ogTitle = input.ogTitle ?? input.title
 
   useSeoMeta({

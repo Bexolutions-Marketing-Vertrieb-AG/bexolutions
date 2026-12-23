@@ -6,7 +6,8 @@ export default {
   readTime: "8 Min. Lesezeit",
   date: "Juli 2026",
   datePublished: "2026-07-15",
-  title: "Wie Zofingen Treuhand AG auf 1'704 organische Besucher pro Monat kam",
+  title:
+    "Wie Zofingen Treuhand AG auf 5'394 organische Sitzungen in sechs Monaten kam",
   subtitle:
     "Fallstudie: Von 0 Sichtbarkeit zu +200 % Klicks und 12 Top-Rankings in 16 Monaten",
   tagline:
@@ -17,7 +18,7 @@ export default {
     "/audio/blog/zofingen-treuhand-seo-fallstudie-organische-besucher.m4a",
   tldr: {
     title: "TL;DR — Die Resultate auf einen Blick",
-    body: "+200 % mehr Klicks pro Monat. +302 % mehr Impressionen bei Google. 1’704 organische Besucher/Monat. 60 % Engagement-Rate. 12 Keywords in den Top 10. Nach 16 Monaten war eine Teamvergrösserung nötig — weil die zusätzlichen Mandate anders nicht mehr zu bewältigen waren.",
+    body: "+200 % mehr Klicks pro Monat. +302 % mehr Impressionen bei Google. 5’394 organische Sitzungen von Februar bis Juli 2026. 60 % Engagement-Rate. 12 Keywords in den Top 10. Nach 16 Monaten war eine Teamvergrösserung nötig — weil die zusätzlichen Mandate anders nicht mehr zu bewältigen waren.",
   },
   author: {
     name: "Balaram Furrer",
@@ -70,7 +71,7 @@ export default {
   ],
   seo: {
     description:
-      "Case Study: Wie Zofingen Treuhand AG in 16 Monaten 1’704 organische Besucher/Monat, 12 Top-Rankings und Teamwachstum durch SEO erreichte.",
+      "Case Study: 5’394 organische Sitzungen von Februar bis Juli 2026, 12 Top-Rankings und Teamwachstum durch SEO bei Zofingen Treuhand AG.",
     ogImage:
       "/images/blog/zofingen-treuhand-seo-fallstudie-organische-besucher/hero.jpg",
   },
@@ -117,7 +118,7 @@ export default {
     {
       type: "image",
       src: "/images/blog/zofingen-treuhand-seo-fallstudie-organische-besucher/infographic.jpg",
-      alt: "Fallstudie Zofingen Treuhand AG: Organisches SEO-Wachstum von 0 auf 1’704 Besucher",
+      alt: "Fallstudie Zofingen Treuhand AG: 5’394 organische Sitzungen von Februar bis Juli 2026",
       caption:
         "Fallstudie: Organisches SEO-Wachstum bei Zofingen Treuhand AG über 16 Monate.",
     },
@@ -198,12 +199,17 @@ export default {
     },
     {
       type: "table",
-      headers: ["Kanal", "Sitzungen/Monat", "Engagement-Rate", "Verweildauer"],
+      headers: ["Kanal", "Sitzungen", "Engagement-Rate", "Verweildauer"],
       rows: [
-        ["Organische Suche (SEO)", "1’704", "60 %", "71 Sekunden"],
-        ["Direkt (Markenbekanntheit)", "609", "31 %", "wachsend"],
-        ["Referral (Empfehlungen)", "60", "50 %", "88 Sekunden"],
-        ["Organische Social Media", "24", "—", "Ausbau laufend"],
+        [
+          "Organische Suche (SEO)",
+          "5’394 (Feb. bis Juli 2026)",
+          "60 %",
+          "71 Sekunden",
+        ],
+        ["Direkt (Markenbekanntheit)", "609 pro Monat", "31 %", "wachsend"],
+        ["Referral (Empfehlungen)", "60 pro Monat", "50 %", "88 Sekunden"],
+        ["Organische Social Media", "24 pro Monat", "—", "Ausbau laufend"],
       ],
     },
     {
@@ -312,7 +318,7 @@ export default {
     },
     {
       type: "richText",
-      html: '<p>+200 % mehr Klicks. +302 % mehr Impressionen. 1’704 organische Besucher pro Monat. 12 Keywords in den Top 10. Und: eine Teamvergrösserung als direkte Konsequenz.</p><p>Zofingen Treuhand AG hat bewiesen, dass SEO für Treuhandkanzleien in der Deutschschweiz funktioniert — ohne Werbebudget, mit einer klaren Nischen-Content-Strategie und konsequenter Umsetzung über 16 Monate.</p><p><strong>Ähnliche Resultate für Ihr Treuhandbüro?</strong><br>Diese Fallstudie ist kein Einzelfall — es ist eine Methode. Dieselbe Methode, die wir für Treuhandbüros in der Deutschschweiz systematisch anwenden. In einem kostenlosen Erstgespräch analysieren wir Ihre aktuelle Google-Sichtbarkeit und zeigen Ihnen, welches Potenzial für Ihre Kanzlei realistisch ist.</p><p><a href="https://calendly.com/bexolutions/discovery-call">Kostenlose Sichtbarkeitsanalyse anfordern</a></p>',
+      html: '<p>+200 % mehr Klicks. +302 % mehr Impressionen. 5’394 organische Sitzungen von Februar bis Juli 2026. 12 Keywords in den Top 10. Und: eine Teamvergrösserung als direkte Konsequenz.</p><p>Zofingen Treuhand AG hat bewiesen, dass SEO für Treuhandkanzleien in der Deutschschweiz funktioniert — ohne Werbebudget, mit einer klaren Nischen-Content-Strategie und konsequenter Umsetzung über 16 Monate.</p><p><strong>Ähnliche Resultate für Ihr Treuhandbüro?</strong><br>Diese Fallstudie ist kein Einzelfall — es ist eine Methode. Dieselbe Methode, die wir für Treuhandbüros in der Deutschschweiz systematisch anwenden. In einem kostenlosen Erstgespräch analysieren wir Ihre aktuelle Google-Sichtbarkeit und zeigen Ihnen, welches Potenzial für Ihre Kanzlei realistisch ist.</p><p><a href="https://calendly.com/bexolutions/discovery-call">Kostenlose Sichtbarkeitsanalyse anfordern</a></p>',
     },
   ],
 } satisfies IBlog

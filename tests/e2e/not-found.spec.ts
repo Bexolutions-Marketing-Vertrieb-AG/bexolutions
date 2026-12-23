@@ -66,15 +66,18 @@ for (const layout of layouts) {
 
 test.describe("404 responses", () => {
   for (const path of [
+    "/404",
     "/diese-seite-gibt-es-nicht",
     "/wissen/diesen-artikel-gibt-es-nicht",
     "/kein/solcher/pfad",
   ]) {
-    test(`${path} returns 404 with the custom page and noindex`, async ({
+    test(`${path} returns 404, shows the custom page at /404 and is noindex`, async ({
       page,
     }) => {
       const response = await page.goto(path)
       expect(response?.status()).toBe(404)
+      expect(response?.request().redirectedFrom()).toBeNull()
+      await expect(page).toHaveURL(/:\d+\/404$/)
       await expect(page).toHaveTitle("Seite nicht gefunden — Bexolutions")
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",

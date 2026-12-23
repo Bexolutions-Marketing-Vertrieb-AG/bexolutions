@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import {
+    BEXO_FOOTER_CLAIM,
     BEXO_FOOTER_LINKS,
     BEXO_FOOTER_WORDMARK,
     BEXO_LEGAL_LINKS,
@@ -13,9 +14,9 @@
   >
     <div class="max-w-xl mx-auto w-full min-w-0">
       <h2 class="text-2xl font-semibold leading-tight tracking-wide">
-        Better than
-        <br />
-        yesterday.
+        <span v-for="line of BEXO_FOOTER_CLAIM" :key="line" class="block">
+          {{ line }}
+        </span>
       </h2>
 
       <div class="mt-6 grid grid-cols-3 gap-x-3 gap-y-4">
@@ -77,7 +78,8 @@
         :src="BEXO_FOOTER_WORDMARK"
         class="mt-6 h-auto w-full max-w-full object-contain object-left opacity-90"
         alt="BEXOLUTIONS"
-        sizes="100vw"
+        :width="1272"
+        :height="108"
         loading="lazy"
       />
 

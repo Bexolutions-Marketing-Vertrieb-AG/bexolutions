@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed } from "vue"
+  import { computed, onMounted } from "vue"
   import type { NuxtError } from "#app"
   import { useHead } from "#imports"
   import NotFoundPage from "~/components/bexo/NotFoundPage.vue"
@@ -11,6 +11,13 @@
   const copy = computed(() =>
     isNotFound.value ? NOT_FOUND_COPY : SERVER_ERROR_COPY,
   )
+
+  // The server has already answered with status 404 on the requested address.
+  // Only the address bar changes, so search engines still see a real 404.
+  onMounted(() => {
+    if (isNotFound.value && window.location.pathname !== "/404")
+      window.history.replaceState(window.history.state, "", "/404")
+  })
 
   const LEGALLY_BANNER_URL =
     "https://legally-snippet.legal-cdn.com/v1/public/websites/H8xvpbgl0tQgVjzedqR5t8MX1rzhyE/cookie-banner/latest"

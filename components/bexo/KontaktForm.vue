@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { reactive, ref } from "vue"
+  import { nextTick, reactive, ref } from "vue"
   import type { IKontaktForm } from "~/types/dto/IKontaktForm"
   import { getAttribution } from "~/utils/attribution"
   import { pushEvent } from "~/utils/tracking"
@@ -29,6 +29,7 @@
 
   const status = ref<"idle" | "loading" | "success" | "error">("idle")
   const errorMessage = ref("")
+  const successRef = ref<HTMLElement | null>(null)
 
   // Topic as a short key for analytics; the free text never leaves the form.
   function topicKey(topic: string) {
@@ -53,6 +54,14 @@
     form.message = ""
   }
 
+  // The page gets shorter when the form disappears, which would leave the
+  // confirmation above the visible area.
+  async function showConfirmation() {
+    await nextTick()
+    successRef.value?.focus({ preventScroll: true })
+    successRef.value?.scrollIntoView({ block: "center" })
+  }
+
   async function onSubmit() {
     status.value = "loading"
     errorMessage.value = ""
@@ -68,6 +77,7 @@
       })
       status.value = "success"
       resetForm()
+      await showConfirmation()
     } catch (error: unknown) {
       status.value = "error"
       const fetchError = error as { data?: { statusMessage?: string } }
@@ -88,7 +98,9 @@
 
     <p
       v-if="status === 'success'"
-      class="mt-4 rounded-[20px] bg-[#ecf6ff] px-5 py-4 text-base text-[#0e2138]"
+      ref="successRef"
+      tabindex="-1"
+      class="mt-4 rounded-[20px] bg-[#ecf6ff] px-5 py-4 text-base text-[#0e2138] outline-none"
       role="status"
     >
       Vielen Dank! Wir melden uns bei Ihnen.

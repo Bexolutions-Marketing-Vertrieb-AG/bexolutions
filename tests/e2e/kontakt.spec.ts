@@ -111,13 +111,33 @@ for (const [layout, width, wrap] of [
     await form.getByLabel("Nachricht").fill("Bitte um Analyse")
     await form.getByRole("button", { name: "Nachricht senden" }).click()
 
-    await expect(page.locator(`${wrap} [role=status]`)).toBeVisible()
+    // The page gets shorter after sending; the confirmation must stay in view.
+    const confirmation = page.locator(`${wrap} [role=status]`)
+    await expect(confirmation).toBeInViewport({ ratio: 1 })
+    await expect(confirmation).toBeFocused()
     expect(requestBody).toMatchObject({
       topic: "Website-Analyse",
       website: "www.example.com",
     })
   })
 }
+
+test("mobile texts match the website analysis", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/kontakt")
+  const mobile = page.locator(".bexo-mobile")
+  for (const text of [
+    "Für die Gratis Website-Analyse brauchen wir Ihre Website.",
+    "Gespräch von 20 Minuten",
+    "Website-Analyse und persönliche Antwort in 1 bis 2 Arbeitstagen.",
+    "Die Website-Analyse ist kostenlos und unverbindlich.",
+  ]) {
+    await expect(mobile).toContainText(text)
+  }
+  for (const removed of ["Sichtbarkeitsanalyse", "1 Werktag"]) {
+    await expect(mobile).not.toContainText(removed)
+  }
+})
 
 for (const path of ["/", "/leistungen", "/treuhaender"]) {
   test(`${path} does not promise an instant analysis`, async ({ page }) => {

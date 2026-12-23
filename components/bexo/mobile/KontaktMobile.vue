@@ -21,12 +21,12 @@
     },
     {
       title: "Schnell",
-      body: "Antwort innerhalb von 1 Werktag.",
+      body: "Website-Analyse und persönliche Antwort in 1 bis 2 Arbeitstagen.",
       icon: "bolt",
     },
     {
       title: "Kostenlos",
-      body: "Die Sichtbarkeitsanalyse ist 100% unverbindlich.",
+      body: "Die Website-Analyse ist kostenlos und unverbindlich.",
       icon: "rocket",
     },
     {
@@ -64,13 +64,9 @@
         Schreiben Sie uns — oder buchen Sie direkt.
       </h1>
       <p class="mt-4 text-base leading-relaxed text-black">
-        Ob Frage, Projekt oder Sichtbarkeitsanalyse: Wir antworten innerhalb von
-        1 Werktag. Keine Verpflichtung, kein Verkaufsdruck.
-      </p>
-      <p class="mt-4 text-base leading-relaxed text-black">
-        Den schnellsten Einstieg bietet die kostenlose 20-minütige
-        Sichtbarkeitsanalyse — buchen Sie direkt via Kalender. Oder schreiben
-        Sie uns kurz, was Sie beschäftigt — wir melden uns.
+        Für die Gratis Website-Analyse brauchen wir Ihre Website. Das Ergebnis
+        erhalten Sie in 1 bis 2 Arbeitstagen. Für Fragen und Projekte melden wir
+        uns zeitnah und unverbindlich.
       </p>
     </BexoSection>
 
@@ -83,13 +79,11 @@
     <BexoSection>
       <h2 class="text-2xl font-semibold text-black">Oder direkt buchen.</h2>
       <div class="mt-6 rounded-[24px] border border-[#c4c4c4] p-5">
-        <p class="text-lg font-medium text-black">
-          Kostenlose Sichtbarkeitsanalyse — 20 Minuten
-        </p>
+        <p class="text-lg font-medium text-black">Gespräch von 20 Minuten</p>
         <p class="mt-3 text-base leading-relaxed text-black">
-          Wählen Sie einen Termin, der Ihnen passt — online, ohne Vorbereitung.
-          Wir analysieren Ihre aktuelle Sichtbarkeit und zeigen Ihnen, wo der
-          grösste Hebel liegt.
+          Wählen Sie einen Termin mit Balaram Furrer. Online und ohne
+          Vorbereitung. Wir schauen uns Ihre aktuelle Google-Präsenz an und
+          sagen Ihnen konkret, was als Nächstes sinnvoll ist.
         </p>
         <a
           :href="BEXO_CTA_TERMIN.href"

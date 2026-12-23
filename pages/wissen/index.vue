@@ -147,13 +147,14 @@
   })
 
   useHead({
-    title: "Wissen — Bexolutions",
+    title: "Wissen für KMU: SEO, GEO und Online Marketing",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/wissen",
-    title: "Wissen — Bexolutions",
+    title: "Wissen für KMU: SEO, GEO und Online Marketing",
     description:
       "Marketing-Blog von Bexolutions: SEO, Local SEO, LinkedIn und KI-Sichtbarkeit für Schweizer KMU und Treuhänder.",
     breadcrumbs: [

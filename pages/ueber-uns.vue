@@ -19,13 +19,13 @@
   const HOME = "/images/startseite"
 
   useHead({
-    title: "Über uns — Bexolutions",
+    title: "Über Bexolutions: Marketing-Agentur in Hunzenschwil",
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/ueber-uns",
-    title: "Über uns — Bexolutions",
+    title: "Über Bexolutions: Marketing-Agentur in Hunzenschwil",
     description:
       "Lernen Sie Bexolutions kennen — die Digitalagentur aus dem Kanton Aargau für SEO, Marketing und Vertrieb für Schweizer KMU.",
     breadcrumbs: [

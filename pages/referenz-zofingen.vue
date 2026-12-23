@@ -17,13 +17,14 @@
   const ARTICLE = "/wissen/zofingen-treuhand-seo-fallstudie-organische-besucher"
 
   useHead({
-    title: "Referenz: Zofingen Treuhand AG — Bexolutions",
+    title: "Referenz Zofingen Treuhand: mehr Mandate über Google",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/referenz-zofingen",
-    title: "Referenz: Zofingen Treuhand AG — Bexolutions",
+    title: "Referenz Zofingen Treuhand: mehr Mandate über Google",
     description:
       "Case Study: Wie Zofingen Treuhand AG mit Bexolutions organische SEO-Besucher und neue Mandanten gewonnen hat.",
     breadcrumbs: [

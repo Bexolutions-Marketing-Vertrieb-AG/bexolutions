@@ -22,13 +22,14 @@
   const HOME = "/images/startseite"
 
   useHead({
-    title: "Leistungen — Bexolutions",
+    title: "Leistungen: Website, SEO, LinkedIn und Ansprache für KMU",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/leistungen",
-    title: "Leistungen — Bexolutions",
+    title: "Leistungen: Website, SEO, LinkedIn und Ansprache für KMU",
     description:
       "SEO, Local SEO, Content und KI-Sichtbarkeit: Die Leistungen von Bexolutions für Schweizer KMU im Kanton Aargau und DACH.",
     breadcrumbs: [

@@ -66,6 +66,7 @@ export default {
     { id: "fazit", label: "Fazit" },
   ],
   seo: {
+    title: "SEO für Treuhandbüros: Mandanten über Google gewinnen",
     description:
       "SEO für Treuhandbüros in der Deutschschweiz: Wie Treuhandkanzleien neue Mandanten über Google gewinnen — mit Keyword-Strategie, GBP und E-E-A-T.",
     ogImage: "/images/blog/seo-treuhandbuero-schweiz-mandanten-google/hero.jpg",
@@ -452,7 +453,7 @@ export default {
     },
     {
       type: "richText",
-      html: '<p>Das Empfehlungsnetzwerk bleibt wertvoll — aber es reicht nicht mehr allein. Über 10\'000 Treuhandbüros konkurrieren im Schweizer Markt. Wer digital nicht sichtbar ist, übergibt Mandatsanfragen an Mitbewerber, die sich früher um ihre Online-Präsenz gekümmert haben.</p><p>Die gute Nachricht: Die meisten Treuhandbüros haben eine schwache oder keine SEO-Basis. Wer jetzt startet, baut in 6–12 Monaten einen Vorsprung auf, der im Mandats-Wettbewerb direkt messbar wird.</p><p><strong>Ihr nächster Schritt:</strong> Öffnen Sie Google im Inkognito-Modus und suchen Sie «Treuhänder [Ihr Kanton]». Erscheinen Sie? Im Local Pack? Auf Seite 1? Wenn nicht — sprechen Sie mit uns. Wir haben SEO für Treuhandbüros bereits für mehrere Kanzleien in der Deutschschweiz umgesetzt.</p><p><a href="/kontakt">Jetzt Erstgespräch vereinbaren</a></p>',
+      html: '<p>Das Empfehlungsnetzwerk bleibt wertvoll — aber es reicht nicht mehr allein. Über 10\'000 Treuhandbüros konkurrieren im Schweizer Markt. Wer digital nicht sichtbar ist, übergibt Mandatsanfragen an Mitbewerber, die sich früher um ihre Online-Präsenz gekümmert haben.</p><p>Die gute Nachricht: Die meisten Treuhandbüros haben eine schwache oder keine SEO-Basis. Wer jetzt startet, baut in 6–12 Monaten einen Vorsprung auf, der im Mandats-Wettbewerb direkt messbar wird.</p><p><strong>Ihr nächster Schritt:</strong> Öffnen Sie Google im Inkognito-Modus und suchen Sie «Treuhänder [Ihr Kanton]». Erscheinen Sie? Im Local Pack? Auf Seite 1? Wenn nicht — sprechen Sie mit uns. Wir haben SEO für Treuhandbüros bereits für mehrere Kanzleien in der Deutschschweiz umgesetzt. Wie wir dabei vorgehen, lesen Sie auf unserer Seite <a href="/treuhaender">SEO für Treuhänder</a>.</p><p><a href="/kontakt">Jetzt Erstgespräch vereinbaren</a></p>',
     },
   ],
 } satisfies IBlog

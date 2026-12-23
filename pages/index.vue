@@ -107,13 +107,14 @@
   })
 
   useHead({
-    title: "Bexolutions — Marketing & SEO für KMU | Kanton Aargau",
+    title: "Online Marketing für KMU: mehr Anfragen statt nur Besucher",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/",
-    title: "Bexolutions — Marketing & SEO für KMU | Kanton Aargau",
+    title: "Online Marketing für KMU: mehr Anfragen statt nur Besucher",
     description:
       "Bexolutions — Ihre Digitalagentur im Kanton Aargau. SEO, Online Marketing und Vertriebsoptimierung für KMU in der Schweiz und im DACH-Raum.",
     ogTitle: "Bexolutions — Marketing & SEO für KMU",
@@ -179,6 +180,10 @@
     {
       title: "Local SEO & Google Sichtbarkeit",
       body: "Suchmaschinenoptimierung für Ihre Region, damit Sie bei Google und Maps gefunden werden, mit Profil, Verzeichnissen und Bewertungen.",
+      link: {
+        label: "Gratis-Check Google-Sichtbarkeit",
+        to: "/google-sichtbarkeit-check",
+      },
       img: `${IMG}/feat-localseo.png`,
       imgTop: false,
       imgH: 211,
@@ -661,6 +666,13 @@
                   >
                     {{ f.body }}
                   </p>
+                  <NuxtLink
+                    v-if="f.link"
+                    :to="f.link.to"
+                    class="mt-[12px] inline-block text-[16px] font-semibold leading-[22px] text-[#134074] underline"
+                  >
+                    {{ f.link.label }}
+                  </NuxtLink>
                 </div>
               </article>
             </div>

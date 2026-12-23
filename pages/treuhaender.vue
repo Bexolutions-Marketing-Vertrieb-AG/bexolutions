@@ -106,13 +106,14 @@
   })
 
   useHead({
-    title: "Mehr Mandanten für Ihr Treuhandbüro — Bexolutions",
+    title: "SEO für Treuhänder: Mehr Mandanten über Google",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/treuhaender",
-    title: "Mehr Mandanten für Ihr Treuhandbüro — Bexolutions",
+    title: "SEO für Treuhänder: Mehr Mandanten über Google",
     description:
       "SEO und digitales Marketing speziell für Schweizer Treuhandbüros — mehr Mandanten über Google und Local SEO mit Bexolutions.",
     breadcrumbs: [

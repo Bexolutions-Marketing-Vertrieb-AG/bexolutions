@@ -18,13 +18,13 @@
   const HOME = "/images/startseite"
 
   useHead({
-    title: "Kontakt — Bexolutions",
+    title: "Kontakt und Termin | Bexolutions Hunzenschwil",
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/kontakt",
-    title: "Kontakt — Bexolutions",
+    title: "Kontakt und Termin | Bexolutions Hunzenschwil",
     description:
       "Kontaktieren Sie Bexolutions in Hunzenschwil (Kanton Aargau). Beratung zu SEO, Marketing und Vertrieb für Schweizer KMU.",
     breadcrumbs: [

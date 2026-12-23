@@ -887,7 +887,7 @@
           />
           <div
             class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.55)"
+            style="background: rgba(14, 33, 56, 0.72)"
           ></div>
           <h2
             class="absolute left-0 w-full text-center text-[30px] font-semibold leading-[36px] text-white"

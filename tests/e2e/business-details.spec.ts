@@ -142,12 +142,12 @@ test.describe("Business details (NAP)", () => {
     }
   })
 
-  test("Zofingen reference names the current Orbitype partner status", async ({
+  test("Zofingen reference no longer names an Orbitype partner status", async ({
     page,
   }) => {
     await page.goto("/referenz-zofingen")
     const html = await page.content()
-    expect(html).toMatch(/Orbitype\s+Premium-Partner/)
+    expect(html).not.toContain("Premium-Partner")
     expect(html).not.toContain("Reseller-Partner")
   })
 

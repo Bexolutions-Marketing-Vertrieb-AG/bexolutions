@@ -8,7 +8,7 @@
   import { useCanvasScale } from "~/composables/useCanvasScale"
   import { useMarketingPageSeo } from "~/composables/useMarketingPageSeo"
   import { BEXO_FOOTER_H } from "~/constants/bexoFooter"
-  import { BEXO_CTA_TERMIN } from "~/constants/bexoNav"
+  import { BEXO_CTA_ANALYSE, BEXO_CTA_TERMIN } from "~/constants/bexoNav"
   import { BEXO_VIDEOS } from "~/constants/bexoVideos"
 
   definePageMeta({ layout: false })
@@ -22,13 +22,14 @@
   const HOME = "/images/startseite"
 
   useHead({
-    title: "Leistungen — Bexolutions",
+    title: "Leistungen: Website, SEO, LinkedIn und Ansprache für KMU",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/leistungen",
-    title: "Leistungen — Bexolutions",
+    title: "Leistungen: Website, SEO, LinkedIn und Ansprache für KMU",
     description:
       "SEO, Local SEO, Content und KI-Sichtbarkeit: Die Leistungen von Bexolutions für Schweizer KMU im Kanton Aargau und DACH.",
     breadcrumbs: [
@@ -44,126 +45,111 @@
     { l: "Treuhänder", to: "/treuhaender" },
   ]
 
+  const BLUE_GLOW = "rgba(189, 224, 254, 0.41)"
+  const PINK_GLOW = "rgba(255, 238, 244, 0.41)"
+
+  // "From" prices (confirmed 23 Dec 2026): pillars 1 and 3 show the one-time
+  // package, pillars 2 and 4 the service prices in the Figma sitemap.
+  // The lists of pillars 1 to 3 name only what the price list includes at the
+  // price shown (price list of 18 Dec 2026).
   const saeulen = [
     {
-      top: 1386,
-      h: 586,
+      top: 1302,
+      h: 575,
       bg: "#ffffff",
-      title: "Säule 1 · Digitale Präsenz & Website",
-      sub: "Ihre Website als stärkste Verkaufsmaschine.",
-      body: "Eine veraltete, unklare Website kostet täglich potenzielle Kunden. Wir bauen Websites, die nicht nur gut aussehen — sondern verkaufen. Basis ist das StoryBrand-Framework von Donald Miller, kombiniert mit KI-gestützter Technologie auf Orbitype-Basis.",
+      glow: { left: 231, top: 95, color: PINK_GLOW },
+      title: "Säule 1 · Fundament · ab CHF 5'490 einmalig",
+      sub: "Eine Website, die Besucher versteht und zur Anfrage führt.",
+      body: "Eine unklare Website kostet täglich Anfragen. Wir bauen Websites, die erklären, was Sie lösen, und den nächsten Schritt klar machen. Google Unternehmensprofil, LinkedIn und Messung gehören als Fundament dazu. Die Gratis Website-Analyse zeigt den Start.",
       forWho:
-        "Für wen: KMU mit veralteter oder nicht-konvertierender Website, die eine professionelle digitale Basis aufbauen wollen.",
-      cardH: 357,
+        "Für inhabergeführte KMU, deren Website heute kaum Anfragen bringt und die eine klare Basis wollen.",
       bullets: [
-        "Professionelles Webdesign nach StoryBrand-Methodik",
-        "Mobiloptimierte, schnell ladende Umsetzung",
-        "KI-generierte Verkaufstexte, auf Ihre Zielgruppe angepasst",
-        "SEO-technische Grundoptimierung (Meta, Schema, Struktur)",
-        "Kontaktformular und Conversion-Optimierung",
-        "Orbitype-basierte Content-Infrastruktur für laufende Aktualisierungen",
+        "Gratis Website-Analyse als Start, mit klarer Reihenfolge",
+        "Website-Aufbau nach StoryBrand",
+        "Schnelle Website mit Nuxt und Orbitype",
+        "Technik und Messung für Google eingerichtet",
+        "Kontaktwege, die zur Anfrage führen",
+        "Google- und LinkedIn-Profil eingerichtet",
       ],
     },
     {
-      top: 1957,
-      h: 692,
+      top: 1817,
+      h: 603,
       bg: "#f8f8f8",
-      title: "Säule 2 · Local SEO & Google Sichtbarkeit",
-      sub: "Gefunden werden, wenn \nKunden suchen.",
-      body: "76% der Nutzer suchen lokale Anbieter direkt auf dem Smartphone. Wenn Ihr Unternehmen bei Google nicht in den Top 3 erscheint, landet der Auftrag beim Mitbewerber. Unser Local-SEO-System — SEMrush-zertifiziert — sorgt dafür, dass Sie dann sichtbar sind, wenn es zählt.",
+      glow: { left: 216, top: 40, color: BLUE_GLOW },
+      title: "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
+      sub: "Gefunden werden bei Google und in KI-Antworten.",
+      body: "Wer eine Lösung sucht, entscheidet oft in Sekunden. Wir veröffentlichen laufend Inhalte, die Fragen Ihrer Kunden klar beantworten, auf Ihrer Website, bei Google und auf LinkedIn. So kann Ihr Unternehmen bei Google und in KI-Antworten besser gefunden werden. Garantieren können wir Rankings und Erwähnungen nicht. Die Pflege von Google Unternehmensprofil, Verzeichnissen und Bewertungen ist separat buchbar.",
       forWho:
-        "Für wen: KMU mit lokalem Kundenfokus, die mehr qualifizierte Anfragen, Anrufe und Laufkundschaft über Google gewinnen wollen.",
-      cardH: 382,
+        "Für KMU, die über Google dauerhaft mehr passende Anfragen gewinnen wollen.",
       bullets: [
-        "Google Business Profile Optimierung und laufende Pflege",
-        "Listing-Management auf 30+ Schweizer Plattformen (local.ch, search.ch, Yelp, Bing, Apple Maps)",
-        "Bewertungsmanagement — Monitoring, Reaktion, Aufbau positiver Reviews",
-        "Rank-Tracking und Heatmap-Analyse bis auf Quartier-Ebene",
-        "Wettbewerbs- und Keyword-Analyse",
-        "Monatliche Reports mit klaren Erfolgskennzahlen",
+        "Laufend neue Artikel für Ihre Website",
+        "Zu jedem Thema ein Google- und ein LinkedIn-Beitrag",
+        "Inhalte, die auch KI-Assistenten gut verstehen",
+        "Wöchentlicher Bericht per E-Mail",
+        "Persönliche Besprechung einmal pro Monat",
+        "Laufzeit mindestens 6 Monate",
       ],
     },
     {
-      top: 2603,
-      h: 586,
+      top: 2360,
+      h: 575,
       bg: "#ffffff",
-      title: "Säule 3 · Content & SEO-Fachbeiträge",
-      sub: "Inhalte, die Vertrauen aufbauen\nund bei Google ranken.",
-      body: "83% kommerziell relevanter Suchanfragen lösen heute KI-Antworten aus. Wer in diesen Antworten zitiert wird, gewinnt Sichtbarkeit ohne Klick-Kosten. Wir produzieren SEO-Fachbeiträge, die sowohl bei Google ranken als auch in ChatGPT, Google AI Mode und Perplexity erscheinen.",
+      glow: { left: 231, top: 95, color: PINK_GLOW },
+      title: "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
+      sub: "Inhalte, die Vertrauen aufbauen\nund gefunden werden.",
+      body: "Interessenten wollen wissen, ob Sie ihr Problem wirklich lösen. Eine klare Botschaft erklärt, was Sie lösen. Fachbeiträge und eine Fallstudie belegen es mit Beispielen. Das ist ein einmaliger Aufbau. Laufende Inhalte gehören zur Säule Sichtbarkeit.",
       forWho:
-        "Für wen: KMU, die als Experten ihrer Branche wahrgenommen werden wollen und nachhaltig qualifizierte Anfragen über organische Suche und KI-Kanäle generieren möchten.",
-      cardH: 382,
+        "Für Dienstleister mit erklärungsbedürftigem Angebot, die als Fachleute ihrer Branche wahrgenommen werden und über Suche und Empfehlung neue Anfragen gewinnen wollen.",
       bullets: [
-        "Keyword-Recherche und Content-Strategie (Semrush-basiert)",
-        "Monatliche SEO-Fachbeiträge (branchenspezifisch, GEO-optimiert)",
-        "FAQPage- und HowTo-Schema für maximale KI-Zitierbarkeit",
-        "LinkedIn-Content für persönliches Thought Leadership",
-        "Newsletter-Konzept und -Produktion",
-        "Google Business Profile Beiträge (wöchentlich)",
-        "Foto- und Videoproduktion als optionales Add-on",
+        "Botschaft nach StoryBrand, als Dokument für Sie",
+        "Zwei vertiefte Fachbeiträge mit Interview",
+        "Eine Fallstudie, mit Freigabe Ihres Kunden",
+        "Report während drei Monaten",
+        "Foto und Video als optionale Ergänzung",
       ],
     },
     {
-      top: 3201,
-      h: 692,
-      bg: "#f8f8f8",
-      title: "Säule 4 · KI-Sichtbarkeit & GEO Readiness",
-      sub: "Sichtbar nicht nur bei Google \nsondern in KI-Antworten.",
-      body: "51% der B2B-Käufer starten ihre Recherche heute mit einem KI-Chatbot. 93% der KI-Suchen enden ohne einen Klick auf eine Website. Wer in KI-Antworten nicht vorkommt, existiert für einen wachsenden Teil seiner Zielgruppe nicht. GEO Readiness ist die Antwort — heute noch ein Wettbewerbsvorteil, bald eine Voraussetzung.",
-      forWho:
-        "Für wen: KMU, die zukunftssicher positioniert sein wollen und verstehen, dass Google in 2–3 Jahren nicht mehr die einzige relevante Suchoberfläche ist.",
-      cardH: 407,
-      bullets: [
-        "GEO Readiness Audit: Wo erscheint Ihr Unternehmen heute in KI-Antworten?",
-        "Strukturierung aller Inhalte für KI-Zitierbarkeit (TL;DR-Struktur, Listen, Schema)",
-        "FAQPage, Organization und LocalBusiness JSON-LD Schema-Implementierung",
-        "Aufbau von Third-Party-Signalen (Bewertungsplattformen, Branchenverzeichnisse)",
-        "Monatliches KI-Visibility-Tracking: Share-of-Voice in ChatGPT, Google AI Mode, Perplexity",
-        "Orbitype-basierte Content-Automation für kontinuierliche KI-Präsenz",
-      ],
-    },
-    {
-      top: 3832,
-      h: 586,
+      top: 2875,
+      h: 503,
       bg: "#ffffff",
-      title: "Säule 5 · Performance & Skalierung",
-      sub: "Wenn das Fundament steht: Reichweite multiplizieren.",
-      body: "Sobald Website, SEO und Content als System funktionieren, skalieren wir die Nachfrage gezielt — mit bezahlten Kanälen, LinkedIn-Outreach und Podcast. Kein Budget wird investiert, bevor das organische Fundament trägt.",
+      glow: { left: 231, top: 95, color: PINK_GLOW },
+      title: "Säule 4 · Aktive Ansprache · ab CHF 790 pro Monat",
+      sub: "Passende Kunden direkt ansprechen.",
+      body: "Sobald Website und Inhalte tragen, gehen wir auf passende Kunden zu, per LinkedIn und E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Jede Ansprache wird auf Zielkunde, Branche und Situation abgestimmt und vor dem Versand freigegeben. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe. Preis zuzüglich Orbitype-Lizenz.",
       forWho:
-        "Für wen: Etablierte Klienten, die bereits mit Bexolutions arbeiten und ihre Reichweite systematisch ausbauen wollen.",
-      cardH: 382,
+        "Für Kunden, deren Fundament steht und die gezielt neue Gespräche gewinnen wollen.",
       bullets: [
-        "Google Ads (Search & Performance Max) — datengetrieben, ROI-fokussiert",
-        "LinkedIn-Outreach für B2B-Leadgenerierung",
-        "Podcast-Produktion und -Distribution",
-        "Social-Media-Advertising (Meta, LinkedIn)",
-        "Conversion-Rate-Optimierung über den gesamten Funnel",
-        "Monatliches Performance-Reporting mit klarer ROI-Zuordnung",
+        "Zielkunden und Ansprache gemeinsam festlegen",
+        "LinkedIn-Nachrichten mit Ihrer Freigabe",
+        "E-Mail nur an Kontakte mit klarer Herkunft",
+        "Termine mit passenden Interessenten als Ziel",
+        "Report mit Antworten und Terminen",
       ],
     },
   ]
 
   const flow = [
-    { label: "Website", w: 715, top: 329 },
-    { label: "Local SEO + Content", w: 726, top: 491 },
-    { label: "GEO Readiness", w: 654, top: 653 },
-    { label: "Performance & Skalierung", w: 680, top: 815 },
+    { label: "Fundament", w: 758, top: 329 },
+    { label: "Sichtbarkeit", w: 726, top: 491 },
+    { label: "Botschaft und Beweis", w: 744, top: 653 },
+    { label: "Aktive Ansprache", w: 562, top: 815 },
   ]
 
   const darkCards = [
     {
-      title: "Fixe \nMonatsrate",
-      body: "Sie wissen von Anfang an, was Sie investieren. Alle vereinbarten Leistungen sind in der Pauschale enthalten — Strategie, Umsetzung und Reporting.",
+      title: "Preise im Voraus,\nkeine Überraschungen",
+      body: "Sie kennen den Preis vor dem Start. Der genaue Preis hängt von Ausgangslage, Umfang und Markt ab. Benötigte Lizenzen werden vor dem Start ausgewiesen. Kein Stundenhonorar.",
       left: 131,
     },
     {
-      title: "Ein \nAnsprechpartner",
-      body: "Balaram Furrer und sein Team begleiten Sie von der ersten Analyse bis zu den monatlichen Resultaten. Sie erklären einmal — wir setzen dauerhaft um.",
+      title: "Ein persönlicher\nAnsprechpartner",
+      body: "Unser Team begleitet Sie von der ersten Analyse bis zu den laufenden Resultaten. Sie erklären einmal, wir setzen um.",
       left: 565,
     },
     {
-      title: "Monatliches Reporting — klassisch & KI",
-      body: "Zwei Blickwinkel pro Monat: klassische SEO-Metriken (Rankings, Klicks, Anfragen) und KI-Visibility-Tracking (wo und wie oft Ihr Unternehmen in KI-Antworten erscheint).",
+      title: "Messung und Report, verständlich erklärt",
+      body: "Sie sehen Klicks, Rankings, Anfragen und Antworten in einfachen Zahlen, mit Empfehlung für den nächsten Schritt. Der Rhythmus richtet sich nach Säule und Umfang.",
       left: 999,
     },
   ]
@@ -172,33 +158,33 @@
     {
       value: "+200%",
       label: "mehr Klicks pro Monat",
-      left: -3,
+      left: -19,
       w: 400,
-      align: "left",
-      labelW: 130,
+      padRight: 26,
+      labelW: 127,
     },
     {
       value: "+302%",
       label: "mehr Google-Impressionen",
       left: 381,
       w: 378,
-      align: "left",
+      padRight: 24,
       labelW: 226,
     },
     {
-      value: "1'704",
-      label: "organische Besucher/Monat",
+      value: "5'394",
+      label: "Sitzungen aus der Google-Suche",
       left: 759,
       w: 375,
-      align: "right",
+      padRight: 32,
       labelW: 179,
     },
     {
       value: "Top 3",
-      label: "Google-Rankings Kernbegriffe",
+      label: "Google-Rankings (Kernbegriffe)",
       left: 1134,
       w: 390,
-      align: "right",
+      padRight: 46,
       labelW: 247,
     },
   ]
@@ -206,34 +192,38 @@
   const faqs = [
     {
       q: "Müssen wir alle Leistungen auf einmal beauftragen?",
-      a: "Nein. Wir starten dort, wo Ihr grösster Hebel liegt — das zeigt die kostenlose Sichtbarkeitsanalyse. Viele Klienten beginnen mit Website und Local SEO und erweitern das System schrittweise. Wichtig ist, dass die Massnahmen aufeinander aufbauen und nicht isoliert betrieben werden.",
+      a: "Nein. Wir starten dort, wo Ihr grösster Hebel liegt, das zeigt die Gratis Website-Analyse. Viele Kunden beginnen mit dem Fundament und erweitern Schritt für Schritt. Einzelne Leistungen sind möglich, wenn sie sinnvoll auf Ihrer Ausgangslage aufbauen.",
     },
     {
-      q: "Was ist der Unterschied zwischen klassischem SEO und GEO Readiness?",
-      a: "Klassisches SEO optimiert für Google-Rankings und organische Klicks. GEO Readiness (Generative Engine Optimization) optimiert dafür, dass Ihr Unternehmen in den Antworten von ChatGPT, Google AI Mode und Perplexity erscheint — auch ohne Klick auf Ihre Website. Beides ist heute nötig. Beides ist bei uns integriert.",
+      q: "Was ist der Unterschied zwischen SEO und Sichtbarkeit in KI-Antworten?",
+      a: "SEO optimiert für Rankings und Klicks bei Google. Bei KI-Antworten geht es darum, dass Systeme wie ChatGPT, Perplexity oder Google AI Mode Ihre Inhalte gut verstehen und nutzen können. Erwähnungen garantiert niemand. Gute Inhalte helfen bei beidem.",
     },
     {
       q: "Wie unterscheidet sich Bexolutions von einer klassischen Webdesign-Agentur?",
-      a: "Eine Webdesign-Agentur liefert eine Website — und ist dann weg. Bexolutions baut das System dahinter: Website, SEO, Content, KI-Sichtbarkeit und Performance laufen als kontinuierliches System weiter, werden monatlich gemessen und optimiert. Sie kaufen keine Leistung, Sie investieren in dauerhaftes Wachstum.",
+      a: "Eine Webdesign-Agentur liefert oft eine Website und ist dann weg. Wir bauen ein System entlang der Customer Journey, vom Gefundenwerden über das Überzeugen bis zur Anfrage. Klare Verantwortung, klare Messung, klare nächste Schritte.",
     },
     {
       q: "Wie lange dauert es, bis ich Resultate sehe?",
-      a: "Erste Verbesserungen in der lokalen Sichtbarkeit nach 4–8 Wochen, signifikante Resultate nach 3–6 Monaten. Zofingen Treuhand AG: +200% mehr Klicks nach 16 Monaten, Teamvergrösserung notwendig. SEO und KI-Sichtbarkeit sind Investitionen in nachhaltige Sichtbarkeit — keine kurzfristigen Werbekampagnen.",
+      a: "Das hängt von Branche, Ausgangslage und Wettbewerb ab. Zeiträume nennen wir nach der Gratis Website-Analyse. Ein Beispiel ist Zofingen Treuhand AG mit +200% Klicks pro Monat von November 2024 bis Februar 2026 und verstärktem Team.",
     },
     {
-      q: "Brauche ich für Google Ads ein separates Werbebudget?",
-      a: "Google Ads ist ein optionales Add-on in Säule 5 — empfohlen erst, wenn das organische Fundament (Website, SEO, Content) trägt. Das Media-Budget läuft direkt über Ihr Google-Konto und ist klar von unserer Agenturpauschale getrennt.",
+      q: "Brauche ich ein Werbebudget für Google Ads?",
+      a: "Nicht am Anfang. Zuerst sorgen wir dafür, dass Ihre Website und Ihr Google-Profil gefunden werden und überzeugen. Google Ads können später dazukommen, wenn das Fundament steht. Das Werbebudget läuft direkt über Ihr Google-Konto.",
     },
     {
       q: "Kann Bexolutions auch grössere Projekte wie App-Entwicklung übernehmen?",
-      a: "Ja. Für App- und Softwareentwicklung sowie skaliertes Performance-Marketing arbeiten wir mit spezialisierten Partnern zusammen. Ein Ansprechpartner bei Bexolutions koordiniert das Projekt für Sie.",
+      a: "Ja. Für App- und Softwareentwicklung sowie skaliertes Performance-Marketing arbeiten wir mit spezialisierten Partnern zusammen. Bexolutions koordiniert das Projekt mit klarer Verantwortung für Sie.",
+    },
+    {
+      q: "Kann mein LinkedIn-Profil durch aktive Ansprache Schaden nehmen?",
+      a: "Wir arbeiten mit klaren Zielkunden, abgestimmter Ansprache und Freigabe vor dem Versand. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe. Ihr Profil und Ihre Reputation stehen vor Geschwindigkeit. Wenn etwas nicht zu Ihrem Markt oder Ihrer Stimme passt, senden wir es nicht.",
     },
   ]
 
-  const FAQ_SECTION_TOP = 7139
+  const FAQ_SECTION_TOP = 5902
   const FAQ_LIST_TOP = 206
-  const GAP_AFTER_FAQ = 134
-  const TREU_SECTION_H = 568
+  const GAP_AFTER_FAQ = 85
+  const TREU_SECTION_H = 524
   const CTA_SECTION_H = 679
 
   const faqSectionH = ref(1502)
@@ -298,9 +288,9 @@
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 237px"
+              style="width: 229px"
             >
-              Termin vereinbaren
+              Gespräch buchen
             </a>
           </div>
         </header>
@@ -326,29 +316,29 @@
             class="absolute text-[40px] font-semibold leading-[48px] text-white"
             style="left: 114px; top: 104px; width: 858px"
           >
-            Unsere Leistungen.
+            SEO, Website und Google Sichtbarkeit
             <br />
-            Ein System. Alles aus einer Hand.
+            als ein System, das zu Anfragen führt.
           </div>
           <p
             class="absolute text-[20px] font-normal leading-[28px] text-white"
             style="left: 114px; top: 222px; width: 773px"
           >
-            Bexolutions liefert kein Menü an Einzelleistungen — wir bauen ein
-            zusammenhängendes Marketingsystem, das für Ihr KMU arbeitet. Jede
-            Leistung greift in die nächste. Strategie, Umsetzung und Reporting
-            aus einer Hand.
+            Wir liefern kein Menü an Einzelleistungen. Wir bauen mit Ihnen ein
+            System, das Interessenten findet, überzeugt und zur Anfrage führt.
+            Start ist die Gratis Website-Analyse. Klare Verantwortung, Preis vor
+            Start klar.
           </p>
           <div
             class="absolute flex items-center"
             style="left: 114px; top: 328px; gap: 22px"
           >
             <a
-              :href="BEXO_CTA_TERMIN.href"
+              :href="BEXO_CTA_ANALYSE.href"
               class="btn-primary"
-              style="width: 420px"
+              style="width: 331px"
             >
-              Kostenlose Sichtbarkeitsanalyse anfordern
+              {{ BEXO_CTA_ANALYSE.label }}
             </a>
             <a href="/referenz-zofingen" class="btn-navy" style="width: 193px">
               Zur Fallstudie
@@ -359,19 +349,29 @@
         <!-- ============================= INTRO ============================= -->
         <p
           class="absolute text-center text-[28px] font-normal leading-[38px] text-[#0e2138]"
-          style="left: 349px; top: 846px; width: 816px"
+          style="left: 349px; top: 806px; width: 816px"
         >
-          Wir decken alle Bereiche ab, die ein KMU für nachhaltige digitale
-          Sichtbarkeit braucht — von der Website über Local SEO und Content bis
-          zur KI-Sichtbarkeit. Fixe Monatsrate, transparentes Reporting, ein
-          Ansprechpartner.
+          Wir decken ab, was inhabergeführte KMU in der Deutschschweiz brauchen,
+          um gefunden zu werden und Anfragen zu gewinnen, von der Website über
+          Suchmaschinenoptimierung bis zur aktiven Ansprache. Sie starten
+          einzeln oder als Ganzes.
         </p>
 
         <!-- ============================= PILLARS HEADING ============================= -->
         <section
           class="absolute rounded-t-[60px] bg-[#f8f8f8]"
-          style="left: 0; top: 1122px; width: 1512px; height: 395px"
+          style="left: 0; top: 1038px; width: 1512px; height: 395px"
         >
+          <div
+            class="glow absolute"
+            :style="{
+              left: '120px',
+              top: '64px',
+              width: '1144px',
+              height: '268px',
+              '--glow': BLUE_GLOW,
+            }"
+          ></div>
           <span
             class="absolute grid place-items-center rounded-[20px] bg-[#ffeef4] text-[20px] font-normal leading-[28px] tracking-[0.4px] text-black"
             style="left: 120px; top: 97px; width: 208px; height: 48px"
@@ -382,7 +382,7 @@
             class="absolute text-[40px] font-semibold leading-[50px] text-[#0e2138]"
             style="left: 120px; top: 161px; width: 846px"
           >
-            Die fünf Säulen des Bexolutions-Systems.
+            Vier Säulen, ein Ziel. Die passende Anfrage.
           </h2>
         </section>
 
@@ -399,6 +399,16 @@
             background: s.bg,
           }"
         >
+          <div
+            class="glow absolute"
+            :style="{
+              left: s.glow.left + 'px',
+              top: s.glow.top + 'px',
+              width: '949px',
+              height: '451px',
+              '--glow': s.glow.color,
+            }"
+          ></div>
           <h2
             class="absolute text-[40px] font-semibold leading-[50px] text-[#0e2138]"
             style="left: 115px; top: 77px; width: 1200px"
@@ -408,17 +418,17 @@
           <!-- left column -->
           <div class="absolute" style="left: 115px; top: 159px; width: 624px">
             <h3
-              class="whitespace-pre-line text-[32px] font-semibold leading-[40px] text-[#0e2138]"
+              class="w-[600px] whitespace-pre-line text-[32px] font-semibold leading-[40px] text-[#0e2138]"
             >
               {{ s.sub }}
             </h3>
             <p
-              class="mt-[28px] text-[20px] font-normal leading-[28px] tracking-[0.4px] text-black"
+              class="mt-[20px] text-[20px] font-normal leading-[28px] tracking-[0.4px] text-black"
             >
               {{ s.body }}
             </p>
             <p
-              class="mt-[28px] text-[16px] font-semibold leading-[22px] tracking-[0.3px] text-black"
+              class="mt-[20px] w-[559px] text-[16px] font-semibold leading-[22px] tracking-[0.3px] text-black"
             >
               {{ s.forWho }}
             </p>
@@ -430,19 +440,15 @@
               left: '809px',
               top: '159px',
               width: '506px',
-              height: s.cardH + 'px',
-              background:
-                'radial-gradient(closest-side, #ffeef4 0%, rgba(255,238,244,0) 100%)',
+              background: `radial-gradient(closest-side, ${PINK_GLOW} 0%, rgba(255, 238, 244, 0) 100%)`,
             }"
           >
             <h3 class="text-[28px] font-semibold leading-[35px] text-[#0e2138]">
               Was konkret enthalten ist
             </h3>
-            <div class="my-[16px] h-px w-full bg-black/40"></div>
-            <ul
-              class="text-[18px] font-normal leading-[25px] tracking-[0.4px] text-black"
-            >
-              <li v-for="(b, bi) of s.bullets" :key="bi" class="flex gap-2">
+            <div class="my-[16px] h-px w-[334px] bg-black/40"></div>
+            <ul class="text-[18px] font-normal leading-[25px] text-black">
+              <li v-for="(b, bi) of s.bullets" :key="bi" class="flex gap-1">
                 <span>•</span>
                 <span>{{ b }}</span>
               </li>
@@ -453,7 +459,7 @@
         <!-- ============================= FLOW: KEIN FLICKENTEPPICH ============================= -->
         <section
           class="absolute bg-[#f8f8f8]"
-          style="left: 0; top: 4534px; width: 1512px; height: 1024px"
+          style="left: 0; top: 3378px; width: 1512px; height: 1024px"
         >
           <h2
             class="absolute text-center text-[32px] font-semibold leading-[45px] tracking-[0.6px] text-black"
@@ -465,23 +471,33 @@
             class="absolute text-center text-[20px] font-normal leading-[28px] tracking-[0.4px] text-black"
             style="left: 298px; top: 165px; width: 916px"
           >
-            Die Website ist der Ausgangspunkt. SEO und Content bringen den
-            Traffic. GEO Readiness stellt sicher, dass Sie auch in KI-Antworten
-            erscheinen. Performance-Marketing multipliziert, was organisch
-            bereits funktioniert. Alles wird monatlich gemessen und optimiert.
+            Das Fundament macht Ihre Website und Profile bereit. Sichtbarkeit
+            bringt Interessenten über Google, Maps und KI-Antworten. Botschaft
+            und Beweis schaffen Vertrauen. Aktive Ansprache führt passende
+            Kunden ins Gespräch.
           </p>
+          <div
+            class="glow absolute"
+            :style="{
+              left: '282px',
+              top: '329px',
+              width: '949px',
+              height: '451px',
+              '--glow': BLUE_GLOW,
+            }"
+          ></div>
           <!-- connectors -->
           <div
             class="absolute bg-[#13315c]/40"
-            style="left: 755px; top: 400px; width: 1px; height: 91px"
+            style="left: 755px; top: 420px; width: 1px; height: 51px"
           ></div>
           <div
             class="absolute bg-[#13315c]/40"
-            style="left: 755px; top: 562px; width: 1px; height: 91px"
+            style="left: 755px; top: 582px; width: 1px; height: 51px"
           ></div>
           <div
             class="absolute bg-[#13315c]/40"
-            style="left: 755px; top: 724px; width: 1px; height: 91px"
+            style="left: 755px; top: 744px; width: 1px; height: 51px"
           ></div>
           <!-- boxes -->
           <div
@@ -502,7 +518,7 @@
         <!-- ============================= DARK CARDS ============================= -->
         <section
           class="absolute overflow-hidden"
-          style="left: 0; top: 5558px; width: 1512px; height: 718px"
+          style="left: 0; top: 4402px; width: 1512px; height: 718px"
         >
           <BackgroundMedia
             :poster="`${IMG}/darkcards-bg.jpg`"
@@ -517,7 +533,7 @@
             class="absolute text-[32px] font-semibold leading-[45px] tracking-[0.6px] text-white"
             style="left: 986px; top: 96px; width: 426px"
           >
-            Alles aus einer Hand. Fixe Rate. Volle Transparenz.
+            Alles aus einer Hand. Preise im Voraus.
           </h2>
           <p
             class="absolute text-[20px] font-normal leading-[28px] tracking-[0.4px] text-white"
@@ -529,7 +545,7 @@
           <div
             v-for="c of darkCards"
             :key="c.title"
-            class="absolute flex flex-col rounded-[30px] bg-[#ecf6ff] p-[19px]"
+            class="absolute flex flex-col justify-center rounded-[30px] bg-[#ecf6ff] px-[31px]"
             :style="{
               left: c.left + 'px',
               top: '358px',
@@ -542,7 +558,7 @@
             >
               {{ c.title }}
             </h3>
-            <div class="my-[12px] h-px w-full bg-[#c4c4c4]"></div>
+            <div class="my-[20px] h-px w-[334px] bg-black/40"></div>
             <p class="text-[16px] font-medium leading-[22px] text-black">
               {{ c.body }}
             </p>
@@ -552,17 +568,17 @@
         <!-- ============================= CASE STUDY ============================= -->
         <h2
           class="absolute text-[40px] font-semibold leading-[56px] tracking-[0.8px] text-black"
-          style="left: 115px; top: 6400px; width: 700px"
+          style="left: 115px; top: 5200px; width: 1000px"
         >
-          Was möglich ist in 16 Monaten.
+          Zofingen Treuhand AG als Beispiel.
         </h2>
         <div
           class="absolute bg-[#0e2138]"
-          style="left: 139px; top: 6530px; width: 4px; height: 80px"
+          style="left: 139px; top: 5330px; width: 4px; height: 80px"
         ></div>
         <p
           class="absolute text-[20px] font-normal italic leading-[28px] tracking-[0.4px] text-black"
-          style="left: 173px; top: 6501px; width: 971px"
+          style="left: 173px; top: 5301px; width: 971px"
         >
           «Die Anzahl der Anfragen über unsere Website und unser
           Google-Unternehmensprofil hat sich in den vergangenen 16 Monaten
@@ -572,14 +588,14 @@
         </p>
         <p
           class="absolute text-[20px] font-normal leading-[28px] tracking-[0.4px] text-black"
-          style="left: 173px; top: 6634px; width: 971px"
+          style="left: 173px; top: 5410px; width: 971px"
         >
           — Philippe Bally, Zofingen Treuhand AG
         </p>
         <a
           href="/referenz-zofingen"
           class="btn-outline absolute"
-          style="left: 1093px; top: 6598px; width: 299px"
+          style="left: 1093px; top: 5398px; width: 299px"
         >
           Zur vollständigen Fallstudie
         </a>
@@ -590,10 +606,10 @@
           class="absolute flex flex-col justify-between border border-black/40"
           :style="{
             left: s.left + 'px',
-            top: '6759px',
+            top: '5522px',
             width: s.w + 'px',
             height: '256px',
-            padding: '22px 30px',
+            padding: `22px ${s.padRight}px 36px 30px`,
           }"
         >
           <span
@@ -603,12 +619,22 @@
             {{ s.label }}
           </span>
           <span
-            class="text-[72px] font-semibold leading-none tracking-[-3.6px] text-[#13315c]"
-            :class="s.align === 'right' ? 'text-right' : 'text-left'"
+            class="text-right text-[72px] font-semibold leading-none tracking-[-3.6px] text-[#13315c]"
           >
             {{ s.value }}
           </span>
         </div>
+
+        <p
+          class="absolute text-[15px] font-normal leading-[22px] text-[#596b80]"
+          style="left: 115px; top: 5803px; width: 1280px"
+        >
+          Unsere Messung bei Zofingen Treuhand AG, Kanton Aargau. Messzeitraum
+          November 2024 bis Juli 2026. Klicks pro Monat: November 2024 bis
+          Februar 2026. Organische Sitzungen: Februar bis Juli 2026. Quelle
+          Google Search Console und Google Analytics. Das Zitat oben ist die
+          Aussage des Kunden.
+        </p>
 
         <!-- ============================= FAQ ============================= -->
         <section
@@ -626,7 +652,8 @@
               background: linear-gradient(
                 180deg,
                 rgba(255, 255, 255, 0) 0%,
-                rgba(195, 218, 248, 0.4) 100%
+                rgba(195, 218, 248, 0.4) 37%,
+                rgba(255, 255, 255, 0) 73%
               );
             "
           ></div>
@@ -637,14 +664,14 @@
             Häufige Fragen
           </p>
           <h2
-            class="absolute text-center text-[40px] font-semibold leading-[56px] tracking-[0.8px] text-black"
+            class="absolute text-center text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
             style="left: 440px; top: 45px; width: 633px"
           >
             Was KMU-Inhaber uns zu unseren Leistungen fragen.
           </h2>
           <div
             ref="faqListRef"
-            class="absolute flex flex-col gap-[20px] pb-[70px]"
+            class="absolute flex flex-col gap-[20px]"
             :style="{
               left: '215px',
               top: FAQ_LIST_TOP + 'px',
@@ -654,7 +681,7 @@
             <details
               v-for="f of faqs"
               :key="f.q"
-              class="faq-item rounded-[20px] border border-[#0e2138]/20 bg-white/50 px-[40px] py-[28px]"
+              class="faq-item rounded-[20px] border border-[#0e2138]/20 bg-white/50 px-[40px] py-[34px]"
               @toggle="onFaqToggle"
             >
               <summary
@@ -685,9 +712,9 @@
         <section
           class="absolute overflow-hidden rounded-[80px]"
           :style="{
-            left: '61px',
+            left: '71px',
             top: treuTop + 'px',
-            width: '1390px',
+            width: '1371px',
             height: '434px',
           }"
         >
@@ -711,15 +738,15 @@
             </h2>
             <p
               class="mt-[22px] text-center text-[20px] font-normal leading-[28px] text-white"
-              style="width: 740px"
+              style="width: 1000px"
             >
               Wir haben eine bewährte Methode speziell für Treuhandbüros in der
-              Deutschschweiz — mit nachgewiesenen Resultaten und tiefem
+              Deutschschweiz, mit nachgewiesenen Resultaten und tiefem
               Branchenverständnis.
             </p>
             <a
               href="/treuhaender"
-              class="btn-primary mt-[30px]"
+              class="btn-primary mt-[22px]"
               style="width: 237px"
             >
               Mehr erfahren
@@ -756,16 +783,18 @@
             class="absolute text-[20px] font-normal leading-[28px] text-white"
             style="left: 122px; top: 454px; width: 639px"
           >
-            Buchen Sie Ihre kostenlose 20-minütige Sichtbarkeitsanalyse. Wir
-            schauen uns Ihre aktuelle digitale Präsenz an und empfehlen Ihnen
-            konkret, wo der grösste Hebel liegt.
+            Starten Sie mit einer klaren Diagnose. Die Gratis Website-Analyse
+            prüft Sicherheit, Barrierefreiheit, Google, KI-Assistenten,
+            Ladezeit, Recht und Qualität. Sie erhalten eine einseitige
+            Website-Prüfung mit Gesamtrisiko, wichtigsten Funden und den fünf
+            Massnahmen mit der grössten Wirkung.
           </p>
           <a
-            :href="BEXO_CTA_TERMIN.href"
+            :href="BEXO_CTA_ANALYSE.href"
             class="btn-primary absolute"
-            style="left: 122px; top: 562px; width: 370px"
+            style="left: 122px; top: 618px; width: 331px"
           >
-            Jetzt Sichtbarkeitsanalyse anfordern
+            {{ BEXO_CTA_ANALYSE.label }}
           </a>
         </section>
 
@@ -783,9 +812,13 @@
   .canvas {
     position: relative;
     width: 1512px;
-    height: 10676px;
+    height: 9473px;
     flex: none;
     background: #ffffff;
+  }
+  .glow {
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow) 0%, transparent 100%);
   }
   .nav-logo {
     background-color: #0e2138;

@@ -12,4 +12,13 @@ export const BEXO_CTA_TERMIN = {
   href: "https://calendly.com/bexolutions/discovery-call",
 } as const
 
+/**
+ * Free website analysis. Its own page (/website-analyse) does not exist yet,
+ * so the button leads to the contact page until it is live.
+ */
+export const BEXO_CTA_ANALYSE = {
+  label: "Gratis Website-Analyse starten",
+  href: "/kontakt",
+} as const
+
 export const BEXO_DESKTOP_BREAKPOINT_PX = 1024

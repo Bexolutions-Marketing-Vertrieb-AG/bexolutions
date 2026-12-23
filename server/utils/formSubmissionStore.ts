@@ -21,6 +21,7 @@ export type KontaktPayload = {
   email: string
   phone: string
   company: string
+  website: string
   topic: string
   message: string
   attribution: Record<string, string>
@@ -34,6 +35,7 @@ export function buildKontaktPayload(form: IKontaktForm): KontaktPayload {
     email: form.email.trim(),
     phone: form.phone?.trim() ?? "",
     company: form.company?.trim() ?? "",
+    website: form.website?.trim() ?? "",
     topic: form.topic?.trim() ?? "",
     message: form.message.trim(),
     attribution: form.attribution ?? {},
@@ -59,6 +61,7 @@ export function buildStorageFailureEmailHtml(
     ["E-Mail", payload.email],
     ["Telefon", payload.phone],
     ["Unternehmen", payload.company],
+    ["Website", payload.website],
     ["Thema", payload.topic],
     ["Nachricht", payload.message],
     ["Herkunft", JSON.stringify(payload.attribution)],

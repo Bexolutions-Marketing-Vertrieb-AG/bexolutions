@@ -26,6 +26,7 @@
 
   useHead({
     title: TITLE,
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 

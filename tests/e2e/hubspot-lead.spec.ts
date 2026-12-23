@@ -43,6 +43,7 @@ const form: IKontaktForm = {
   email: "Anna.Muster@Example.ch",
   phone: "079 000 00 00",
   company: "Muster AG",
+  website: "www.muster.ch",
   topic: "SEO & Online Marketing",
   message: "Bitte um Rückruf.\n<b>Danke</b>",
   attribution: {
@@ -130,6 +131,7 @@ test.describe("HubSpot lead sync", () => {
     const html = buildNoteBody(form)
     expect(html).toContain("Bitte um Rückruf.<br>&lt;b&gt;Danke&lt;/b&gt;")
     expect(html).toContain("<strong>Einstiegsseite:</strong> /kontakt")
+    expect(html).toContain("<strong>Website:</strong> www.muster.ch")
     expect(html).not.toContain("<b>Danke</b>")
   })
 

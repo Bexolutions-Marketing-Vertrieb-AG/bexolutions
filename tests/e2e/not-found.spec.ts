@@ -59,7 +59,7 @@ for (const layout of layouts) {
         .getByRole("link", { name: "Zur Startseite" })
         .click()
       await expect(page).toHaveURL(/:\d+\/$/)
-      await expect(page).toHaveTitle(/Marketing & SEO für KMU/)
+      await expect(page).toHaveTitle(/^Online Marketing für KMU/)
     })
   })
 }

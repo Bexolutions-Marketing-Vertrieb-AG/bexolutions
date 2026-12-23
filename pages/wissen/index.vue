@@ -8,15 +8,17 @@
   import { useCanvasScale } from "~/composables/useCanvasScale"
   import { useMarketingPageSeo } from "~/composables/useMarketingPageSeo"
   import { useWissenListing } from "~/composables/useWissenListing"
-  import { BEXO_CTA_TERMIN } from "~/constants/bexoNav"
+  import { BEXO_FOOTER_H } from "~/constants/bexoFooter"
+  import { BEXO_CTA_KONTAKT, BEXO_CTA_TERMIN } from "~/constants/bexoNav"
   import {
+    WISSEN_CATEGORY_SECTIONS,
     WISSEN_FILTER_CHIPS,
+    getWissenCategoryLabel,
     getWissenFilterPath,
     type WissenCategoryFilter,
   } from "~/constants/wissenCategories"
   import type { IBlog } from "~/types/dto/IBlog"
   import {
-    getBlogCardMeta,
     getBlogExcerpt,
     getBlogFeaturedTitle,
     getBlogCanvasRowHeight,
@@ -42,10 +44,15 @@
   const ALLE_FIRST_DIVIDER = 1909
   const DIVIDER_TO_LABEL = 64
   const DIVIDER_TO_CARDS = 124
-  const CARDS_TO_MEHR = 20
-  const MEHR_BTN_H = 20
-  const MEHR_TO_NEXT_DIVIDER = 44
-  const AFTER_GRID_TO_MID = 83
+  const CARDS_TO_NEXT_DIVIDER = 64
+  const GRID_TO_NEWSLETTER = 96
+  const NEWSLETTER_TO_BILLBOARD = 470
+  /**
+   * Hidden until a newsletter exists. Before setting this to true, connect a
+   * real sign-up and add the newsletter to the privacy policy.
+   */
+  const SHOW_NEWSLETTER = false
+  const BILLBOARD_H = 679
 
   const {
     selectedFilter,
@@ -63,21 +70,6 @@
     return next > 0 ? `Mehr laden (${next})` : "Mehr laden"
   })
 
-  const categoryDefs: {
-    label: string
-    filter: WissenCategoryFilter
-  }[] = [
-    { label: "KI & GEO", filter: "KI & GEO" },
-    { label: "Local SEO", filter: "Local SEO" },
-    { label: "SEO für KMU", filter: "SEO für KMU" },
-    { label: "Treuhand-spezifisch", filter: "Treuhand-spezifisch" },
-    {
-      label: "LinkedIn & Personal Branding",
-      filter: "LinkedIn & Personal Branding",
-    },
-    { label: "Marketing & Vertrieb", filter: "Marketing & Vertrieb" },
-  ]
-
   function chunkBlogs(blogs: IBlog[], size: number): IBlog[][] {
     const rows: IBlog[][] = []
     for (let i = 0; i < blogs.length; i += size) {
@@ -86,47 +78,31 @@
     return rows
   }
 
-  interface IAlleSectionRow {
+  interface IAlleSectionLayout {
+    filter: WissenCategoryFilter
     blogs: IBlog[]
-    top: number
+    hasMore: boolean
+    divider: number
     height: number
   }
 
-  interface IAlleSectionLayout {
-    label: string
-    filter: WissenCategoryFilter
-    rows: IAlleSectionRow[]
-    divider: number
-    labelTop: number
-    mehrTop: number
-  }
-
+  /** One row with the newest articles per category; the link leads to the rest. */
   const alleSections = computed(() => {
-    let y = ALLE_FIRST_DIVIDER
+    let divider = ALLE_FIRST_DIVIDER
     const sections: IAlleSectionLayout[] = []
-    for (const cat of categoryDefs) {
-      const blogs = blogsForSection(cat.filter)
-      if (blogs.length === 0) continue
-      const divider = y
-      const labelTop = divider + DIVIDER_TO_LABEL
-      const cardsTop = divider + DIVIDER_TO_CARDS
-      let rowTop = cardsTop
-      const rows = chunkBlogs(blogs, CARD_COLS).map((rowBlogs) => {
-        const height = getBlogCanvasRowHeight(rowBlogs)
-        const row: IAlleSectionRow = { blogs: rowBlogs, top: rowTop, height }
-        rowTop += height + CARD_ROW_GAP
-        return row
-      })
-      const mehrTop = rowTop - CARD_ROW_GAP + CARDS_TO_MEHR
+    for (const { filter } of WISSEN_CATEGORY_SECTIONS) {
+      const all = blogsForSection(filter)
+      if (all.length === 0) continue
+      const blogs = all.slice(0, CARD_COLS)
+      const height = getBlogCanvasRowHeight(blogs)
       sections.push({
-        label: cat.label,
-        filter: cat.filter,
-        rows,
+        filter,
+        blogs,
+        hasMore: all.length > CARD_COLS,
         divider,
-        labelTop,
-        mehrTop,
+        height,
       })
-      y = mehrTop + MEHR_BTN_H + MEHR_TO_NEXT_DIVIDER
+      divider += DIVIDER_TO_CARDS + height + CARDS_TO_NEXT_DIVIDER
     }
     return sections
   })
@@ -145,7 +121,9 @@
   const gridContentEnd = computed(() => {
     if (isAlleSelected.value) {
       const last = alleSections.value[alleSections.value.length - 1]
-      return last ? last.mehrTop + MEHR_BTN_H : ALLE_FIRST_DIVIDER
+      return last
+        ? last.divider + DIVIDER_TO_CARDS + last.height
+        : ALLE_FIRST_DIVIDER
     }
     if (filteredRows.value.length === 0) return FILTERED_GRID_TOP
     const last = filteredRows.value[filteredRows.value.length - 1]!
@@ -153,14 +131,14 @@
     return last.top + last.height + loadMoreExtra
   })
 
-  const midBannerTop = computed(() => gridContentEnd.value + AFTER_GRID_TO_MID)
-  const newsletterTop = computed(() => midBannerTop.value + 480)
-  const topicsSectionTop = computed(() => midBannerTop.value + 940)
-  const topicsCardsTop = computed(() => midBannerTop.value + 1142)
-  const TOPIC_CARD_ROW_GAP = 306
-  const billboardTop = computed(() => midBannerTop.value + 1886)
-  const footerTop = computed(() => midBannerTop.value + 2566)
-  const canvasHeight = computed(() => midBannerTop.value + 3086)
+  const newsletterTop = computed(
+    () => gridContentEnd.value + GRID_TO_NEWSLETTER,
+  )
+  const billboardTop = computed(
+    () => newsletterTop.value + (SHOW_NEWSLETTER ? NEWSLETTER_TO_BILLBOARD : 0),
+  )
+  const footerTop = computed(() => billboardTop.value + BILLBOARD_H)
+  const canvasHeight = computed(() => footerTop.value + BEXO_FOOTER_H)
 
   const filteredLoadMoreTop = computed(() => {
     if (filteredRows.value.length === 0) return FILTERED_GRID_TOP + 20
@@ -169,13 +147,14 @@
   })
 
   useHead({
-    title: "Wissen — Bexolutions",
+    title: "Wissen für KMU: SEO, GEO und Online Marketing",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/wissen",
-    title: "Wissen — Bexolutions",
+    title: "Wissen für KMU: SEO, GEO und Online Marketing",
     description:
       "Marketing-Blog von Bexolutions: SEO, Local SEO, LinkedIn und KI-Sichtbarkeit für Schweizer KMU und Treuhänder.",
     breadcrumbs: [
@@ -189,52 +168,6 @@
     { l: "Leistungen", to: "/leistungen" },
     { l: "Wissen", to: "/wissen" },
     { l: "Treuhänder", to: "/treuhaender" },
-  ]
-
-  // ---- Topic cards (Wissen nach Thema) ----
-  const topics = [
-    {
-      left: 120,
-      row: 0,
-      icon: "📊",
-      title: "KI & GEO",
-      body: "GEO Readiness, ChatGPT-Optimierung, Google AI Mode — wie Ihr KMU in KI-Antworten erscheint.",
-    },
-    {
-      left: 554,
-      row: 0,
-      icon: "🚀",
-      title: "Local SEO",
-      body: "Google Business Profile, Google Maps, Bewertungsmanagement — für KMU mit lokalem Kundenfokus.",
-    },
-    {
-      left: 988,
-      row: 0,
-      icon: "🔍",
-      title: "SEO für KMU",
-      body: "Einstiegsguide, Keyword-Recherche und organische Sichtbarkeit ohne Werbebudget.",
-    },
-    {
-      left: 120,
-      row: 1,
-      icon: "📁",
-      title: "Treuhand-spezifisch",
-      body: "Nischen-SEO, Content-Strategie und Fallstudien für Treuhandkanzleien in der Deutschschweiz.",
-    },
-    {
-      left: 554,
-      row: 1,
-      icon: "💼",
-      title: "LinkedIn & Personal Branding",
-      body: "Thought Leadership, Personal Branding und Outreach für Schweizer KMU-Inhaber.",
-    },
-    {
-      left: 988,
-      row: 1,
-      icon: "📈",
-      title: "Marketing & Vertrieb",
-      body: "Kundenwert, Akquisekosten und Kundengewinnung — wie aus Sichtbarkeit planbar Kunden werden.",
-    },
   ]
 </script>
 
@@ -281,9 +214,9 @@
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 237px"
+              style="width: 229px"
             >
-              Termin vereinbaren
+              Gespräch buchen
             </a>
           </div>
         </header>
@@ -297,19 +230,19 @@
             role="heading"
             aria-level="1"
             class="absolute left-1/2 -translate-x-1/2 text-center text-[40px] font-semibold leading-[56px] text-black"
-            style="top: 64px; width: 875px"
+            style="top: 64px; width: 1130px"
           >
-            Wissen, das wirkt.
+            Wissen aus der Praxis.
             <br />
-            Marketing für Schweizer KMU — ohne Theorie.
+            SEO, Google und KI-Sichtbarkeit für inhabergeführte KMU.
           </div>
           <p
             class="absolute left-1/2 -translate-x-1/2 text-center text-[18px] font-medium leading-[25px] text-black"
             style="top: 202px; width: 933px"
           >
-            Kein Content-Marketing-Bla. Praxisnahes Wissen zu SEO, Local SEO,
-            KI-Sichtbarkeit und LinkedIn — von einem Team, das dieselben
-            Methoden täglich für über 100 KMU in der Deutschschweiz anwendet.
+            Beiträge zu SEO, Local SEO, KI-Sichtbarkeit und LinkedIn,
+            geschrieben aus der Arbeit mit Kunden. Aus der Praxis von Balaram
+            Furrer und dem Bexolutions Team.
           </p>
         </section>
 
@@ -330,15 +263,13 @@
           class="absolute left-1/2 -translate-x-1/2 text-center text-[20px] font-medium leading-[24px] text-black"
           style="top: 1106px; width: 840px"
         >
-          Jeder Artikel auf dieser Seite basiert auf echter Kundenerfahrung —
-          nicht auf Theorie. Wir schreiben über das, was wir umsetzen, und über
-          die Resultate, die es bringt.
+          Wir schreiben über das, was wir für Kunden umsetzen und messen.
         </p>
 
         <!-- filter chips -->
         <div
-          class="absolute flex items-center"
-          style="left: 184px; top: 1218px; gap: 12px"
+          class="absolute flex items-center justify-center"
+          style="left: 120px; top: 1218px; width: 1272px; gap: 12px"
         >
           <NuxtLink
             v-for="chip of WISSEN_FILTER_CHIPS"
@@ -352,7 +283,7 @@
             "
             :aria-current="selectedFilter === chip ? 'page' : undefined"
           >
-            {{ chip }}
+            {{ getWissenCategoryLabel(chip) }}
           </NuxtLink>
         </div>
 
@@ -376,19 +307,20 @@
               {{ getBlogFeaturedTitle(featuredBlog) }}
             </h2>
             <p
-              class="feat-body mt-[10px] text-[18px] font-medium leading-[27px] text-black"
+              class="feat-body mt-[16px] min-h-[102px] text-[18px] font-medium leading-[27px] text-black"
             >
               {{ getBlogExcerpt(featuredBlog) }}
             </p>
             <p
-              class="mt-[9px] text-[20px] font-normal leading-[28px] text-black"
+              class="mt-[16px] text-[20px] font-normal leading-[28px] text-black"
             >
-              ⏱️ {{ getBlogCardMeta(featuredBlog) }}
+              {{ getWissenCategoryLabel(featuredBlog.category) }} ·
+              {{ featuredBlog.readTime }}
             </p>
             <a
               :href="`/wissen/${featuredBlog.slug}`"
               class="btn-primary mt-[16px]"
-              style="width: 187px"
+              style="width: 198px"
             >
               Weiterlesen →
             </a>
@@ -434,9 +366,9 @@
 
         <!-- ============================= ARTICLE GRID (Alle) ============================= -->
         <template v-if="isAlleSelected">
-          <template v-for="cat of alleSections" :key="cat.label">
+          <template v-for="cat of alleSections" :key="cat.filter">
             <div
-              class="absolute bg-black/10"
+              class="absolute bg-[#4b4c56]"
               :style="{
                 left: '120px',
                 top: cat.divider + 'px',
@@ -444,87 +376,65 @@
                 height: '1px',
               }"
             ></div>
-            <p
-              class="absolute text-[20px] font-medium leading-[25px] text-black"
-              :style="{ left: '120px', top: cat.labelTop + 'px' }"
-            >
-              {{ cat.label }}
-            </p>
             <div
-              v-for="(row, ri) of cat.rows"
-              :key="cat.label + '-row-' + ri"
+              class="absolute flex items-baseline justify-between"
+              :style="{
+                left: '120px',
+                top: cat.divider + DIVIDER_TO_LABEL + 'px',
+                width: CARD_GRID_WIDTH + 'px',
+              }"
+            >
+              <h2 class="text-[20px] font-medium leading-[25px] text-black">
+                {{ getWissenCategoryLabel(cat.filter) }}
+              </h2>
+              <NuxtLink
+                v-if="cat.hasMore"
+                :to="getWissenFilterPath(cat.filter)"
+                class="text-[16px] font-medium leading-[20px] text-[#134074] transition hover:opacity-70"
+                :aria-label="`Mehr anzeigen: ${getWissenCategoryLabel(cat.filter)}`"
+                :aria-current="undefined"
+              >
+                Mehr anzeigen →
+              </NuxtLink>
+            </div>
+            <div
               class="absolute grid items-stretch"
               :style="{
                 left: CARD_GRID_LEFT + 'px',
-                top: row.top + 'px',
+                top: cat.divider + DIVIDER_TO_CARDS + 'px',
                 width: CARD_GRID_WIDTH + 'px',
-                height: row.height + 'px',
+                height: cat.height + 'px',
                 gridTemplateColumns: `repeat(${CARD_COLS}, ${CARD_WIDTH}px)`,
                 columnGap: CARD_GAP_X + 'px',
               }"
             >
               <BlogCanvasCard
-                v-for="b of row.blogs"
+                v-for="b of cat.blogs"
                 :key="b.slug"
                 :blog="b"
                 :fallback-image="CARD_FALLBACK"
               />
             </div>
-            <NuxtLink
-              :to="getWissenFilterPath(cat.filter)"
-              class="absolute text-[16px] font-medium leading-[20px] text-[#134074] transition hover:opacity-70"
-              :style="{ left: '120px', top: cat.mehrTop + 'px' }"
-              :aria-current="undefined"
-            >
-              Mehr anzeigen →
-            </NuxtLink>
           </template>
         </template>
 
-        <!-- ============================= MID CTA BANNER ============================= -->
-        <section
-          class="absolute overflow-hidden rounded-[60px]"
+        <!-- radial glow behind the last cards and the newsletter -->
+        <div
+          class="pointer-events-none absolute overflow-hidden"
           :style="{
-            left: '62px',
-            top: midBannerTop + 'px',
-            width: '1389px',
-            height: '391px',
+            left: '0',
+            top: newsletterTop - 364 + 'px',
+            width: '1512px',
+            height: '992px',
+            zIndex: -1,
           }"
         >
-          <NuxtImg
-            :src="`${IMG}/midbanner-bg.jpg`"
-            class="absolute inset-0 h-full w-full object-cover"
-            alt="Wissen ist gut. Umsetzung ist besser."
-          />
-          <div
-            class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.62)"
-          ></div>
-          <h2
-            class="absolute left-0 w-full text-center text-[30px] font-semibold leading-[36px] text-white"
-            style="top: 77px"
-          >
-            Wissen ist gut. Umsetzung ist besser.
-          </h2>
-          <p
-            class="absolute left-1/2 -translate-x-1/2 text-center text-[18px] font-normal leading-[25px] text-white"
-            style="top: 135px; width: 634px"
-          >
-            Buchen Sie Ihre kostenlose Sichtbarkeitsanalyse — wir zeigen Ihnen
-            konkret, welche dieser Strategien für Ihr KMU den grössten Hebel
-            haben.
-          </p>
-          <a
-            :href="BEXO_CTA_TERMIN.href"
-            class="btn-primary absolute left-1/2 -translate-x-1/2"
-            style="top: 219px; width: 300px"
-          >
-            Kostenlose Analyse anfordern
-          </a>
-        </section>
+          <div class="glow absolute" style="left: 622px; top: 0"></div>
+        </div>
 
         <!-- ============================= NEWSLETTER ============================= -->
         <section
+          v-if="SHOW_NEWSLETTER"
           class="absolute rounded-[80px] bg-[#ecf6ff]"
           :style="{
             left: '219px',
@@ -537,16 +447,17 @@
             class="absolute left-1/2 -translate-x-1/2 text-center text-[32px] font-semibold leading-[38px] text-black"
             style="top: 44px; width: 1000px"
           >
-            Neues Wissen — direkt in Ihr Postfach.
+            Neues Wissen direkt in Ihr Postfach.
           </h2>
           <p
             class="absolute left-1/2 -translate-x-1/2 text-center text-[18px] font-normal leading-[22px] text-black"
             style="top: 106px; width: 864px"
           >
-            Jeden Monat: die wichtigsten Entwicklungen zu SEO, KI-Sichtbarkeit
-            und digitalem Marketing — kompakt zusammengefasst für KMU-Inhaber in
-            der Deutschschweiz. Kein Spam. Abmeldung jederzeit.
+            Jeden Monat die wichtigsten Entwicklungen zu SEO, KI-Sichtbarkeit
+            und digitalem Marketing, kompakt für KMU-Inhaber in der
+            Deutschschweiz. Abmeldung jederzeit.
           </p>
+          <!-- No newsletter service exists yet, so there is no email field. -->
           <div
             class="absolute flex items-center justify-between rounded-[30px] border-[0.5px] border-black bg-white"
             style="
@@ -558,81 +469,23 @@
             "
           >
             <span class="text-[16px] font-normal leading-[19px] text-black/70">
-              E-Mail-Adresse
+              Anmeldung über unser Kontaktformular
             </span>
             <a
-              :href="BEXO_CTA_TERMIN.href"
+              :href="BEXO_CTA_KONTAKT.href"
               class="btn-primary"
               style="width: 237px"
             >
-              Termin vereinbaren
+              Anmelden
             </a>
           </div>
           <p
             class="absolute left-1/2 -translate-x-1/2 text-center text-[16px] font-normal leading-[19px] text-black"
             style="top: 286px; width: 1000px"
           >
-            Wir senden max. 1× pro Monat. Keine Weitergabe an Dritte.
+            Wir senden höchstens einmal pro Monat.
           </p>
         </section>
-
-        <!-- ============================= WISSEN NACH THEMA ============================= -->
-        <section
-          class="absolute bg-[#f9f9f9]"
-          :style="{
-            left: '0',
-            top: topicsSectionTop + 'px',
-            width: '1512px',
-            height: '826px',
-          }"
-        >
-          <p
-            class="absolute text-[18px] font-semibold leading-[22px] text-[#0e2138]"
-            style="left: 120px; top: 64px"
-          >
-            Alle Themen
-          </p>
-          <h2
-            class="absolute text-[30px] font-semibold leading-[36px] text-[#0e2138]"
-            style="left: 120px; top: 102px; width: 1021px"
-          >
-            Wissen nach Thema.
-          </h2>
-        </section>
-        <div
-          v-for="t of topics"
-          :key="t.title"
-          class="absolute rounded-[30px] border border-[#cbc3c3] bg-[#f9f9f9]"
-          :style="{
-            left: t.left + 'px',
-            top: topicsCardsTop + t.row * TOPIC_CARD_ROW_GAP + 'px',
-            width: '408px',
-            height: '286px',
-          }"
-        >
-          <span
-            class="absolute text-[28px] leading-none"
-            style="left: 40px; top: 27px"
-          >
-            {{ t.icon }}
-          </span>
-          <div class="absolute" style="left: 40px; top: 85px; width: 328px">
-            <h3 class="text-[20px] font-semibold leading-[28px] text-[#0e2138]">
-              {{ t.title }}
-            </h3>
-            <p
-              class="mt-[8px] text-[16px] font-normal leading-[24px] text-[#0e2138]"
-            >
-              {{ t.body }}
-            </p>
-            <a
-              href="#"
-              class="mt-[16px] block text-[16px] font-normal leading-[24px] text-[#134074] hover:opacity-70"
-            >
-              Alle Artikel →
-            </a>
-          </div>
-        </div>
 
         <!-- ============================= BILLBOARD BAND ============================= -->
         <section
@@ -641,7 +494,7 @@
             left: '0',
             top: billboardTop + 'px',
             width: '1512px',
-            height: '679px',
+            height: BILLBOARD_H + 'px',
           }"
         >
           <NuxtImg
@@ -651,29 +504,28 @@
           />
           <div
             class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.55)"
+            style="background: rgba(14, 33, 56, 0.75)"
           ></div>
           <h2
             class="absolute text-[40px] font-semibold leading-[56px] text-white"
             style="left: 136px; top: 257px; width: 498px"
           >
-            Sie wollen nicht nur lesen — sondern umsetzen?
+            Sie möchten umsetzen, was Sie hier lesen?
           </h2>
           <p
             class="absolute text-[20px] font-normal leading-[28px] text-white"
             style="left: 136px; top: 393px; width: 639px"
           >
-            Buchen Sie Ihre kostenlose 20-minütige Sichtbarkeitsanalyse.
-            <br />
-            Wir analysieren Ihre aktuelle digitale Sichtbarkeit in 20 Minuten —
-            kostenlos und konkret.
+            Buchen Sie ein Gespräch von 20 Minuten. Wir schauen uns Ihre
+            aktuelle Google-Präsenz an und sagen Ihnen konkret, was als Nächstes
+            sinnvoll ist.
           </p>
           <a
             :href="BEXO_CTA_TERMIN.href"
             class="btn-primary absolute"
-            style="left: 136px; top: 513px; width: 370px"
+            style="left: 136px; top: 501px; width: 317px"
           >
-            Jetzt Sichtbarkeitsanalyse anfordern
+            20 Minuten Gespräch buchen
           </a>
         </section>
 
@@ -692,13 +544,20 @@
     position: relative;
     width: 1512px;
     flex: none;
+    isolation: isolate;
     background: #ffffff;
+  }
+  .glow {
+    width: 1069px;
+    height: 992px;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 175, 204, 0.41) 0%,
+      rgba(189, 224, 254, 0) 100%
+    );
   }
   .feat-body {
     font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  }
-  .card-shadow {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   }
 
   .nav-logo {

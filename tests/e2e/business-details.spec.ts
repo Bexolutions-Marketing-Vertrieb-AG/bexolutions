@@ -102,8 +102,14 @@ test.describe("Business details (NAP)", () => {
 
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto("/kontakt")
+    // Once in the contact details and once in the footer.
+    const desktopPhones = page
+      .locator(".bexo-canvas-wrap")
+      .getByText("+41 62 897 22 44")
+    await expect(desktopPhones).toHaveCount(2)
+    await expect(desktopPhones.first()).toBeVisible()
     await expect(
-      page.locator(".bexo-canvas-wrap").getByText("+41 62 897 22 44"),
+      page.locator(".bexo-canvas-wrap footer").getByText("+41 62 897 22 44"),
     ).toBeVisible()
   })
 
@@ -122,13 +128,27 @@ test.describe("Business details (NAP)", () => {
     expect(html).not.toContain("Indonesien")
   })
 
-  test("Über uns mentions the remote team without foreign addresses", async ({
-    page,
-  }) => {
+  test("Über uns no longer shows the location map", async ({ page }) => {
     await page.goto("/ueber-uns")
     const html = await page.content()
-    expect(html).toContain("arbeitet remote aus Mexiko und Bali")
-    expect(html).toContain("Remote-Team")
+    for (const removed of [
+      "worldmap",
+      "Wir sind wo Sie uns brauchen",
+      "Remote-Team",
+      "Mexiko",
+      "Indonesien",
+    ]) {
+      expect(html).not.toContain(removed)
+    }
+  })
+
+  test("Zofingen reference no longer names an Orbitype partner status", async ({
+    page,
+  }) => {
+    await page.goto("/referenz-zofingen")
+    const html = await page.content()
+    expect(html).not.toContain("Premium-Partner")
+    expect(html).not.toContain("Reseller-Partner")
   })
 
   test("llms.txt uses the legal name", async ({ request }) => {

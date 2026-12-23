@@ -14,16 +14,17 @@
   useCanvasScale(canvasRef)
 
   const IMG = "/images/referenz-zofingen"
-  const HOME = "/images/startseite"
+  const ARTICLE = "/wissen/zofingen-treuhand-seo-fallstudie-organische-besucher"
 
   useHead({
-    title: "Referenz: Zofingen Treuhand AG — Bexolutions",
+    title: "Referenz Zofingen Treuhand: mehr Mandate über Google",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/referenz-zofingen",
-    title: "Referenz: Zofingen Treuhand AG — Bexolutions",
+    title: "Referenz Zofingen Treuhand: mehr Mandate über Google",
     description:
       "Case Study: Wie Zofingen Treuhand AG mit Bexolutions organische SEO-Besucher und neue Mandanten gewonnen hat.",
     breadcrumbs: [
@@ -40,21 +41,42 @@
   ]
 
   // ---- Results grid (2 x 3) ----
+  // Figures and periods as given in the design (Nov. 2024 – July 2026).
   const cells = [
-    { left: 0, top: 1269, label: "mehr Klicks pro Monat", value: "+200%" },
-    { left: 504, top: 1269, label: "mehr Google-Impressionen", value: "+302%" },
-    { left: 1008, top: 1269, label: "organische Besucher", value: "1'704" },
-    { left: 0, top: 1612, label: "Engagement-Rate", value: "60%" },
+    {
+      left: 0,
+      top: 1269,
+      right: 29,
+      label: "mehr Klicks pro Monat",
+      value: "+200%",
+    },
     {
       left: 504,
-      top: 1612,
-      label: "Google-Rankings (Kernbegriffe)",
-      value: "Top 3",
+      top: 1269,
+      right: 25,
+      label: "mehr Google-Impressionen",
+      value: "+302%",
     },
     {
       left: 1008,
+      top: 1269,
+      right: 38,
+      label: "Sitzungen aus der Google-Suche",
+      value: "5'394",
+    },
+    {
+      left: 0,
       top: 1612,
-      label: "bis zur Teamvergrösserung",
+      right: 29,
+      label: "Google-Rankings (Kernbegriffe)",
+      value: "Top 3",
+    },
+    { left: 504, top: 1612, right: 25, label: "Messzeitraum", value: "21 Mt." },
+    {
+      left: 1008,
+      top: 1612,
+      right: 38,
+      label: "Zeitraum der Mehranfragen laut Kunde",
       value: "16 Mt.",
     },
   ]
@@ -63,84 +85,33 @@
   const cards = [
     {
       left: 120,
-      top: 2955,
-      icon: "🔍",
+      top: 3131,
       title: "SEO-Content-Strategie",
-      body: "Auf Basis detaillierter Keyword-Recherche eine thematische Content-Strategie — ausgerichtet auf die tatsächlichen Suchanfragen potenzieller Mandanten. Schwerpunkte: Grundstückgewinnsteuer, Kapitalgewinnsteuer, Immobilien GmbH, Erbschaftssteuer, Buchhaltung für KMU.",
-      bodyFs: 16,
-      bodyLh: 24,
+      body: "Auf Basis einer Keyword-Recherche eine thematische Content-Strategie, ausgerichtet auf die Suchanfragen potenzieller Mandanten. Schwerpunkte waren Steuer- und Immobilienthemen sowie Buchhaltung für KMU.",
     },
     {
       left: 554,
-      top: 2955,
-      icon: "📊",
-      title: "15+ optimierte Fachbeiträge",
-      body: "Über 15 tiefgründige, SEO-optimierte Fachbeiträge — recherchiert, getextet, mit FAQPage-Schema ausgezeichnet und für KI-Zitierbarkeit strukturiert. Philippe Bally prüfte fachlich, wir übernahmen Publikation und technische Optimierung.",
-      bodyFs: 16,
-      bodyLh: 24,
+      top: 3131,
+      title: "Fachbeiträge mit fachlicher Prüfung",
+      body: "Tiefgründige, SEO-optimierte Fachbeiträge, recherchiert und getextet von unserem Team. Philippe Bally prüfte fachlich, wir übernahmen Publikation und technische Optimierung.",
     },
     {
       left: 988,
-      top: 2955,
-      icon: "🚀",
-      title: "Google Business Profile Optimierung",
-      body: "Vollständige Neuausrichtung: korrekte Kategorien, vollständige Leistungsbeschreibungen, professionelle Fotos, wöchentliche Beiträge, aktives Bewertungsmanagement. Resultat: deutlich verbesserte Sichtbarkeit in der lokalen Map-Box.",
-      bodyFs: 14,
-      bodyLh: 21,
+      top: 3131,
+      title: "Google Unternehmensprofil",
+      body: "Neuausrichtung mit korrekten Kategorien, vollständigen Leistungsbeschreibungen, professionellen Fotos, regelmässigen Beiträgen und Unterstützung beim Bewertungsmanagement.",
     },
     {
       left: 335,
-      top: 3337,
-      icon: "🗺️",
-      title: "Lokale & nationale Sichtbarkeit",
-      body: "Listing-Management auf 30+ Schweizer Plattformen für konsistente Datenpräsenz und starke lokale SEO-Signale. Aufbau von Backlinks über Branchenverzeichnisse und relevante lokale Quellen.",
-      bodyFs: 16,
-      bodyLh: 24,
+      top: 3513,
+      title: "Lokale Sichtbarkeit",
+      body: "Einträge in Schweizer Verzeichnissen für konsistente Daten und lokale Signale. Aufbau von Verweisen über Branchenverzeichnisse und relevante lokale Quellen.",
     },
     {
       left: 769,
-      top: 3337,
-      icon: "📈",
-      title: "GEO Readiness",
-      body: "Strukturierung aller Inhalte für KI-Zitierbarkeit: TL;DR-Struktur, FAQPage- und LocalBusiness-Schema, klare Antwortblöcke für Anfragen wie „Welches Treuhandbüro empfiehlt sich in Zofingen?“ — damit Zofingen Treuhand AG auch in ChatGPT, Google AI Mode und Perplexity erscheint.",
-      bodyFs: 16,
-      bodyLh: 24,
-    },
-  ]
-
-  // ---- Detail panel stats (grey box, right) ----
-  const detailStats = [
-    { top: 3815, value: "+200%", label: "Mehr Klicks / Monat", line: true },
-    { top: 3947, value: "12", label: "Keywords in den Top 10", line: true },
-    { top: 4079, value: "60%", label: "Engagement-Rate organisch", line: true },
-    { top: 4211, value: "1705", label: "SEO-Sitzungen", line: false },
-  ]
-
-  const rankings =
-    "zofingen treuhand ag — Platz 1\ntreuhand zofingen — Platz 2\nimmobilien gmbh schweiz — Platz 4\nkapitalgewinnsteuer schweiz — Platz 5\ngrundstückgewinnsteuer aargau — Platz 8"
-
-  const meaningBody =
-    "Eine 60%ige Engagement-Rate bei organischen Besuchern ist kein Zufall — es zeigt, dass die richtigen Menschen die Seite finden. Keine Zufallsbesucher. Echte Interessenten, die aktiv nach genau den Leistungen suchen, die Zofingen Treuhand AG anbietet.\n\nDie Konsequenz: So viele neue Mandanten, dass Philippe Bally sein Team personell verstärken musste. Nicht als Ziel, sondern als Notwendigkeit. Das ist das Ergebnis, das zählt — nicht Rankings, nicht Klicks, sondern echtes Geschäftswachstum."
-
-  // ---- Channel performance pills ----
-  const channels = [
-    {
-      top: 4487,
-      w: 573,
-      title: "Organische Suche (SEO)",
-      sub: "1704 Sitzungen • 60% Engagement-Rate • 71 Sek. Verweildauer",
-    },
-    {
-      top: 4563,
-      w: 573,
-      title: "Direkt (Markenbekanntheit)",
-      sub: "609 Sitzungen • 31% Engagement-Rate • wachsende Wiederkehrrate",
-    },
-    {
-      top: 4639,
-      w: 528,
-      title: "Referral (Empfehlungen)",
-      sub: "60 Sitzungen • 50% Engagement-Rate • 88 Sek. Verweildauer",
+      top: 3513,
+      title: "KI-Sichtbarkeit",
+      body: "Strukturierung der Inhalte mit klaren Antwortblöcken und strukturierten Daten, damit KI-Systeme sie gut lesen können. Das Erscheinen in KI-Antworten messen wir als Einschätzung und garantieren es nicht.",
     },
   ]
 </script>
@@ -184,9 +155,9 @@
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 237px"
+              style="width: 229px"
             >
-              Termin vereinbaren
+              Gespräch buchen
             </a>
           </div>
         </header>
@@ -194,7 +165,7 @@
         <!-- faint background wordmark -->
         <span
           class="nav-wordmark absolute"
-          style="left: 120px; top: 267px; width: 1272px; height: 108px"
+          style="left: 120px; top: 252px; width: 1272px; height: 108px"
         ></span>
 
         <!-- ============================= HERO ============================= -->
@@ -205,7 +176,7 @@
         >
           <div
             class="absolute left-0 flex w-full items-center justify-center gap-[8px]"
-            style="top: 63px"
+            style="top: 75px"
           >
             <span
               class="block h-[7px] w-[7px] rounded-full bg-[#bde0fe]"
@@ -218,26 +189,25 @@
             role="heading"
             aria-level="1"
             class="absolute text-center text-[32px] font-semibold leading-[45px] text-white"
-            style="left: 24px; top: 111px; width: 579px"
+            style="left: 24px; top: 123px; width: 579px"
           >
-            Zofingen Treuhand AG —
+            Zofingen Treuhand AG.
             <br />
-            Von 0 Anfragen über Google zur
+            Mehr Anfragen über Google,
             <br />
-            Teamvergrösserung in 16 Monaten.
+            Team verstärkt.
           </div>
           <p
             class="absolute text-center text-[18px] font-normal leading-[25px] text-white"
-            style="left: 88px; top: 274px; width: 451px"
+            style="left: 88px; top: 286px; width: 451px"
           >
             Inhabergeführtes Treuhandbüro für Privatkunden und KMU in der Region
-            Zofingen, Kanton Aargau. Massnahme: SEO-Content-Strategie, Google
-            Business Profile Optimierung, lokale und nationale Sichtbarkeit
-            durch Bexolutions.
+            Zofingen, Kanton Aargau. Bexolutions unterstützt mit SEO-Content,
+            Google Unternehmensprofil und lokaler Sichtbarkeit.
           </p>
           <div
             class="absolute left-0 flex w-full items-center justify-center gap-[8px]"
-            style="top: 553px"
+            style="top: 540px"
           >
             <span
               class="grid h-[18px] w-[18px] place-items-center rounded-[4px] bg-[#bde0fe] text-[11px] text-[#0e2138]"
@@ -285,22 +255,33 @@
         >
           <span
             class="absolute text-right text-[18px] font-medium leading-[24px] tracking-[-0.54px] text-black"
-            style="top: 30px; right: 44px; left: 44px"
+            :style="{ top: '40px', right: c.right + 'px', left: '44px' }"
           >
             {{ c.label }}
           </span>
           <span
             class="absolute text-right text-[100px] font-semibold leading-none tracking-[-5px] text-[#13315c]"
-            style="bottom: 40px; right: 34px; left: 0"
+            :style="{ bottom: '40px', right: c.right + 'px', left: 0 }"
           >
             {{ c.value }}
           </span>
         </div>
+        <p
+          class="absolute text-center text-[15px] font-normal leading-[22px] text-[#596b80]"
+          style="left: 277px; top: 1991px; width: 958px"
+        >
+          Unsere Messung bei Zofingen Treuhand AG, Kanton Aargau. Messzeitraum
+          November 2024 bis Juli 2026. Klicks pro Monat: November 2024 bis
+          Februar 2026. Organische Sitzungen: Februar bis Juli 2026. Quelle
+          Google Search Console und Google Analytics. Die Zahlen sind Messwerte
+          dieser Website und kein Versprechen für andere Websites. Das Zitat
+          unten ist die Aussage des Kunden.
+        </p>
 
         <!-- ============================= TESTIMONIAL ============================= -->
         <div
           class="absolute overflow-hidden rounded-[24px]"
-          style="left: 120px; top: 2051px; width: 620px; height: 630px"
+          style="left: 120px; top: 2191px; width: 620px; height: 630px"
         >
           <NuxtImg
             :src="`${IMG}/testimonial.jpg`"
@@ -310,11 +291,11 @@
         </div>
         <section
           class="absolute overflow-hidden rounded-[24px] bg-[#f9f9f9]"
-          style="left: 765px; top: 2051px; width: 627px; height: 630px"
+          style="left: 765px; top: 2191px; width: 627px; height: 630px"
         >
           <div
             class="absolute left-0 flex w-full items-center justify-center gap-[8px]"
-            style="top: 91px"
+            style="top: 101px"
           >
             <span
               class="block h-[7px] w-[7px] rounded-full bg-[#bde0fe]"
@@ -325,7 +306,7 @@
           </div>
           <p
             class="absolute text-center text-[18px] font-normal italic leading-[26px] text-black"
-            style="left: 72px; top: 151px; width: 483px"
+            style="left: 72px; top: 161px; width: 483px"
           >
             «Wir haben Bexolutions mit der Optimierung unserer digitalen
             Sichtbarkeit beauftragt. Die Anzahl der Anfragen über unsere Website
@@ -338,31 +319,31 @@
             Massnahmen zuverlässig um. Wir können die Zusammenarbeit
             uneingeschränkt empfehlen.»
           </p>
-          <div class="absolute left-0 w-full text-center" style="top: 499px">
-            <p class="text-[16px] font-medium leading-[23px] text-black">
-              — Philippe Bally, Inhaber,
-            </p>
-            <p class="text-[16px] font-medium leading-[23px] text-black/50">
-              Zofingen Treuhand AG
-            </p>
-          </div>
+          <p
+            class="absolute left-0 w-full text-center text-[16px] font-medium leading-[23px] text-black"
+            style="top: 509px"
+          >
+            — Philippe Bally, Zofingen Treuhand AG
+          </p>
         </section>
 
         <!-- ============================= MASSNAHMEN ============================= -->
         <p
           class="absolute text-[18px] font-semibold leading-[22px] text-[#0e2138]"
-          style="left: 120px; top: 2809px"
+          style="left: 120px; top: 2949px"
         >
           Die Massnahmen
         </p>
         <h2
           class="absolute text-[30px] font-semibold leading-[36px] text-[#0e2138]"
-          style="left: 120px; top: 2847px; width: 1021px"
+          style="left: 120px; top: 2987px; width: 1021px"
         >
-          Was wir konkret umgesetzt haben.
+          SEO, Google Unternehmensprofil und
+          <br />
+          lokale Sichtbarkeit, konkret umgesetzt.
         </h2>
         <div
-          v-for="card of cards"
+          v-for="(card, i) of cards"
           :key="card.title"
           class="absolute rounded-[30px] border border-[#cbc3c3] bg-[#f9f9f9]"
           :style="{
@@ -373,346 +354,136 @@
           }"
         >
           <span
-            class="absolute text-[28px] leading-none"
+            class="absolute text-[32px] font-semibold leading-[45px] text-[#0e2138]"
             style="left: 40px; top: 27px"
           >
-            {{ card.icon }}
+            {{ i + 1 }}
           </span>
           <div class="absolute" style="left: 40px; top: 85px; width: 328px">
             <h3 class="text-[20px] font-semibold leading-[28px] text-[#0e2138]">
               {{ card.title }}
             </h3>
-            <p
-              class="mt-[10px] text-[#0e2138]"
-              :style="{
-                fontSize: card.bodyFs + 'px',
-                lineHeight: card.bodyLh + 'px',
-              }"
-            >
+            <p class="mt-[7px] text-[16px] leading-[24px] text-[#0e2138]">
               {{ card.body }}
             </p>
           </div>
         </div>
 
-        <!-- ============================= DETAIL RESULTS ============================= -->
-        <!-- backgrounds -->
-        <div
-          class="absolute bg-[#f9f9f9]"
-          style="left: 0; top: 3763px; width: 1512px; height: 1036px"
-        ></div>
-        <div
-          class="absolute bg-white"
-          style="left: 0; top: 4110px; width: 1512px; height: 289px"
-        ></div>
-        <div
-          class="absolute bg-[#e6ebed]"
-          style="left: 809px; top: 3763px; width: 703px; height: 636px"
-        ></div>
-        <div
-          class="absolute"
-          style="
-            left: 328px;
-            top: 4241px;
-            width: 773px;
-            height: 647px;
-            background: radial-gradient(
-              closest-side,
-              rgba(189, 224, 254, 0.6) 0%,
-              rgba(189, 224, 254, 0) 100%
-            );
-          "
-        ></div>
-
-        <p
-          class="absolute text-[18px] font-semibold leading-[22px] text-[#0e2138]"
-          style="left: 120px; top: 3869px"
-        >
-          Die Zahlen im Detail
-        </p>
-        <h2
-          class="absolute text-[40px] font-semibold leading-[48px] text-[#0e2138]"
-          style="left: 120px; top: 3907px; width: 566px"
-        >
-          Die Resultate — vollständig und transparent.
-        </h2>
-        <!-- big +302% -->
-        <span
-          class="absolute text-[128px] font-semibold leading-none tracking-[-4px] text-black"
-          style="left: 129px; top: 4143px"
-        >
-          +302%
-        </span>
-        <span
-          class="absolute"
-          style="
-            left: 608px;
-            top: 4194px;
-            width: 0;
-            height: 0;
-            border-left: 15px solid transparent;
-            border-right: 15px solid transparent;
-            border-bottom: 16px solid #bde0fe;
-          "
-        ></span>
-        <p
-          class="absolute whitespace-pre-line text-[20px] font-semibold leading-[24px] text-black"
-          style="left: 608px; top: 4217px; width: 140px"
-        >
-          Mehr{{ "\n" }}Impressionen
-        </p>
-        <p
-          class="absolute text-[18px] font-medium leading-[22px] text-black"
-          style="left: 141px; top: 4311px; width: 504px"
-        >
-          Starke Entwicklung der organischen Sichtbarkeit über relevante
-          Suchanfragen im Treuhand- und Steuerbereich.
-        </p>
-
-        <!-- grey panel stats -->
-        <div
-          v-for="s of detailStats"
-          :key="s.value"
-          class="absolute"
-          :style="{ left: '876px', top: s.top + 'px', width: '400px' }"
-        >
-          <p class="text-[48px] font-semibold leading-[58px] text-black">
-            {{ s.value }}
-          </p>
-          <p class="text-[18px] font-medium leading-[22px] text-black">
-            {{ s.label }}
-          </p>
-          <div
-            v-if="s.line"
-            class="mt-[24px] bg-black/50"
-            style="width: 400px; height: 0.5px"
-          ></div>
-        </div>
-        <p
-          class="absolute text-[16px] font-light leading-[19px] text-black"
-          style="left: 877px; top: 4335px; width: 504px"
-        >
-          Teamvergrösserung nach 16 Monaten notwendig
-        </p>
-
-        <!-- top rankings -->
-        <p
-          class="absolute text-[18px] font-semibold leading-[22px] text-black"
-          style="left: 228px; top: 4511px"
-        >
-          Top Rankings
-        </p>
-        <p
-          class="absolute whitespace-pre-line text-[16px] font-medium leading-[19px] text-black"
-          style="left: 228px; top: 4545px; width: 340px"
-        >
-          {{ rankings }}
-        </p>
-
-        <!-- channel performance -->
-        <p
-          class="absolute text-[18px] font-semibold leading-[22px] text-black"
-          style="left: 767px; top: 4447px"
-        >
-          Kanal-Performance
-        </p>
-        <div
-          v-for="ch of channels"
-          :key="ch.title"
-          class="absolute rounded-[28px] border border-[#13315c]/70"
-          :style="{
-            left: '767px',
-            top: ch.top + 'px',
-            width: ch.w + 'px',
-            height: '64px',
-          }"
-        >
-          <p
-            class="absolute text-[16px] font-medium leading-[18px] text-[#0e2138]"
-            style="left: 16px; top: 10px"
-          >
-            {{ ch.title }}
-          </p>
-          <p
-            class="absolute text-[16px] font-medium leading-[18px] text-[#0e2138]"
-            style="left: 16px; top: 36px"
-          >
-            {{ ch.sub }}
-          </p>
-        </div>
-
         <!-- ============================= DARK — MEANING ============================= -->
         <section
           class="absolute overflow-hidden"
-          style="left: 0; top: 4799px; width: 1512px; height: 463px"
+          style="left: 0; top: 3951px; width: 1512px; height: 390px"
         >
           <NuxtImg
             :src="`${IMG}/dark-bg.jpg`"
-            class="absolute inset-0 h-full w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover object-[50%_80%]"
             alt="Dunkler Hintergrund — Bedeutung der Fallstudie-Zahlen"
           />
           <div
             class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.82)"
+            style="background: rgba(14, 33, 56, 0.83)"
           ></div>
           <h2
             class="absolute text-[30px] font-semibold leading-[36px] text-white"
-            style="left: 120px; top: 84px; width: 1022px"
+            style="left: 120px; top: 100px; width: 1022px"
           >
-            Was diese Zahlen im echten Geschäftsleben bedeuten.
+            Was die Zahlen für das Treuhandbüro bedeuten.
           </h2>
-          <p
-            class="absolute whitespace-pre-line text-[18px] font-medium leading-[22px] text-white"
-            style="left: 120px; top: 152px; width: 903px"
-          >
-            {{ meaningBody }}
-          </p>
           <div
-            class="absolute border-l border-white pl-[15px]"
-            style="left: 149px; top: 338px; width: 764px"
+            class="absolute text-[18px] font-medium leading-[22px] text-white"
+            style="left: 120px; top: 168px; width: 903px"
           >
-            <p class="text-[16px] font-medium italic leading-[19px] text-white">
-              «Bexolutions versteht die Anforderungen eines Treuhandbüros und
-              setzt die vereinbarten Massnahmen zuverlässig um. Wir können die
-              Zusammenarbeit uneingeschränkt empfehlen.»
+            <p>
+              Mehr Klicks und mehr Impressionen sind kein Selbstzweck.
+              Entscheidend ist, was daraus wird.
             </p>
-            <p
-              class="mt-[10px] text-[14px] font-normal leading-[17px] text-white"
+            <p class="mt-[22px]">
+              Philippe Bally schildert, dass die Anfragen über Website und
+              Google-Unternehmensprofil gestiegen sind und das Team deshalb
+              verstärkt werden musste. Das ist für ein Treuhandbüro das
+              Ergebnis, das zählt.
+            </p>
+            <!-- Not in the Figma frame: the sitemap asks for this link. -->
+            <a
+              :href="ARTICLE"
+              class="mt-[22px] inline-block underline underline-offset-4 transition hover:opacity-80"
             >
-              — Philippe Bally, Zofingen Treuhand AG
-            </p>
+              Zum Fachbeitrag über diese Fallstudie
+            </a>
           </div>
         </section>
 
-        <!-- ============================= KI ANSWERS ============================= -->
-        <section
+        <!-- ============================= CTA BANNER ============================= -->
+        <div
           class="absolute overflow-hidden"
-          style="left: 0; top: 5262px; width: 1512px; height: 426px"
+          style="left: 0; top: 4341px; width: 1512px; height: 644px"
         >
           <div
             class="absolute"
             style="
               left: 833px;
-              top: -68px;
+              top: -402px;
               width: 773px;
               height: 773px;
               background: radial-gradient(
                 closest-side,
-                rgba(189, 224, 254, 0.55) 0%,
+                rgba(189, 224, 254, 0.82) 0%,
                 rgba(189, 224, 254, 0) 100%
               );
             "
           ></div>
-          <p
-            class="absolute text-center text-[18px] font-semibold leading-[22px] text-[#0e2138]"
-            style="left: 120px; top: 96px; width: 1272px"
-          >
-            Neu ab 2026
-          </p>
-          <h2
-            class="absolute text-center text-[30px] font-semibold leading-[36px] text-[#0e2138]"
-            style="left: 120px; top: 130px; width: 1272px"
-          >
-            Zofingen Treuhand AG — auch sichtbar in KI-Antworten.
-          </h2>
-          <p
-            class="absolute text-center text-[18px] font-medium leading-[22px] text-[#0e2138]"
-            style="left: 358px; top: 198px; width: 796px"
-          >
-            Im Rahmen unserer GEO Readiness Massnahmen erscheint Zofingen
-            Treuhand AG heute nicht nur bei klassischer Google-Suche — sondern
-            zunehmend auch in den Antworten von ChatGPT, Google AI Mode und
-            Perplexity auf Anfragen wie „Welches Treuhandbüro empfiehlt sich in
-            der Region Zofingen?“ oder „Wer hilft mir mit der
-            Grundstückgewinnsteuer im Kanton Aargau?“ 93% der KI-Suchen enden
-            ohne einen Klick auf eine Website. Präsenz in der Antwort ist alles.
-            Wir bauen sie systematisch auf.
-          </p>
-        </section>
-
-        <!-- ============================= CTA BANNER ============================= -->
+        </div>
         <section
-          class="absolute overflow-hidden rounded-[60px]"
-          style="left: 62px; top: 5690px; width: 1389px; height: 454px"
+          class="absolute overflow-hidden rounded-[109px]"
+          style="left: 72px; top: 4445px; width: 1371px; height: 434px"
         >
           <NuxtImg
             :src="`${IMG}/cta-bg.jpg`"
             class="absolute inset-0 h-full w-full object-cover"
-            alt="CTA — ähnliche Resultate für Ihr Treuhandbüro"
+            alt="CTA — mehr Anfragen für Ihr Treuhandbüro"
           />
           <div
             class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.55)"
+            style="background: rgba(14, 33, 56, 0.7)"
           ></div>
           <h2
             class="absolute left-0 w-full text-center text-[30px] font-semibold leading-[36px] text-white"
-            style="top: 140px"
+            style="top: 93px"
           >
-            Ähnliche Resultate für Ihr Treuhandbüro?
+            Mehr Anfragen für Ihr Treuhandbüro?
           </h2>
           <p
             class="absolute left-1/2 -translate-x-1/2 text-center text-[18px] font-normal leading-[25px] text-white"
-            style="top: 198px; width: 634px"
+            style="top: 151px; width: 634px"
           >
-            Diese Fallstudie ist kein Einzelfall — es ist eine Methode. Dieselbe
-            Methode, die wir für Treuhandbüros in der Deutschschweiz
-            systematisch anwenden.
+            Diese Fallstudie zeigt unsere Methode an einem Beispiel. Dieselbe
+            Methode wenden wir für Treuhandbüros in der Deutschschweiz an. Die
+            Resultate sind Messwerte dieser Website und kein Versprechen.
+            Verantwortlich für Strategie und Umsetzung: Balaram Furrer,
+            Geschäftsführer und Marketingexperte.
           </p>
           <div
-            class="absolute left-1/2 flex -translate-x-1/2 items-center gap-[20px]"
-            style="top: 282px"
+            class="absolute left-1/2 flex -translate-x-1/2 items-center gap-[22px]"
+            style="top: 298px"
           >
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 372px"
+              style="width: 317px"
             >
-              Kostenlose Sichtbarkeitsanalyse anfordern
+              20 Minuten Gespräch buchen
             </a>
             <a
               href="/leistungen"
               class="btn-outline-white"
-              style="width: 328px"
+              style="width: 376px"
             >
               Mehr über unsere Treuhand-Methode
             </a>
           </div>
         </section>
 
-        <!-- ============================= ABOUT BILLBOARD BAND ============================= -->
-        <section
-          class="absolute overflow-hidden rounded-t-[200px]"
-          style="left: 0; top: 6240px; width: 1512px; height: 679px"
-        >
-          <NuxtImg
-            :src="`${HOME}/billboard.jpg`"
-            class="absolute inset-0 h-full w-full object-cover object-top"
-            alt="Digitales Bexolutions-Werbeplakat in einer Bahnhofsumgebung"
-          />
-          <div
-            class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.55)"
-          ></div>
-          <p
-            class="absolute text-[24px] font-normal leading-[34px] text-white"
-            style="left: 120px; top: 257px; width: 639px"
-          >
-            Bexolutions Marketing und Vertrieb AG ist eine
-            Full-Service-Marketingagentur mit Sitz in Hunzenschwil, Kanton
-            Aargau. Wir entwickeln komplette Marketingsysteme für KMU in der
-            Deutschschweiz — Website, Local SEO, Content, LinkedIn und
-            KI-Sichtbarkeit aus einer Hand. Offizieller Orbitype
-            Reseller-Partner. SEMrush-zertifiziert.
-          </p>
-          <a
-            href="/ueber-uns"
-            class="btn-primary absolute"
-            style="left: 120px; top: 553px; width: 262px"
-          >
-            Mehr über Bexolutions
-          </a>
-        </section>
-
-        <BexoFooter :top="6918" />
+        <BexoFooter :top="4985" />
       </div>
     </template>
   </BexoPageShell>
@@ -726,7 +497,7 @@
   .canvas {
     position: relative;
     width: 1512px;
-    height: 7572px;
+    height: 5639px;
     flex: none;
     background: #ffffff;
   }

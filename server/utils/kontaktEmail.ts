@@ -48,6 +48,7 @@ export function buildKontaktEmailHtml(form: IKontaktForm) {
     row("E-Mail", form.email),
     row("Telefon", form.phone),
     row("Unternehmen", form.company),
+    row("Website", form.website ?? ""),
     row("Thema", form.topic),
     row("Nachricht", form.message),
   ]

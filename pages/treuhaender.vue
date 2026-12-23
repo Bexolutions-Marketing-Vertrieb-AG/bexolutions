@@ -8,7 +8,7 @@
   import { useCanvasScale } from "~/composables/useCanvasScale"
   import { useMarketingPageSeo } from "~/composables/useMarketingPageSeo"
   import { BEXO_FOOTER_H } from "~/constants/bexoFooter"
-  import { BEXO_CTA_TERMIN } from "~/constants/bexoNav"
+  import { BEXO_CTA_ANALYSE, BEXO_CTA_TERMIN } from "~/constants/bexoNav"
 
   definePageMeta({ layout: false })
 
@@ -23,8 +23,8 @@
   const HOME = "/images/startseite"
   const REF = "/images/referenz-zofingen"
 
-  const FAQ_SECTION_TOP = 8872
-  const FAQ_LIST_TOP = 206
+  const FAQ_SECTION_TOP = 8818
+  const FAQ_LIST_TOP = 221
   const BILLBOARD_H = 679
 
   const faqSectionH = ref(1500)
@@ -106,13 +106,14 @@
   })
 
   useHead({
-    title: "Mehr Mandanten für Ihr Treuhandbüro — Bexolutions",
+    title: "SEO für Treuhänder: Mehr Mandanten über Google",
+    titleTemplate: null,
     htmlAttrs: { lang: "de-CH" },
   })
 
   useMarketingPageSeo({
     path: "/treuhaender",
-    title: "Mehr Mandanten für Ihr Treuhandbüro — Bexolutions",
+    title: "SEO für Treuhänder: Mehr Mandanten über Google",
     description:
       "SEO und digitales Marketing speziell für Schweizer Treuhandbüros — mehr Mandanten über Google und Local SEO mit Bexolutions.",
     breadcrumbs: [
@@ -130,97 +131,136 @@
 
   const problems = [
     {
-      top: 1439,
+      top: 1309,
+      imgTop: 114,
       title: "Empfehlungen als einziger Akquisitionskanal",
-      body: "Ihr Telefon klingelt dank langjähriger Kontakte — aber gezieltes, planbares Wachstum bleibt aus.",
-      img: true,
+      body: "Ihr Telefon klingelt dank langjähriger Kontakte, aber gezieltes, planbares Wachstum bleibt aus.",
+      bodyW: 516,
+      img: "problem.jpg",
+      alt: "Beratungsgespräch am Schreibtisch",
     },
     {
-      top: 1744,
+      top: 1614,
+      imgTop: 113,
       title: "Website ohne Wirkung",
-      body: "Ihre Website ist vorhanden, bringt aber 0 qualifizierte Anfragen. Eine Visitenkarte, keine Akquisitionsmaschine.",
+      body: "Ihre Website ist vorhanden, bringt aber kaum Anfragen.\nEine Visitenkarte, keine Akquisitionsmaschine.",
+      bodyW: 672,
+      img: "problem-website.jpg",
+      alt: "Laptop und Smartphones mit geöffneten Websites",
     },
     {
-      top: 1907,
+      top: 1918,
+      imgTop: 113,
       title: "Keine Zeit für Marketing",
-      body: "Sie sind beschäftigt mit Mandaten, Fristen und Klientenanliegen. Marketing bleibt liegen. Das kostet täglich neue Mandate.",
+      body: "Sie sind beschäftigt mit Mandaten, Fristen und Klientenanliegen. Marketing bleibt liegen, und Anfragen gehen an andere.",
+      bodyW: 588,
+      img: "problem-zeit.jpg",
+      alt: "Grosse Uhr in Nahaufnahme",
     },
     {
-      top: 2070,
+      top: 2222,
+      imgTop: 113,
       title: "Unsichtbar bei Google",
-      body: "Potenzielle Mandanten suchen nach „Steuerberatung Aargau“ oder „Grundstückgewinnsteuer Zürich“ — und finden Ihre Mitbewerber.",
+      body: "Potenzielle Mandanten suchen nach „Steuerberater in meiner Nähe“ oder „Treuhänder für KMU“ und finden Ihre Mitbewerber.",
+      bodyW: 672,
+      img: "problem-google.jpg",
+      alt: "Holzwürfel mit dem Schriftzug Google",
     },
     {
-      top: 2233,
+      top: 2526,
+      imgTop: 113,
       title: "Mitbewerber ranken höher",
-      body: "Büros mit objektiv schlechterem Service erscheinen weiter oben — weil sie früher investiert haben.",
+      body: "Wer früher in Sichtbarkeit investiert hat, steht bei Google oft weiter oben.",
+      bodyW: 444,
+      img: "problem-mitbewerber.jpg",
+      alt: "Fünf rote Spielfiguren in einer Reihe",
     },
     {
-      top: 2396,
+      top: 2830,
+      imgTop: 135,
       title: "Unsichtbar in KI-Antworten",
-      body: "Immer mehr Mandanten fragen ChatGPT oder Google AI: „Welches Treuhandbüro ist gut in Zug?“ Erscheinen Sie dort nicht, existieren Sie für diese Suchenden nicht.",
+      body: "Mandanten fragen auch ChatGPT oder Google AI nach einem Treuhandbüro in ihrer Region. Werden Sie dort nicht genannt, fehlen Sie in diesen Antworten.",
+      bodyW: 583,
+      img: "problem-ki.jpg",
+      alt: "Smartphone mit geöffnetem ChatGPT",
     },
   ]
 
+  // Case study figures and periods as given in the design (Nov. 2024 – July 2026).
   const cells = [
-    { left: 0, top: 3568, label: "mehr Klicks pro Monat", value: "+200%" },
-    { left: 504, top: 3568, label: "mehr Google-Impressionen", value: "+302%" },
-    { left: 1008, top: 3568, label: "organische Besucher", value: "1'704" },
-    { left: 0, top: 3911, label: "Engagement-Rate", value: "60%" },
+    {
+      left: 0,
+      top: 3979,
+      right: 35,
+      label: "mehr Klicks pro Monat",
+      value: "+200%",
+    },
     {
       left: 504,
-      top: 3911,
-      label: "Google-Rankings (Kernbegriffe)",
-      value: "Top 3",
+      top: 3979,
+      right: 32,
+      label: "mehr Google-Impressionen",
+      value: "+302%",
     },
     {
       left: 1008,
-      top: 3911,
-      label: "bis zur Teamvergrösserung",
+      top: 3979,
+      right: 43,
+      label: "Sitzungen aus der Google-Suche",
+      value: "5'394",
+    },
+    {
+      left: 0,
+      top: 4219,
+      right: 35,
+      label: "Google-Rankings (Kernbegriffe)",
+      value: "Top 3",
+    },
+    { left: 504, top: 4219, right: 32, label: "Messzeitraum", value: "21 Mt." },
+    {
+      left: 1008,
+      top: 4219,
+      right: 43,
+      label: "Zeitraum der Mehranfragen laut Kunde",
       value: "16 Mt.",
     },
   ]
 
   const methodRows = [
     {
-      top: 5025,
-      h: 400,
+      top: 5230,
+      h: 317,
       bg: "#ffffff",
       title: "SEO-Content-Strategie für Treuhand-Themen",
-      body: "Wir identifizieren die Suchanfragen Ihrer Zielkunden — „Grundstückgewinnsteuer Aargau“, „Steuerberatung für Selbstständige Zürich“, „Immobilien GmbH Schweiz“ — und bauen dafür gezielte Fachbeiträge auf. Inhalte, die ranken und Vertrauen aufbauen.",
-      bodyW: 624,
+      body: "Wir ermitteln die Suchanfragen Ihrer Zielkunden, etwa zu Steuerberatung in Ihrer Region oder zu Themen wie Immobilien GmbH, und bauen dafür gezielte Fachbeiträge auf. Inhalte, die gefunden werden und Vertrauen aufbauen.",
     },
     {
-      top: 5354,
-      h: 400,
+      top: 5482,
+      h: 289,
       bg: "#f8f8f8",
-      title: "15+ optimierte Fachbeiträge",
-      body: "Branchenspezifische, tiefgründige Artikel zu Steuer- und Treuhandthemen — recherchiert, getextet und SEO-optimiert von unserem Team. Sie prüfen, wir publizieren.",
-      bodyW: 624,
+      title: "Fachbeiträge, die Ihr Wissen zeigen",
+      body: "Branchenspezifische, tiefgründige Artikel zu Steuer- und Treuhandthemen, recherchiert, getextet und SEO-optimiert von unserem Team. Sie prüfen, wir publizieren.",
     },
     {
-      top: 5651,
-      h: 360,
+      top: 5706,
+      h: 289,
       bg: "#ffffff",
-      title: "Lokale & nationale Sichtbarkeit",
-      body: "Aufbau auf 30+ Schweizer Plattformen (local.ch, search.ch, Yelp, Bing, Apple Maps) für konsistente Präsenz und starke lokale Signale für Google.",
-      bodyW: 768,
+      title: "Lokale Sichtbarkeit",
+      body: "Einträge in wichtigen Schweizer Verzeichnissen wie local.ch, search.ch, Bing und Apple Maps und ein gepflegtes Google Unternehmensprofil für eine konsistente Präsenz.",
     },
     {
-      top: 5908,
-      h: 360,
+      top: 5930,
+      h: 345,
       bg: "#f8f8f8",
-      title: "KI-Sichtbarkeit & GEO Readiness",
-      body: "Mandantensuchende fragen ChatGPT oder Google AI: „Welches Treuhandbüro empfiehlt sich in Schaffhausen?“ Wir strukturieren Ihre Inhalte so, dass Sie in diesen Antworten erscheinen — mit FAQPage-Schema, strukturierten Daten und KI-optimierter Content-Architektur.",
-      bodyW: 913,
+      title: "KI-Sichtbarkeit",
+      body: "Mandantensuchende fragen auch ChatGPT oder Google AI nach einem Treuhandbüro in ihrer Region. Wir bereiten Ihre Inhalte mit strukturierten Daten und klaren Antworten so vor, dass diese Systeme sie gut lesen können. Erwähnungen können wir nicht garantieren.",
     },
     {
-      top: 6203,
-      h: 400,
+      top: 6210,
+      h: 224,
       bg: "#ffffff",
-      title: "Monatliches Reporting",
-      body: "Jeden Monat klare Zahlen: Klicks, Impressionen, Rankings, neue Anfragen — und ab sofort KI-Visibility-Tracking. Kein Bauchgefühl, nur Daten.",
-      bodyW: 714,
+      title: "Laufende Messung",
+      body: "Jeden Monat klare Zahlen zu Klicks, Impressionen, Rankings und neuen Anfragen, dazu die KI-Sichtbarkeit als Einschätzung. Kein Bauchgefühl, nur Daten.",
     },
   ]
 
@@ -240,61 +280,57 @@
     {
       left: 59,
       dark: false,
-      title: "Wir verstehen Treuhand-Themen",
-      body: "„Grundstückgewinnsteuer“, „Säule 3a“, „Erbteilung“, „Handänderungssteuer“ — wir kennen die Begriffe, die Ihre Mandanten suchen, und wissen, wie man dafür rankt. Keine Einarbeitungszeit.",
-      bodyTop: 162,
+      title: "Wir verstehen\nTreuhand-Themen",
+      body: "Wir kennen die Begriffe, die Ihre Mandanten suchen, etwa Säule 3a, Erbteilung oder Handänderungssteuer, und wissen, wie man dafür gefunden wird. Das verkürzt die Einarbeitung.",
     },
     {
       left: 419,
       dark: true,
-      title: "Keine abstrakten Kampagnen — nur organische Sichtbarkeit",
-      body: "Wir verzichten auf teure Google Ads, die sofort aufhören zu wirken, wenn das Budget endet. Unser System baut nachhaltige, organische Sichtbarkeit auf — die bleibt.",
-      bodyTop: 187,
+      title: "Organische Sichtbarkeit statt Dauerwerbung",
+      body: "Wir bauen Sichtbarkeit auf, die bleibt, auch wenn kein Werbebudget läuft. Google Ads können später dazukommen, wenn das Fundament steht.",
     },
     {
       left: 778,
       dark: false,
-      title: "SEMrush-zertifiziert",
-      body: "Unsere Local-SEO-Methodik ist offiziell von SEMrush zertifiziert — dem weltweit führenden SEO-Tool. Anerkannte Expertise, keine leeren Versprechen.",
-      bodyTop: 162,
+      title: "Ein persönlicher\nAnsprechpartner",
+      body: "Sie haben klare Verantwortung für alles, von der ersten Analyse bis zu den laufenden Resultaten.",
     },
     {
       left: 1141,
       dark: false,
-      title: "Bewiesene Resultate im Treuhandbereich",
-      body: "Nicht Theorie. Zofingen Treuhand AG ist der Beweis: +200% Klicks, Top-3-Rankings für Kernbegriffe, Teamvergrösserung notwendig nach 16 Monaten.",
-      bodyTop: 162,
+      title: "Messbare Resultate\nim Treuhandbereich",
+      body: "Ein Beispiel ist Zofingen Treuhand AG mit +200% Klicks pro Monat von November 2024 bis Februar 2026 und Top-3-Rankings für Kernbegriffe.",
     },
   ]
 
   const faqs = [
     {
       q: "Wie lange dauert es, bis ich neue Mandanten über Google bekomme?",
-      a: "Erste Verbesserungen in der lokalen Sichtbarkeit nach 4–8 Wochen, erste qualifizierte Anfragen in der Regel nach 3–4 Monaten. Zofingen Treuhand AG hatte nach 16 Monaten so viele neue Mandate, dass das Team personell verstärkt werden musste.",
+      a: "Das hängt von Ausgangslage, Region und Wettbewerb ab. Zeiträume nennen wir nach der Gratis Website-Analyse. Ein Beispiel ist Zofingen Treuhand AG mit +200% Klicks pro Monat von November 2024 bis Februar 2026 und verstärktem Team.",
     },
     {
       q: "Muss ich ein Werbebudget für Google Ads einplanen?",
-      a: "Nein. Unsere Methode basiert vollständig auf organischer Sichtbarkeit — SEO-Fachbeiträge, Google Business Profile, lokale Plattformen und KI-Sichtbarkeit. Kein Werbebudget nötig. Die Resultate sind nachhaltiger als bezahlte Anzeigen und hören nicht auf, wenn das Budget endet.",
+      a: "Nicht am Anfang. Wir bauen zuerst organische Sichtbarkeit auf, mit Fachbeiträgen, Google Unternehmensprofil, lokalen Verzeichnissen und KI-Sichtbarkeit. Google Ads können später dazukommen, wenn das Fundament steht.",
     },
     {
       q: "Was ist der Unterschied zu einer normalen Webdesign-Agentur?",
-      a: "Eine Webdesign-Agentur erstellt eine Website — und ist danach weg. Wir bauen das System dahinter: laufende SEO-Fachbeiträge, GBP-Pflege, lokale Sichtbarkeit, KI-Readiness und monatliches Reporting. Das ist kein Projekt, sondern eine Partnerschaft.",
+      a: "Eine Webdesign-Agentur liefert oft eine Website und ist dann weg. Wir bauen das System dahinter, mit laufenden Fachbeiträgen, Pflege des Unternehmensprofils, lokaler Sichtbarkeit, KI-Sichtbarkeit und laufender Messung. Das ist keine einmalige Lieferung, sondern eine Partnerschaft.",
     },
     {
-      q: "Funktioniert das auch für kleinere Treuhandbüros mit 1–3 Personen?",
-      a: "Ja — gerade für inhabergeführte Büros ist der Effekt am stärksten. Wenig Marketing-Ressourcen, aber ein klar definiertes regionales Einzugsgebiet — genau das begünstigt lokale SEO. Zofingen Treuhand AG ist ein inhabergeführtes Büro.",
+      q: "Funktioniert das auch für kleinere Treuhandbüros und Steuerberater mit 1 bis 3 Personen?",
+      a: "Das hängt von Region und Wettbewerb ab. Inhabergeführte Büros und Steuerberater haben oft wenig Marketing-Ressourcen, aber ein klar definiertes Einzugsgebiet, was lokale SEO begünstigt. Zofingen Treuhand AG ist ein inhabergeführtes Büro.",
     },
     {
       q: "Müssen wir die Fachbeiträge selbst schreiben?",
-      a: "Nein. Unser Team recherchiert, textet und optimiert alle Fachbeiträge. Sie erhalten den Entwurf zur fachlichen Prüfung — in der Regel 15–30 Minuten pro Artikel. Den Rest übernehmen wir.",
+      a: "Nein. Unser Team recherchiert, textet und optimiert die Fachbeiträge. Sie erhalten den Entwurf zur fachlichen Prüfung. Den Rest übernehmen wir.",
     },
     {
       q: "Wie unterscheidet sich Bexolutions von anderen SEO-Agenturen?",
-      a: "Wir haben uns auf Treuhandbüros in der Deutschschweiz spezialisiert — nicht als Nischen-Slogan, sondern mit nachgewiesenen Resultaten. Wir kennen die Fachbegriffe, Suchanfragen und Entscheidungslogik Ihrer Zielkunden. Eine Generalagentur muss sich das erst erarbeiten. Wir fangen sofort an.",
+      a: "Wir arbeiten gezielt für Treuhandbüros in der Deutschschweiz und kennen die Fachbegriffe, Suchanfragen und Entscheidungslogik Ihrer Zielkunden. Eine Generalagentur muss sich das erst erarbeiten. Ein Beispiel für unsere Resultate ist Zofingen Treuhand AG.",
     },
     {
       q: "Was kostet die Zusammenarbeit?",
-      a: "Eine fixe Monatspauschale — transparent, ohne versteckte Kosten. Die konkrete Rate hängt vom Leistungsumfang und Ihrer Region ab. Den besten Einstieg bietet die kostenlose 20-minütige Sichtbarkeitsanalyse.",
+      a: "Sie kennen den Preis vor dem Start, ohne Stundenhonorar und ohne Überraschungsrechnungen. Der Umfang bestimmt die Höhe. Den Einstieg bietet die Gratis Website-Analyse mit einseitiger Website-Prüfung und den fünf Massnahmen mit der grössten Wirkung.",
     },
   ]
 </script>
@@ -338,9 +374,9 @@
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 237px"
+              style="width: 229px"
             >
-              Termin vereinbaren
+              Gespräch buchen
             </a>
           </div>
         </header>
@@ -349,13 +385,13 @@
         <div
           class="absolute"
           style="
-            left: 739px;
-            top: 6px;
+            left: 370px;
+            top: 64px;
             width: 773px;
             height: 773px;
             background: radial-gradient(
               closest-side,
-              rgba(189, 224, 254, 0.5) 0%,
+              rgba(189, 224, 254, 1) 0%,
               rgba(189, 224, 254, 0) 100%
             );
           "
@@ -370,25 +406,29 @@
         >
           Mehr Mandanten für Ihr
           <br />
-          Treuhandbüro.Systematisch.
+          Treuhandbüro.
           <br />
-          Messbar. Ohne Werbebudget.
+          Systematisch und messbar.
         </div>
         <p
           class="absolute text-[18px] font-normal leading-[25px] text-[#13315c]"
-          style="left: 770px; top: 299px; width: 630px"
+          style="left: 770px; top: 299px; width: 622px"
         >
-          Wir machen Ihr Büro bei Google sichtbar — genau dann, wenn potenzielle
-          Mandanten aktiv nach Steuerberatung, Treuhand oder
-          Grundstückgewinnsteuer in Ihrer Region suchen. Kein Zufall, kein
-          Glück. Nur System.
+          Wir machen Ihr Büro bei Google sichtbar, genau dann, wenn potenzielle
+          Mandanten in Ihrer Region nach Steuerberatung oder Treuhand suchen.
+          Für Treuhandbüros prüfen wir, ob Ihre Website Vertrauen aufbaut und
+          Anfragen vorbereitet.
         </p>
         <div
           class="absolute flex items-center"
-          style="left: 763px; top: 449px; gap: 16px"
+          style="left: 852px; top: 449px; gap: 16px"
         >
-          <a :href="BEXO_CTA_TERMIN.href" class="btn-navy" style="width: 420px">
-            Kostenlose Sichtbarkeitsanalyse anfordern
+          <a
+            :href="BEXO_CTA_ANALYSE.href"
+            class="btn-navy"
+            style="width: 331px"
+          >
+            {{ BEXO_CTA_ANALYSE.label }}
           </a>
           <a href="/referenz-zofingen" class="btn-outline" style="width: 193px">
             Zur Fallstudie
@@ -405,10 +445,10 @@
             style="width: 592px"
           >
             Treuhand-Kunden haben ein konkretes Problem und suchen aktiv nach
-            einer Lösung — sie müssen nicht überzeugt werden. Die Frage ist
-            einzig: Finden sie Sie bei Google?
+            einer Lösung. Sie müssen nicht überzeugt werden. Die Frage ist, ob
+            sie Sie bei Google finden.
             <br />
-            Wir sorgen dafür, dass die Antwort Ja ist.
+            Daran arbeiten wir mit Ihnen.
           </p>
         </div>
 
@@ -423,8 +463,8 @@
           class="absolute text-center text-[18px] font-normal leading-[31px] text-[#0e2138]"
           style="left: 428px; top: 994px; width: 656px"
         >
-          Langjährige Kunden aus der Deutschschweiz und dem DACH-Raum — von der
-          inhabergeführten Treuhandkanzlei bis zum Gastronomiebetrieb.
+          Kunden aus der Deutschschweiz, vom inhabergeführten Treuhandbüro bis
+          zum Beratungsunternehmen.
         </p>
         <NuxtImg
           :src="`${IMG}/logos.jpg`"
@@ -434,26 +474,38 @@
         />
 
         <!-- ============================= PROBLEM TIMELINE ============================= -->
+        <div
+          class="absolute"
+          style="
+            left: 0;
+            top: 1781px;
+            width: 1512px;
+            height: 1430px;
+            background: linear-gradient(
+              180deg,
+              rgba(255, 238, 244, 0) 0%,
+              #ffeef4 100%
+            );
+          "
+        ></div>
         <h2
           class="absolute text-[30px] font-semibold leading-[36px] text-[#0e2138]"
-          style="left: 123px; top: 1444px; width: 408px"
+          style="left: 123px; top: 1314px; width: 408px"
         >
-          Kommt Ihnen das
-          <br />
-          bekannt vor?
+          Warum Mandanten Ihr Treuhandbüro bei Google nicht finden.
         </h2>
         <!-- vertical line + dots -->
         <div
           class="absolute bg-[#0e2138]/40"
-          style="left: 552px; top: 1432px; width: 1px; height: 1098px"
+          style="left: 552px; top: 1303px; width: 1px; height: 1843px"
         ></div>
         <div
           class="absolute h-[10px] w-[10px] rounded-full bg-[#0e2138]"
-          style="left: 548px; top: 1428px"
+          style="left: 548px; top: 1298px"
         ></div>
         <div
           class="absolute h-[10px] w-[10px] rounded-full bg-[#0e2138]"
-          style="left: 548px; top: 2521px"
+          style="left: 548px; top: 3141px"
         ></div>
 
         <div
@@ -484,20 +536,24 @@
             {{ p.title }}
           </h3>
           <p
-            class="absolute text-[18px] font-normal leading-[22px] text-black"
-            style="left: 53px; top: 39px; width: 640px"
+            class="absolute whitespace-pre-line text-[18px] font-normal leading-[22px] text-black"
+            :style="{ left: '53px', top: '39px', width: p.bodyW + 'px' }"
           >
             {{ p.body }}
           </p>
           <div
-            v-if="p.img"
             class="absolute overflow-hidden rounded-[20px]"
-            style="left: 17px; top: 114px; width: 653px; height: 157px"
+            :style="{
+              left: '17px',
+              top: p.imgTop + 'px',
+              width: '653px',
+              height: '157px',
+            }"
           >
             <NuxtImg
-              :src="`${IMG}/problem.jpg`"
+              :src="`${IMG}/${p.img}`"
               class="h-full w-full object-cover"
-              alt="Empfehlungen als einziger Akquisitionskanal für Treuhandbüros"
+              :alt="p.alt"
             />
           </div>
         </div>
@@ -505,7 +561,7 @@
         <!-- ============================= QUOTE BAND ============================= -->
         <section
           class="absolute overflow-hidden"
-          style="left: 0; top: 2670px; width: 1512px; height: 414px"
+          style="left: 0; top: 3211px; width: 1512px; height: 414px"
         >
           <NuxtImg
             :src="`${REF}/dark-bg.jpg`"
@@ -514,15 +570,15 @@
           />
           <div
             class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.78)"
+            style="background: rgba(14, 33, 56, 0.76)"
           ></div>
           <p
             class="absolute text-center text-[24px] font-semibold italic leading-[29px] text-white"
             style="left: 302px; top: 145px; width: 909px"
           >
-            «Treuhand-Kunden brauchen keine Überzeugung. Sie haben ein Problem —
-            und suchen aktiv nach einer Lösung. Die Frage ist nur: Finden sie
-            Sie?»
+            «Treuhand-Kunden brauchen keine Überzeugung. Sie haben ein Problem
+            und suchen aktiv nach einer Lösung. Die Frage ist nur, ob sie Sie
+            finden.»
           </p>
           <p
             class="absolute text-center text-[18px] font-medium leading-[22px] text-white"
@@ -533,19 +589,41 @@
         </section>
 
         <!-- ============================= CASE STUDY ============================= -->
-        <h2
-          class="absolute text-[30px] font-semibold leading-[42px] text-black"
-          style="left: 766px; top: 3208px; width: 621px"
+        <div
+          class="absolute overflow-hidden"
+          style="left: 0; top: 4598px; width: 1512px; height: 647px"
         >
-          Ein Treuhandbüro. 16 Monate. Teamvergrösserung wegen Mehranfragen.
+          <div
+            class="absolute"
+            style="
+              left: 1057px;
+              top: 0;
+              width: 773px;
+              height: 647px;
+              background: radial-gradient(
+                closest-side,
+                #bde0fe 0%,
+                rgba(189, 224, 254, 0) 100%
+              );
+            "
+          ></div>
+        </div>
+        <h2
+          class="absolute text-center text-[30px] font-semibold leading-[42px] text-black"
+          style="left: 446px; top: 3689px; width: 621px"
+        >
+          Ein Treuhandbüro. 21 Monate
+          <br />
+          Messzeitraum. Teamvergrösserung
+          <br />
+          wegen Mehranfragen.
         </h2>
         <p
-          class="absolute text-[18px] font-normal leading-[25px] text-[#0e2138]"
-          style="left: 766px; top: 3351px; width: 550px"
+          class="absolute text-center text-[18px] font-normal leading-[25px] text-[#0e2138]"
+          style="left: 446px; top: 3832px; width: 621px"
         >
-          Inhabergeführtes Büro für Privatkunden und KMU im Kanton Aargau.
-          Ausgangslage: Website vorhanden, keine Rankings, keine
-          Content-Strategie, 0 qualifizierte Anfragen über Google.
+          Inhabergeführtes Büro für Privatkunden und KMU im Kanton Aargau. Zu
+          Beginn fehlte eine Content-Strategie.
         </p>
         <!-- stats grid -->
         <div
@@ -556,27 +634,37 @@
             left: c.left + 'px',
             top: c.top + 'px',
             width: '504px',
-            height: '343px',
+            height: '240px',
             border: '0.5px solid rgba(0,0,0,0.35)',
           }"
         >
           <span
             class="absolute text-right text-[18px] font-semibold leading-[24px] text-black"
-            style="top: 30px; right: 44px; left: 44px"
+            :style="{ top: '40px', right: c.right + 'px', left: '44px' }"
           >
             {{ c.label }}
           </span>
           <span
             class="absolute text-right text-[100px] font-semibold leading-none tracking-[-5px] text-[#13315c]"
-            style="bottom: 40px; right: 34px; left: 0"
+            :style="{ top: '122px', right: c.right + 'px', left: 0 }"
           >
             {{ c.value }}
           </span>
         </div>
+        <p
+          class="absolute text-[15px] font-normal leading-[22px] text-[#596b80]"
+          style="left: 61px; top: 4477px; width: 1390px"
+        >
+          Unsere Messung bei Zofingen Treuhand AG, Kanton Aargau. Messzeitraum
+          November 2024 bis Juli 2026. Klicks pro Monat: November 2024 bis
+          Februar 2026. Organische Sitzungen: Februar bis Juli 2026. Quelle
+          Google Search Console und Google Analytics. Das Zitat unten ist die
+          Aussage des Kunden.
+        </p>
         <!-- testimonial -->
         <p
-          class="absolute text-center text-[18px] font-normal leading-[25px] text-black"
-          style="left: 329px; top: 4378px; width: 854px"
+          class="absolute text-center text-[18px] font-normal italic leading-[25px] text-black"
+          style="left: 329px; top: 4583px; width: 854px"
         >
           «Wir haben Bexolutions mit der Optimierung unserer digitalen
           Sichtbarkeit beauftragt. Die Anzahl der Anfragen über unsere Website
@@ -591,40 +679,49 @@
         </p>
         <p
           class="absolute text-center text-[16px] font-medium leading-[22px] text-black"
-          style="left: 270px; top: 4580px; width: 972px"
+          style="left: 270px; top: 4785px; width: 972px"
         >
           — Philippe Bally, Zofingen Treuhand AG
         </p>
         <a
           href="/referenz-zofingen"
           class="btn-outline absolute"
-          style="left: 607px; top: 4629px; width: 299px"
+          style="left: 607px; top: 4834px; width: 299px"
         >
           Zur vollständigen Fallstudie
         </a>
 
         <!-- ============================= METHOD ============================= -->
         <div
-          class="absolute rounded-t-[60px]"
-          style="
-            left: 0;
-            top: 4751px;
-            width: 1512px;
-            height: 700px;
-            background: linear-gradient(180deg, #ecf6ff 0%, #ffffff 70%);
-          "
-        ></div>
+          class="absolute rounded-t-[60px] bg-[#ecf6ff]"
+          style="left: 0; top: 4956px; width: 1512px; height: 395px"
+        >
+          <div
+            class="absolute"
+            style="
+              left: 120px;
+              top: 64px;
+              width: 1144px;
+              height: 268px;
+              background: radial-gradient(
+                closest-side,
+                #bde0fe 0%,
+                rgba(189, 224, 254, 0) 100%
+              );
+            "
+          ></div>
+        </div>
         <span
-          class="absolute grid place-items-center rounded-[20px] bg-[#ffeef4] text-[18px] font-normal leading-[25px] text-[#0e2138]"
-          style="left: 120px; top: 4846px; width: 343px; height: 48px"
+          class="absolute grid place-items-center rounded-[20px] bg-[#ffeef4] text-[18px] font-normal leading-[25px] text-black"
+          style="left: 120px; top: 5053px; width: 343px; height: 45px"
         >
           Unsere Methode für Treuhandbüros
         </span>
         <h2
           class="absolute text-[32px] font-semibold leading-[40px] text-[#0e2138]"
-          style="left: 120px; top: 4909px; width: 1221px"
+          style="left: 120px; top: 5114px; width: 1221px"
         >
-          Was Bexolutions für Ihr Treuhandbüro konkret umsetzt.
+          SEO und Sichtbarkeit für Treuhandbüros, konkret umgesetzt.
         </h2>
         <section
           v-for="r of methodRows"
@@ -640,13 +737,13 @@
         >
           <h3
             class="absolute text-[30px] font-semibold leading-[38px] text-[#0e2138]"
-            style="left: 115px; top: 77px; width: 1200px"
+            style="left: 115px; top: 70px; width: 520px"
           >
             {{ r.title }}
           </h3>
           <p
             class="absolute text-[20px] font-normal leading-[28px] text-black"
-            :style="{ left: '115px', top: '147px', width: r.bodyW + 'px' }"
+            style="left: 691px; top: 70px; width: 624px"
           >
             {{ r.body }}
           </p>
@@ -655,7 +752,7 @@
         <!-- ============================= PROCESS ============================= -->
         <section
           class="absolute overflow-hidden bg-[#f8f8f8]"
-          style="left: 0; top: 6535px; width: 1512px; height: 892px"
+          style="left: 0; top: 6481px; width: 1512px; height: 892px"
         >
           <div
             ref="processScrollRef"
@@ -675,13 +772,17 @@
                 class="flex shrink-0 flex-col"
                 style="width: 300px; height: 699px; padding-top: 251px"
               >
-                <p class="text-[18px] font-normal leading-[28px] text-black">
+                <p class="text-[20px] font-normal leading-[28px] text-black">
                   Ihr Weg zu mehr Mandanten
                 </p>
                 <h2
                   class="mt-[18px] text-[30px] font-semibold leading-[38px] text-[#0e2138]"
                 >
-                  Von der Analyse bis zu neuen Mandanten — in vier Schritten.
+                  Von der Analyse
+                  <br />
+                  zum Ergebnis
+                  <br />
+                  in vier Schritten.
                 </h2>
               </div>
               <div
@@ -695,16 +796,7 @@
                   class="h-full w-full object-cover"
                   :alt="s.label"
                 />
-                <div
-                  class="absolute inset-x-0 bottom-0 h-[300px]"
-                  style="
-                    background: linear-gradient(
-                      180deg,
-                      rgba(0, 0, 0, 0) 0%,
-                      rgba(0, 0, 0, 0.65) 100%
-                    );
-                  "
-                ></div>
+                <div class="absolute inset-0 bg-black/50"></div>
                 <span
                   class="absolute text-[52px] font-bold leading-[73px] text-white"
                   style="left: 32px; bottom: 108px"
@@ -725,26 +817,34 @@
         <!-- ============================= WARUM ============================= -->
         <p
           class="absolute text-center text-[18px] font-normal leading-[25px] text-[#0e2138]"
-          style="left: 671px; top: 7597px; width: 170px"
+          style="left: 671px; top: 7543px; width: 170px"
         >
           Warum Bexolutions
         </p>
         <h2
           class="absolute text-center text-[32px] font-semibold leading-[45px] text-black"
-          style="left: 369px; top: 7639px; width: 775px"
+          style="left: 369px; top: 7585px; width: 775px"
         >
           Warum Treuhandbüros Bexolutions wählen
           <br />
           und
-          <span class="text-[#bde0fe]">nicht eine andere Agentur.</span>
+          <span class="text-[#a2d2ff]">nicht eine andere Agentur.</span>
         </h2>
         <div
-          class="absolute bg-black/10"
-          style="left: 59px; top: 7777px; width: 1405px; height: 1px"
+          class="why-frame absolute"
+          style="left: 39px; top: 7469px; width: 1442px; height: 703px"
         ></div>
         <div
-          class="absolute bg-black/10"
-          style="left: 59px; top: 8226px; width: 1405px; height: 1px"
+          class="why-frame absolute"
+          style="left: 400px; top: 7722px; width: 360px; height: 450px"
+        ></div>
+        <div
+          class="why-frame absolute"
+          style="left: 39px; top: 7722px; width: 1442px; height: 450px"
+        ></div>
+        <div
+          class="why-frame absolute"
+          style="left: 760px; top: 7722px; width: 360px; height: 450px"
         ></div>
         <div
           v-for="w of whyCards"
@@ -752,16 +852,16 @@
           class="absolute overflow-hidden rounded-[24px]"
           :style="{
             left: w.left + 'px',
-            top: '7796px',
+            top: '7742px',
             width: '323px',
             height: '392px',
             background: w.dark
-              ? 'linear-gradient(150deg, #7d93ac 0%, #2b3a4d 55%, #0e2138 100%)'
+              ? 'linear-gradient(200deg, #a0bbd2 0%, #656668 55%, #4b4c56 100%)'
               : '#e6ebed',
           }"
         >
           <h3
-            class="absolute text-[20px] font-semibold leading-[25px]"
+            class="absolute whitespace-pre-line text-[20px] font-semibold leading-[25px]"
             :class="w.dark ? 'text-white' : 'text-[#0e2138]'"
             style="left: 36px; top: 94px; width: 254px"
           >
@@ -770,7 +870,7 @@
           <p
             class="absolute text-[16px] font-normal leading-[22px]"
             :class="w.dark ? 'text-white' : 'text-black'"
-            :style="{ left: '36px', top: w.bodyTop + 'px', width: '254px' }"
+            style="left: 36px; top: 162px; width: 254px"
           >
             {{ w.body }}
           </p>
@@ -779,7 +879,7 @@
         <!-- ============================= KI BAND ============================= -->
         <section
           class="absolute overflow-hidden rounded-[109px]"
-          style="left: 68px; top: 8322px; width: 1381px; height: 454px"
+          style="left: 78px; top: 8278px; width: 1371px; height: 434px"
         >
           <NuxtImg
             :src="`${IMG}/ki-bg.jpg`"
@@ -792,30 +892,27 @@
           ></div>
           <h2
             class="absolute left-0 w-full text-center text-[30px] font-semibold leading-[36px] text-white"
-            style="top: 90px"
+            style="top: 105px"
           >
             KI-Sichtbarkeit für Treuhandbüros
           </h2>
           <p
             class="absolute left-1/2 -translate-x-1/2 text-center text-[18px] font-normal leading-[25px] text-white"
-            style="top: 148px; width: 941px"
+            style="top: 163px; width: 941px"
           >
-            Potenzielle Mandanten fragen heute nicht nur Google — sie fragen
-            ChatGPT, Google AI Mode und Perplexity direkt: „Welches Treuhandbüro
-            ist empfehlenswert in Bern?“ oder „Wer hilft mir mit der
-            Grundstückgewinnsteuer in Aargau?“ 93% dieser KI-Suchen enden ohne
-            einen einzigen Klick auf eine Website. Wer in der Antwort nicht
-            erwähnt wird, existiert für diese Suchenden nicht. Wir integrieren
-            GEO Readiness — Generative Engine Optimization — als festen
-            Bestandteil unserer Treuhand-Mandate. Ihr Büro erscheint nicht nur
-            bei Google, sondern auch in den KI-Antworten von morgen.
+            Mandanten fragen heute nicht nur Google, sondern auch ChatGPT,
+            Google AI Mode und Perplexity nach einem Treuhandbüro in ihrer
+            Region. Wer in der Antwort nicht genannt wird, fehlt für diese
+            Suchenden. Wir bereiten Ihre Inhalte als festen Bestandteil unserer
+            Treuhand-Mandate so vor, dass KI-Systeme sie gut nutzen können.
+            Erwähnungen können wir nicht garantieren.
           </p>
           <a
             href="/wissen"
             class="btn-primary absolute left-1/2 -translate-x-1/2"
-            style="top: 320px; width: 358px"
+            style="top: 285px; width: 356px"
           >
-            Mehr über GEO Readiness erfahren
+            Mehr über KI-Sichtbarkeit erfahren
           </a>
         </section>
 
@@ -835,27 +932,28 @@
               background: linear-gradient(
                 180deg,
                 rgba(255, 255, 255, 0) 0%,
-                rgba(195, 218, 248, 0.4) 100%
+                rgba(195, 218, 248, 0.4) 37%,
+                rgba(255, 255, 255, 0) 73%
               );
             "
           ></div>
 
           <p
-            class="absolute text-center text-[18px] font-normal leading-[25px] tracking-[0.36px] text-[#0e2138]"
+            class="absolute text-center text-[20px] font-normal leading-[28px] tracking-[0.4px] text-[#0e2138]"
             style="left: 439px; top: 0; width: 633px"
           >
             Häufige Fragen
           </p>
           <h2
-            class="absolute text-center text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
-            style="left: 440px; top: 42px; width: 633px"
+            class="absolute text-center text-[40px] font-semibold leading-[56px] tracking-[0.8px] text-black"
+            style="left: 440px; top: 45px; width: 633px"
           >
             Was Treuhänder uns am häufigsten fragen.
           </h2>
 
           <div
             ref="faqListRef"
-            class="absolute flex flex-col gap-[20px] pb-[70px]"
+            class="absolute flex flex-col gap-[20px] pb-[63px]"
             :style="{
               left: '215px',
               top: FAQ_LIST_TOP + 'px',
@@ -871,9 +969,9 @@
               <summary
                 class="flex cursor-pointer list-none items-start justify-between gap-6"
               >
-                <h4 class="text-[20px] font-bold leading-[25px] text-black">
+                <h3 class="text-[20px] font-bold leading-[25px] text-black">
                   {{ f.q }}
-                </h4>
+                </h3>
                 <span class="relative mt-1 block h-5 w-5 shrink-0">
                   <span
                     class="absolute left-0 top-1/2 h-[3px] w-full -translate-y-1/2 rounded bg-black"
@@ -913,26 +1011,24 @@
           ></div>
           <h2
             class="absolute text-[40px] font-semibold leading-[56px] text-white"
-            style="left: 127px; top: 257px; width: 498px"
+            style="left: 127px; top: 256px; width: 498px"
           >
             Bereit für mehr Mandanten über Google?
           </h2>
           <p
             class="absolute text-[20px] font-normal leading-[28px] text-white"
-            style="left: 127px; top: 393px; width: 639px"
+            style="left: 127px; top: 392px; width: 639px"
           >
-            Buchen Sie Ihre kostenlose 20-minütige Sichtbarkeitsanalyse. Wir
-            analysieren Ihre aktuelle Google-Präsenz, zeigen Ihnen die
-            Suchanfragen Ihrer Zielkunden — und empfehlen konkret, was als
-            Nächstes zu tun ist. Keine Verpflichtung. Kein Werbebudget. Nur
-            klare Erkenntnisse.
+            Buchen Sie ein Gespräch von 20 Minuten. Wir schauen uns Ihre
+            aktuelle Google-Präsenz an, zeigen Ihnen die Suchanfragen Ihrer
+            Zielkunden und sagen Ihnen konkret, was als Nächstes zu tun ist.
           </p>
           <a
             :href="BEXO_CTA_TERMIN.href"
             class="btn-primary absolute"
-            style="left: 127px; top: 553px; width: 370px"
+            style="left: 127px; top: 500px; width: 317px"
           >
-            Jetzt Termin vereinbaren
+            20 Minuten Gespräch buchen
           </a>
         </section>
 
@@ -997,6 +1093,10 @@
   }
   .btn-outline:hover {
     background: rgba(19, 49, 92, 0.05);
+  }
+
+  .why-frame {
+    border: 0.5px solid rgba(0, 0, 0, 0.3);
   }
 
   .faq-item summary {

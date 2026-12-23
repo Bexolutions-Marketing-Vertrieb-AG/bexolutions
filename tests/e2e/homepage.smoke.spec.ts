@@ -11,7 +11,7 @@ test.describe("Homepage smoke", () => {
       desktop.getByText("Was macht Bexolutions genau?"),
     ).toBeVisible()
     await expect(
-      desktop.getByText(/Bexolutions entwickelt das komplette Marketingsystem/),
+      desktop.getByText("Häufige Fragen zu Online Marketing und SEO für KMU"),
     ).toBeVisible()
   })
 
@@ -21,29 +21,105 @@ test.describe("Homepage smoke", () => {
     await page.goto("/")
     const desktop = page.locator(".bexo-canvas-wrap")
 
-    // Hero of the Bexolutions design
-    await expect(desktop.getByText("Better Marketing Systems.")).toBeVisible()
-    // Wordmark may sit below the fold in the fixed desktop canvas.
-    await expect(
-      desktop.getByRole("img", { name: "BEXOLUTIONS", exact: true }).first(),
-    ).toBeAttached()
+    await expect(desktop.getByRole("heading", { level: 1 })).toHaveText(
+      "Online Marketing für inhabergeführte KMU in der Deutschschweiz",
+    )
 
-    const faqHeading = desktop.getByRole("heading", {
-      name: /Was KMU-Inhaber uns am häufigsten fragen\./,
-    })
-    await expect(faqHeading).toBeVisible()
-
-    // FAQ native <details> accordion: open by default, clicking the summary collapses it
+    // FAQ native <details> accordion: closed by default, the summary toggles it
     const firstFaq = desktop.locator("details.faq-item").first()
-    await expect(firstFaq).toHaveAttribute("open", "")
-    await expect(
-      firstFaq.getByText(
-        /Bexolutions entwickelt das komplette Marketingsystem/,
-      ),
-    ).toBeVisible()
-
+    const answer = firstFaq.getByText(/Wir helfen KMU, online gefunden/)
+    await expect(answer).toBeHidden()
     await firstFaq.locator("summary").click()
-    await expect(firstFaq).not.toHaveAttribute("open", "")
+    await expect(answer).toBeVisible()
+    await firstFaq.locator("summary").click()
+    await expect(answer).toBeHidden()
+  })
+
+  test("desktop home shows the new sections in order, without the old ones", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1512, height: 900 })
+    await page.goto("/")
+    const desktop = page.locator(".bexo-canvas-wrap")
+
+    const headings = [
+      "Diese KMU vertrauen uns",
+      /Zofingen Treuhand AG\s*21 Monate, mehr Anfragen über Google/,
+      "Ihre Firma ist gut, aber online kaum zu finden?",
+      "Online Marketing aus einer Hand, das Interessenten zu Anfragen führt",
+      "Von der Gratis Website-Analyse zur Anfrage in vier Schritten",
+      /Warum KMU in der Deutschschweiz\s*auf Bexolutions setzen\./,
+      /Treuhänder oder Steuerberater\?\s*SEO, die Mandanten bringt!/,
+      "Häufige Fragen zu Online Marketing und SEO für KMU",
+      /Wo steht Ihre Website heute\?\s*Wählen Sie Ihren Einstieg\./,
+    ]
+    let previousBottom = 0
+    for (const name of headings) {
+      const heading = desktop.getByRole("heading", { level: 2, name })
+      await expect(heading).toBeVisible()
+      const box = await heading.boundingBox()
+      expect(box!.y, String(name)).toBeGreaterThan(previousBottom)
+      previousBottom = box!.y + box!.height
+    }
+
+    await expect(desktop.locator(".stat-num")).toHaveText([
+      "+200%",
+      "+302%",
+      "5'394",
+      "Top 3",
+      "60%",
+    ])
+
+    for (const removed of [
+      "Better Marketing Systems",
+      "Mehr Kunden über Google und KI",
+      "93% der KI-Suchen",
+      "1'704",
+    ]) {
+      await expect(desktop).not.toContainText(removed)
+    }
+  })
+
+  test("desktop FAQ shows the confirmed prices", async ({ page }) => {
+    await page.goto("/")
+    const priceFaq = page
+      .locator(".bexo-canvas-wrap details.faq-item")
+      .filter({ hasText: "Was kostet die Zusammenarbeit mit Bexolutions?" })
+    await priceFaq.locator("summary").click()
+    const answer = priceFaq.locator("p")
+    await expect(answer).toBeVisible()
+    const text = (await answer.textContent()) ?? ""
+    expect(text.match(/CHF [\d']+/g)).toEqual([
+      "CHF 5'490",
+      "CHF 1'500",
+      "CHF 2'990",
+      "CHF 790",
+    ])
+  })
+
+  test("desktop home buttons lead to pages that exist", async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 1512, height: 900 })
+    await page.goto("/")
+    const desktop = page.locator(".bexo-canvas-wrap")
+
+    await expect(
+      desktop.getByRole("link", { name: "Gespräch buchen" }),
+    ).toHaveAttribute("href", "https://calendly.com/bexolutions/discovery-call")
+
+    for (const [name, count] of [
+      ["Gratis Website-Analyse starten", 2],
+      ["Fallstudie ansehen", 2],
+      ["Zur vollständigen Fallstudie", 1],
+      ["Mehr erfahren", 1],
+    ] as const) {
+      const links = desktop.getByRole("link", { name })
+      await expect(links).toHaveCount(count)
+      const href = await links.first().getAttribute("href")
+      expect((await request.get(href!)).status(), `${name}: ${href}`).toBe(200)
+    }
   })
 
   test("serves robots, sitemaps, and llms routes", async ({

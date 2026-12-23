@@ -82,6 +82,7 @@ export function buildNoteBody(form: IKontaktForm) {
     ["Ansprache", clean(form.salutation, 30)],
     ["Telefon", clean(form.phone, 50)],
     ["Unternehmen", clean(form.company)],
+    ["Website", clean(form.website)],
     ["Einstiegsseite", clean(a.landing_page)],
     ["Verweisende Website", clean(a.referrer)],
     ["utm_source", clean(a.utm_source)],

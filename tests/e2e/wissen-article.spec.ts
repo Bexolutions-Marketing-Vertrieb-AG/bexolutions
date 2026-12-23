@@ -10,4 +10,22 @@ test.describe("Wissen article page", () => {
     await expect(page.locator(".bexo-canvas-wrap h1")).toHaveCount(1)
     await expect(page.locator(".bexo-mobile h1")).toHaveCount(0)
   })
+
+  test("Zofingen case study uses the confirmed session figure everywhere", async ({
+    page,
+  }) => {
+    await page.goto(
+      "/wissen/zofingen-treuhand-seo-fallstudie-organische-besucher",
+    )
+    await expect(page.locator("h1")).toContainText("5'394 organische Sitzungen")
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /5’394 organische Sitzungen von Februar bis Juli 2026/,
+    )
+    await expect(page.locator(".bexo-canvas-wrap")).toContainText(
+      "5’394 (Feb. bis Juli 2026)",
+    )
+    // Page source: also covers title, structured data and image texts.
+    expect(await page.content()).not.toMatch(/1['’]?704/)
+  })
 })

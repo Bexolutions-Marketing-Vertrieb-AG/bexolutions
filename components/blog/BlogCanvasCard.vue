@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { IBlog } from "~/types/dto/IBlog"
-  import { getBlogCardMeta, getBlogCardTitle } from "~/utils/blogs"
+  import { getWissenCategoryLabel } from "~/constants/wissenCategories"
+  import { getBlogCardTitle } from "~/utils/blogs"
 
   defineProps<{
     blog: IBlog
@@ -27,7 +28,7 @@
       >
         <span class="block h-[7px] w-[7px] rounded-full bg-[#bde0fe]"></span>
         <span class="text-[12px] font-medium leading-[17px] text-white">
-          {{ blog.category }}
+          {{ getWissenCategoryLabel(blog.category) }}
         </span>
       </div>
     </div>
@@ -36,7 +37,7 @@
         {{ getBlogCardTitle(blog) }}
       </h3>
       <p class="mt-auto pt-3 text-[14px] font-medium leading-[21px] text-black">
-        {{ getBlogCardMeta(blog) }} →
+        {{ getWissenCategoryLabel(blog.category) }} · {{ blog.readTime }} →
       </p>
     </div>
   </a>

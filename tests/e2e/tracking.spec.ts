@@ -187,6 +187,7 @@ test.describe("Conversion tracking", () => {
     await form.getByLabel("Vorname").fill("Test")
     await form.getByLabel("Nachname").fill("Person")
     await form.getByLabel("E-Mail").fill("test.person@example.com")
+    await form.getByLabel("Website", { exact: true }).fill("www.example.com")
     await form.locator("textarea").fill("Hallo")
     await form.getByRole("button", { name: "Nachricht senden" }).click()
     await expect(page.locator(".bexo-canvas-wrap [role=alert]")).toBeVisible()

@@ -18,6 +18,7 @@ const form: IKontaktForm = {
   email: "ada@example.com",
   phone: "079 000 00 00",
   company: "Analytical",
+  website: " www.analytical.ch ",
   topic: "SEO",
   message: "Bitte um Rückruf",
   attribution: { landing_page: "/kontakt", utm_source: "google" },
@@ -28,6 +29,7 @@ describe("Kontakt submissions stored for Orbitype", () => {
     const payload = buildKontaktPayload(form)
     assert.equal(payload.message, "Bitte um Rückruf")
     assert.equal(payload.company, "Analytical")
+    assert.equal(payload.website, "www.analytical.ch")
     assert.equal(payload.topic, "SEO")
     assert.equal(payload.attribution.utm_source, "google")
   })
@@ -72,6 +74,7 @@ describe("Kontakt submissions stored for Orbitype", () => {
     ])
     assert.match(notice, /relation form_submissions does not exist/)
     assert.match(notice, /ada@example.com/)
+    assert.match(notice, /www\.analytical\.ch/)
     assert.match(notice, /Bitte um Rückruf/)
   })
 

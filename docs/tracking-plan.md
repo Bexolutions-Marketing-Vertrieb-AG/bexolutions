@@ -15,14 +15,14 @@ Consent: the Legally ok banner sets Google consent mode; the GTM tag
 
 ## Events
 
-| dataLayer `event` | Fires when                                                            | Params                                                                                       | GA4 key event |
-| ----------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------- |
-| `generate_lead`   | Contact form API returned success (not on click)                      | `form_id` (`kontakt`), `form_topic` (`sichtbarkeitsanalyse`, `seo`, `webseite`, `allgemein`) | yes           |
-| `calendly_open`   | Click on any Calendly link ("Termin vereinbaren")                     | `link_location` (`header`, `footer`, `content`)                                              | no            |
-| `calendly_booked` | Calendly popup reports a scheduled event (`calendly.event_scheduled`) | –                                                                                            | yes           |
-| `click_tel`       | Click on a `tel:` link                                                | `link_location`                                                                              | yes           |
-| `click_email`     | Click on a `mailto:` link                                             | `link_location`                                                                              | no            |
-| `PageView`        | Every route change (existing, `middleware/020-gtm.global.ts`)         | `page`, `page_title`, `referrer`                                                             | no            |
+| dataLayer `event` | Fires when                                                            | Params                                                                                  | GA4 key event |
+| ----------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------- |
+| `generate_lead`   | Contact form API returned success (not on click)                      | `form_id` (`kontakt`), `form_topic` (`website_analyse`, `seo`, `webseite`, `allgemein`) | yes           |
+| `calendly_open`   | Click on any Calendly link ("Termin vereinbaren")                     | `link_location` (`header`, `footer`, `content`)                                         | no            |
+| `calendly_booked` | Calendly popup reports a scheduled event (`calendly.event_scheduled`) | –                                                                                       | yes           |
+| `click_tel`       | Click on a `tel:` link                                                | `link_location`                                                                         | yes           |
+| `click_email`     | Click on a `mailto:` link                                             | `link_location`                                                                         | no            |
+| `PageView`        | Every route change (existing, `middleware/020-gtm.global.ts`)         | `page`, `page_title`, `referrer`                                                        | no            |
 
 ## Calendly
 

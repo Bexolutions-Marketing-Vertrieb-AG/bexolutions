@@ -15,7 +15,7 @@ test.describe("Leistungen desktop", () => {
     await expect(
       desktop.getByRole("heading", { level: 2, name: /^Säule \d/ }),
     ).toHaveText([
-      "Säule 1 · Fundament · ab CHF 4'997 einmalig",
+      "Säule 1 · Fundament · ab CHF 5'490 einmalig",
       "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
       "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
       "Säule 4 · Aktive Ansprache · ab CHF 790 pro Monat",
@@ -25,7 +25,7 @@ test.describe("Leistungen desktop", () => {
       "Säule 5",
       "Fixe Rate",
       "1'704",
-      "CHF 5'490",
+      "CHF 4'997",
       "CHF 1'890",
       "CHF 1'490",
       "Sichtbarkeitsanalyse",
@@ -35,7 +35,7 @@ test.describe("Leistungen desktop", () => {
     }
   })
 
-  test("lists only what the price of pillars 2 and 3 includes", async ({
+  test("lists only what the price of pillars 1 to 3 includes", async ({
     page,
   }) => {
     const desktop = page.locator(".bexo-canvas-wrap")
@@ -43,6 +43,16 @@ test.describe("Leistungen desktop", () => {
       desktop
         .locator("section")
         .filter({ has: page.getByRole("heading", { level: 2, name }) })
+
+    const foundation = pillar("Säule 1 · Fundament")
+    await expect(foundation.locator("li")).toHaveText([
+      /Gratis Website-Analyse als Start/,
+      /Website-Aufbau nach StoryBrand/,
+      /Schnelle Website mit Nuxt und Orbitype/,
+      /Technik und Messung für Google eingerichtet/,
+      /Kontaktwege, die zur Anfrage führen/,
+      /Google- und LinkedIn-Profil eingerichtet/,
+    ])
 
     const visibility = pillar("Säule 2 · Sichtbarkeit")
     await expect(visibility.locator("li")).toHaveText([

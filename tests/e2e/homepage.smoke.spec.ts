@@ -90,7 +90,7 @@ test.describe("Homepage smoke", () => {
     await expect(answer).toBeVisible()
     const text = (await answer.textContent()) ?? ""
     expect(text.match(/CHF [\d']+/g)).toEqual([
-      "CHF 4'997",
+      "CHF 5'490",
       "CHF 1'500",
       "CHF 2'990",
       "CHF 790",

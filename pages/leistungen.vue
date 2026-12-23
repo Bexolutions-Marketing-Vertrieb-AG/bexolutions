@@ -48,28 +48,28 @@
   const BLUE_GLOW = "rgba(189, 224, 254, 0.41)"
   const PINK_GLOW = "rgba(255, 238, 244, 0.41)"
 
-  // "From" prices: pillars 1, 2 and 4 follow the confirmed price list in the
-  // Figma sitemap, pillar 3 follows the page design (confirmed 23 Dec 2026).
-  // The lists of pillars 2 and 3 name only what the price list includes at the
-  // price shown (SEO/GEO and the one-time package, 18 Dec 2026).
+  // "From" prices (confirmed 23 Dec 2026): pillars 1 and 3 show the one-time
+  // package, pillars 2 and 4 the service prices in the Figma sitemap.
+  // The lists of pillars 1 to 3 name only what the price list includes at the
+  // price shown (price list of 18 Dec 2026).
   const saeulen = [
     {
       top: 1302,
       h: 575,
       bg: "#ffffff",
       glow: { left: 231, top: 95, color: PINK_GLOW },
-      title: "Säule 1 · Fundament · ab CHF 4'997 einmalig",
+      title: "Säule 1 · Fundament · ab CHF 5'490 einmalig",
       sub: "Eine Website, die Besucher versteht und zur Anfrage führt.",
       body: "Eine unklare Website kostet täglich Anfragen. Wir bauen Websites, die erklären, was Sie lösen, und den nächsten Schritt klar machen. Google Unternehmensprofil, LinkedIn und Messung gehören als Fundament dazu. Die Gratis Website-Analyse zeigt den Start.",
       forWho:
         "Für inhabergeführte KMU, deren Website heute kaum Anfragen bringt und die eine klare Basis wollen.",
       bullets: [
         "Gratis Website-Analyse als Start, mit klarer Reihenfolge",
-        "Botschaft nach StoryBrand für Ihre Kunden",
+        "Website-Aufbau nach StoryBrand",
         "Schnelle Website mit Nuxt und Orbitype",
-        "Technik und Messung für Google",
+        "Technik und Messung für Google eingerichtet",
         "Kontaktwege, die zur Anfrage führen",
-        "Unternehmens- und LinkedIn-Profil optimiert",
+        "Google- und LinkedIn-Profil eingerichtet",
       ],
     },
     {

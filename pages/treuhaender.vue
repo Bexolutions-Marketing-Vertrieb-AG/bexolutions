@@ -329,7 +329,7 @@
     },
     {
       q: "Was kostet die Zusammenarbeit?",
-      a: "Sie kennen den Preis vor dem Start, ohne Stundenhonorar und ohne Überraschungsrechnungen. Der Umfang bestimmt die Höhe. Den Einstieg bietet die sofortige Gratis Website-Analyse mit einseitiger Website-Prüfung und den fünf Massnahmen mit der grössten Wirkung.",
+      a: "Sie kennen den Preis vor dem Start, ohne Stundenhonorar und ohne Überraschungsrechnungen. Der Umfang bestimmt die Höhe. Den Einstieg bietet die Gratis Website-Analyse mit einseitiger Website-Prüfung und den fünf Massnahmen mit der grössten Wirkung.",
     },
   ]
 </script>
@@ -415,8 +415,8 @@
         >
           Wir machen Ihr Büro bei Google sichtbar, genau dann, wenn potenzielle
           Mandanten in Ihrer Region nach Steuerberatung oder Treuhand suchen.
-          Für Treuhandbüros prüfen wir sofort, ob Ihre Website Vertrauen aufbaut
-          und Anfragen vorbereitet.
+          Für Treuhandbüros prüfen wir, ob Ihre Website Vertrauen aufbaut und
+          Anfragen vorbereitet.
         </p>
         <div
           class="absolute flex items-center"

@@ -118,3 +118,14 @@ for (const [layout, width, wrap] of [
     })
   })
 }
+
+for (const path of ["/", "/leistungen", "/treuhaender"]) {
+  test(`${path} does not promise an instant analysis`, async ({ page }) => {
+    await page.setViewportSize({ width: 1512, height: 900 })
+    await page.goto(path)
+    const desktop = page.locator(".bexo-canvas-wrap")
+    await expect(desktop).toContainText("Gratis Website-Analyse")
+    // textContent also covers closed FAQ answers that are in the page.
+    expect(await page.content()).not.toMatch(/sofort/i)
+  })
+}

@@ -57,7 +57,7 @@
       glow: { left: 231, top: 95, color: PINK_GLOW },
       title: "Säule 1 · Fundament · ab CHF 4'997 einmalig",
       sub: "Eine Website, die Besucher versteht und zur Anfrage führt.",
-      body: "Eine unklare Website kostet täglich Anfragen. Wir bauen Websites, die erklären, was Sie lösen, und den nächsten Schritt klar machen. Google Unternehmensprofil, LinkedIn und Messung gehören als Fundament dazu. Die Gratis Website-Analyse zeigt sofort den Start.",
+      body: "Eine unklare Website kostet täglich Anfragen. Wir bauen Websites, die erklären, was Sie lösen, und den nächsten Schritt klar machen. Google Unternehmensprofil, LinkedIn und Messung gehören als Fundament dazu. Die Gratis Website-Analyse zeigt den Start.",
       forWho:
         "Für inhabergeführte KMU, deren Website heute kaum Anfragen bringt und die eine klare Basis wollen.",
       bullets: [
@@ -323,8 +323,8 @@
           >
             Wir liefern kein Menü an Einzelleistungen. Wir bauen mit Ihnen ein
             System, das Interessenten findet, überzeugt und zur Anfrage führt.
-            Start ist die sofortige Gratis Website-Analyse. Klare Verantwortung,
-            Preis vor Start klar.
+            Start ist die Gratis Website-Analyse. Klare Verantwortung, Preis vor
+            Start klar.
           </p>
           <div
             class="absolute flex items-center"
@@ -782,7 +782,7 @@
           >
             Starten Sie mit einer klaren Diagnose. Die Gratis Website-Analyse
             prüft Sicherheit, Barrierefreiheit, Google, KI-Assistenten,
-            Ladezeit, Recht und Qualität. Sie erhalten sofort eine einseitige
+            Ladezeit, Recht und Qualität. Sie erhalten eine einseitige
             Website-Prüfung mit Gesamtrisiko, wichtigsten Funden und den fünf
             Massnahmen mit der grössten Wirkung.
           </p>

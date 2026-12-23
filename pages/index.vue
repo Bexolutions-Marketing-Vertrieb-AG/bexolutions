@@ -170,7 +170,7 @@
   const features = [
     {
       title: "Website und Profile als Fundament",
-      body: "Eine Website, die Besucher versteht und zur Anfrage führt, dazu Google- und LinkedIn-Profil. Die Gratis Website-Analyse zeigt sofort, wo Sie starten.",
+      body: "Eine Website, die Besucher versteht und zur Anfrage führt, dazu Google- und LinkedIn-Profil. Die Gratis Website-Analyse zeigt, wo Sie starten.",
       img: `${IMG}/feat-digitale.png`,
       imgTop: true,
       imgH: 255,
@@ -216,7 +216,7 @@
     {
       n: "1",
       title: "Analyse",
-      body: "Die Gratis Website-Analyse prüft Sicherheit, Barrierefreiheit, Google, KI-Assistenten, Ladezeit, Recht und Qualität. Sie sehen sofort, wo Ihre Website Anfragen verliert und welche fünf Massnahmen zuerst zählen.",
+      body: "Die Gratis Website-Analyse prüft Sicherheit, Barrierefreiheit, Google, KI-Assistenten, Ladezeit, Recht und Qualität. Sie sehen, wo Ihre Website Anfragen verliert und welche fünf Massnahmen zuerst zählen.",
       left: 152,
       top: 5077 - STEPS_SECTION_TOP,
     },
@@ -954,9 +954,9 @@
             class="absolute text-[18px] font-normal leading-[25px] text-white"
             style="left: 106px; top: 457px; width: 639px"
           >
-            Sie erhalten sofort eine einseitige Website-Prüfung mit
-            Gesamtrisiko, wichtigsten Funden und den fünf Massnahmen mit der
-            grössten Wirkung. Kostenlos und unverbindlich.
+            Sie erhalten eine einseitige Website-Prüfung mit Gesamtrisiko,
+            wichtigsten Funden und den fünf Massnahmen mit der grössten Wirkung.
+            Kostenlos und unverbindlich.
           </p>
           <div class="absolute flex" style="left: 106px; top: 556px; gap: 16px">
             <a

@@ -80,6 +80,22 @@ test.describe("Homepage smoke", () => {
     }
   })
 
+  test("desktop FAQ shows the confirmed prices", async ({ page }) => {
+    await page.goto("/")
+    const priceFaq = page
+      .locator(".bexo-canvas-wrap details.faq-item")
+      .filter({ hasText: "Was kostet die Zusammenarbeit mit Bexolutions?" })
+    await priceFaq.locator("summary").click()
+    const answer = priceFaq.locator("p")
+    await expect(answer).toBeVisible()
+    const text = (await answer.textContent()) ?? ""
+    expect(text.match(/CHF [\d']+/g)).toEqual([
+      "CHF 4'997",
+      "CHF 1'500",
+      "CHF 790",
+    ])
+  })
+
   test("desktop home buttons lead to pages that exist", async ({
     page,
     request,

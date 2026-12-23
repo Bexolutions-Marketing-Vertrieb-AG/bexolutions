@@ -1,8 +1,11 @@
 <script setup lang="ts">
-  import { useHead } from "#imports"
+  import { definePageMeta, useHead } from "#imports"
+  import NotFoundPage from "~/components/bexo/NotFoundPage.vue"
+
+  definePageMeta({ layout: false })
 
   useHead({
-    title: "404 Page not found",
+    title: "Seite nicht gefunden — Bexolutions",
     meta: [
       {
         name: "robots",
@@ -13,13 +16,5 @@
 </script>
 
 <template>
-  <main
-    class="grid min-h-screen place-content-center overflow-hidden bg-white font-sans text-black antialiased dark:bg-black dark:text-white"
-  >
-    <div class="space-y-4 text-center">
-      <p class="text-2xl font-semibold">404 Page not found</p>
-      <p class="text-sm opacity-80">The page you requested does not exist.</p>
-      <NuxtLinkLocale to="index" class="underline">Go back home</NuxtLinkLocale>
-    </div>
-  </main>
+  <NotFoundPage />
 </template>

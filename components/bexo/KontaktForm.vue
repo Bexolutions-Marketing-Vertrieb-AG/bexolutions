@@ -6,8 +6,10 @@
 
   const salutations = ["Herr / Frau", "Herr", "Frau"]
 
+  const TOPIC_ANALYSE = "Website-Analyse"
+
   const topics = [
-    "Sichtbarkeitsanalyse",
+    TOPIC_ANALYSE,
     "SEO & Online Marketing",
     "Webseite / Relaunch",
     "Allgemeine Anfrage",
@@ -20,6 +22,7 @@
     email: "",
     phone: "",
     company: "",
+    website: "",
     topic: topics[0],
     message: "",
   })
@@ -30,7 +33,7 @@
   // Topic as a short key for analytics; the free text never leaves the form.
   function topicKey(topic: string) {
     const keys: Record<string, string> = {
-      Sichtbarkeitsanalyse: "sichtbarkeitsanalyse",
+      [TOPIC_ANALYSE]: "website_analyse",
       "SEO & Online Marketing": "seo",
       "Webseite / Relaunch": "webseite",
       "Allgemeine Anfrage": "allgemein",
@@ -45,6 +48,7 @@
     form.email = ""
     form.phone = ""
     form.company = ""
+    form.website = ""
     form.topic = topics[0]
     form.message = ""
   }
@@ -87,10 +91,14 @@
       class="mt-4 rounded-[20px] bg-[#ecf6ff] px-5 py-4 text-base text-[#0e2138]"
       role="status"
     >
-      Vielen Dank! Wir melden uns innerhalb von 1 Werktag bei Ihnen.
+      Vielen Dank! Wir melden uns bei Ihnen.
     </p>
 
-    <form v-else class="mt-6 flex flex-col gap-5" @submit.prevent="onSubmit">
+    <form
+      v-else
+      class="mt-6 flex flex-col gap-5 lg:gap-6"
+      @submit.prevent="onSubmit"
+    >
       <label class="block">
         <span class="mb-2 block text-base text-black">Ansprache</span>
         <select
@@ -164,6 +172,19 @@
       </label>
 
       <label class="block">
+        <span class="mb-2 block text-base text-black">Website</span>
+        <input
+          v-model="form.website"
+          type="text"
+          inputmode="url"
+          autocomplete="url"
+          :required="form.topic === TOPIC_ANALYSE"
+          class="field-control"
+          :disabled="status === 'loading'"
+        />
+      </label>
+
+      <label class="block">
         <span class="mb-2 block text-base text-black">Thema</span>
         <select
           v-model="form.topic"
@@ -180,7 +201,7 @@
           v-model="form.message"
           rows="5"
           required
-          placeholder="Ziel in 1–2 Sätzen"
+          placeholder="Ihr Anliegen in ein bis zwei Sätzen"
           class="field-control min-h-[140px] py-3"
           :disabled="status === 'loading'"
         ></textarea>

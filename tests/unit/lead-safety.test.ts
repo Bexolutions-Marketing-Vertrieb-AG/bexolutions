@@ -49,6 +49,11 @@ describe("contact form output cannot carry markup", () => {
     assert.match(html, /&lt;img/)
   })
 
+  it("shows the website in the office email", () => {
+    const html = buildKontaktEmailHtml({ ...form, website: "www.ada.ch" })
+    assert.match(html, /Website<\/td>[^]*www\.ada\.ch/)
+  })
+
   it("keeps only known attribution keys", () => {
     const clean = cleanAttribution({
       utm_source: "  google  ",

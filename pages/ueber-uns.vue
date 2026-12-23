@@ -517,7 +517,7 @@
           sich.
         </p>
         <a
-          href="/kontakt"
+          href="mailto:info@bexolutions.ch?subject=Spontanbewerbung"
           class="btn-outline absolute"
           style="left: 707px; top: 4082px; width: 307px"
         >

@@ -12,7 +12,7 @@ Code: `server/utils/hubspotLead.ts`, called from
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Contact        | Found by email address. New person: created with lifecycle stage "Lead". Known person: name, phone and company are updated (empty form fields never erase data); the lifecycle stage is not changed.                                      |
 | Deal           | "Website-Anfrage: {Thema} – {Firma oder Name}", pipeline "Sales Pipeline", stage "Neue Anfrage", Kanal "Website-Formular", UTM Quelle / Medium / Kampagne from the visit source, owner = `HUBSPOT_OWNER_ID`. Associated with the contact. |
-| Note           | The message, topic, salutation, landing page, external referrer and all UTM values. Attached to the contact and the deal.                                                                                                                 |
+| Note           | The message, topic, salutation, website, landing page, external referrer and all UTM values. Attached to the contact and the deal.                                                                                                        |
 
 Every request creates a new deal, also for known contacts: each request is a
 new sales opportunity.

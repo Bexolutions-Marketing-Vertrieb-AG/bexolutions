@@ -88,7 +88,10 @@ test.describe("Über uns desktop", () => {
     }
     await expect(
       desktop.getByRole("link", { name: "Spontanbewerbung senden" }),
-    ).toHaveAttribute("href", "/kontakt")
+    ).toHaveAttribute(
+      "href",
+      "mailto:info@bexolutions.ch?subject=Spontanbewerbung",
+    )
     await expect(desktop.locator('a[href="#"]')).toHaveCount(0)
   })
 })

@@ -42,9 +42,9 @@
 
   const offices = [
     {
-      top: 2191,
+      top: 1901,
       flag: "🇨🇭",
-      name: "Schweiz — Hauptsitz",
+      name: "Schweiz, Hauptsitz",
       addr: ["Fabrikweg 1a", "5502 Hunzenschwil, Aargau"],
     },
   ]
@@ -53,25 +53,25 @@
     {
       left: 146,
       title: "Vertraulich",
-      body: "Ihre Daten werden nicht an Dritte weitergegeben.",
+      body: "Wir behandeln Ihre Angaben vertraulich.",
       icon: "lock",
     },
     {
       left: 462,
       title: "Schnell",
-      body: "Antwort innerhalb von 1 Werktag.",
+      body: "Website-Analyse und persönliche Antwort in 1 bis 2 Arbeitstagen.",
       icon: "bolt",
     },
     {
       left: 778,
       title: "Kostenlos",
-      body: "Die Sichtbarkeitsanalyse ist 100% unverbindlich.",
+      body: "Die Website-Analyse ist kostenlos und unverbindlich.",
       icon: "rocket",
     },
     {
       left: 1094,
       title: "Lokal",
-      body: "Bexolutions, Kanton Aargau — seit 2019.",
+      body: "Sitz in Hunzenschwil, Kanton Aargau.",
       icon: "pin",
     },
   ]
@@ -80,8 +80,8 @@
     {
       left: 181,
       to: "/referenz-zofingen",
-      pre: "Lesen Sie unsere Fallstudie:",
-      strong: "Zofingen Treuhand AG — +200% Klicks in 16 Monaten",
+      pre: "Lesen Sie unsere Fallstudie",
+      strong: "Zofingen Treuhand AG, mehr Anfragen über Google",
     },
     {
       left: 575,
@@ -93,7 +93,7 @@
       left: 969,
       to: "/wissen",
       pre: "",
-      strong: "Besuchen Sie unser Wissen — praxisnahes Marketing für KMU",
+      strong: "Entdecken Sie unser Wissen",
     },
   ]
 </script>
@@ -137,9 +137,9 @@
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 237px"
+              style="width: 229px"
             >
-              Termin vereinbaren
+              Gespräch buchen
             </a>
           </div>
         </header>
@@ -148,8 +148,8 @@
         <div
           class="absolute"
           style="
-            left: 739px;
-            top: 231px;
+            left: 680px;
+            top: 289px;
             width: 773px;
             height: 773px;
             background: radial-gradient(
@@ -169,18 +169,17 @@
         >
           Wir sind für Sie da.
           <br />
-          Schreiben Sie uns — oder
+          Schreiben Sie uns
           <br />
-          buchen Sie direkt.
+          oder buchen Sie direkt.
         </div>
         <p
           class="absolute text-[18px] font-normal leading-[25px] text-black"
-          style="left: 768px; top: 325px; width: 540px"
+          style="left: 768px; top: 325px; width: 520px"
         >
-          Ob Frage, Projekt oder Sichtbarkeitsanalyse:
-          <br />
-          Wir antworten innerhalb von 1 Werktag. Keine Verpflichtung, kein
-          Verkaufsdruck.
+          Für die Gratis Website-Analyse brauchen wir Ihre Website. Das Ergebnis
+          erhalten Sie in 1 bis 2 Arbeitstagen. Für Fragen und Projekte melden
+          wir uns zeitnah und unverbindlich.
         </p>
         <div
           class="absolute"
@@ -192,19 +191,11 @@
             background: rgba(75, 76, 86, 0.25);
           "
         ></div>
-        <p
-          class="absolute text-[18px] font-normal leading-[25px] text-black"
-          style="left: 120px; top: 619px; width: 785px"
-        >
-          Den schnellsten Einstieg bietet die kostenlose 20-minütige
-          Sichtbarkeitsanalyse — buchen Sie direkt via Kalender. Oder schreiben
-          Sie uns kurz, was Sie beschäftigt — wir melden uns.
-        </p>
 
         <!-- ============================= FORM CARD ============================= -->
         <section
-          class="absolute rounded-[33px] bg-[#f9f9f9] p-14"
-          style="left: 120px; top: 749px; width: 732px"
+          class="absolute rounded-[33px] bg-[#f9f9f9] px-14 py-6"
+          style="left: 120px; top: 619px; width: 732px"
         >
           <KontaktForm />
         </section>
@@ -214,7 +205,7 @@
           class="absolute"
           style="
             left: 905px;
-            top: 782px;
+            top: 638px;
             width: 485px;
             height: 1px;
             background: rgba(75, 76, 86, 0.6);
@@ -222,32 +213,39 @@
         ></div>
         <h2
           class="absolute text-[30px] font-semibold leading-[45px] text-black"
-          style="left: 905px; top: 819px"
+          style="left: 905px; top: 675px"
         >
           Oder direkt buchen.
         </h2>
         <div
           class="absolute rounded-[24px] border border-[#c4c4c4]"
-          style="left: 905px; top: 901px; width: 485px; height: 247px"
+          style="left: 905px; top: 757px; width: 485px; height: 276px"
         >
           <p
             class="absolute text-[20px] font-medium leading-[30px] text-black"
-            style="left: 20px; top: 32px; width: 330px"
+            style="left: 20px; top: 32px; width: 435px"
           >
-            Kostenlose Sichtbarkeitsanalyse — 20 Minuten
+            Gespräch von 20 Minuten
           </p>
           <p
             class="absolute text-[18px] font-normal leading-[27px] text-black"
-            style="left: 20px; top: 107px; width: 435px"
+            style="left: 20px; top: 77px; width: 435px"
           >
-            Wählen Sie einen Termin, der Ihnen passt — online, ohne
-            Vorbereitung. Wir analysieren Ihre aktuelle Sichtbarkeit und zeigen
-            Ihnen, wo der grösste Hebel liegt.
+            Wählen Sie einen Termin mit Balaram Furrer. Online und ohne
+            Vorbereitung. Wir schauen uns Ihre aktuelle Google-Präsenz an und
+            sagen Ihnen konkret, was als Nächstes sinnvoll ist.
           </p>
+          <a
+            :href="BEXO_CTA_TERMIN.href"
+            class="btn-primary absolute"
+            style="left: 20px; top: 200px; width: 317px"
+          >
+            20 Minuten Gespräch buchen
+          </a>
         </div>
         <div
           class="absolute overflow-hidden rounded-[24px]"
-          style="left: 905px; top: 1185px; width: 485px; height: 283px"
+          style="left: 905px; top: 1070px; width: 485px; height: 283px"
         >
           <NuxtImg
             :src="`${IMG}/photo.jpg`"
@@ -259,17 +257,19 @@
           class="absolute"
           style="
             left: 905px;
-            top: 1505px;
+            top: 1390px;
             width: 271px;
             height: 1px;
             background: rgba(75, 76, 86, 0.6);
           "
         ></div>
-        <div class="absolute" style="left: 905px; top: 1542px; width: 220px">
+        <div class="absolute" style="left: 905px; top: 1427px; width: 220px">
           <p class="text-[18px] font-normal leading-[27px] text-black">
             +41 62 897 22 44
           </p>
-          <p class="text-[18px] font-normal leading-[27px] text-black">
+          <p
+            class="mt-[12px] text-[18px] font-normal leading-[27px] text-black"
+          >
             info@bexolutions.ch
           </p>
           <p
@@ -286,7 +286,7 @@
         <!-- ============================= MAP SECTION ============================= -->
         <section
           class="absolute overflow-hidden bg-[#f9f9f9]"
-          style="left: 0; top: 1830px; width: 1512px; height: 799px"
+          style="left: 0; top: 1700px; width: 1512px; height: 799px"
         >
           <NuxtImg
             :src="`${IMG}/dotmap.png`"
@@ -317,7 +317,7 @@
             v-for="o of offices"
             :key="o.name"
             class="absolute"
-            :style="{ left: '933px', top: o.top - 1830 + 'px', width: '260px' }"
+            :style="{ left: '933px', top: o.top - 1700 + 'px', width: '260px' }"
           >
             <p class="text-[20px] font-semibold leading-[28px] text-black">
               {{ o.flag }} {{ o.name }}
@@ -338,7 +338,7 @@
           v-for="b of badges"
           :key="b.title"
           class="absolute flex items-start gap-[16px]"
-          :style="{ left: b.left + 'px', top: '2728px', width: '272px' }"
+          :style="{ left: b.left + 'px', top: '2595px', width: '272px' }"
         >
           <span
             class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-[#bde0fe]"
@@ -405,7 +405,7 @@
         <!-- ============================= NOCH NICHT SICHER ============================= -->
         <section
           class="absolute rounded-[26px] bg-[#f9f9f9]"
-          style="left: 120px; top: 2903px; width: 1272px; height: 270px"
+          style="left: 120px; top: 2773px; width: 1272px; height: 270px"
         >
           <h2
             class="absolute text-[30px] font-semibold leading-[29px] text-black"
@@ -438,7 +438,7 @@
               <span
                 :class="
                   l.pre
-                    ? 'font-semibold text-[#2f45c8]'
+                    ? 'font-semibold text-[#13315c]'
                     : 'font-normal text-black'
                 "
               >
@@ -448,7 +448,7 @@
           </a>
         </section>
 
-        <BexoFooter :top="3245" />
+        <BexoFooter :top="3115" />
       </div>
     </template>
   </BexoPageShell>
@@ -462,7 +462,7 @@
   .canvas {
     position: relative;
     width: 1512px;
-    height: 3899px;
+    height: 3769px;
     flex: none;
     background: #ffffff;
   }

@@ -739,69 +739,10 @@
           </article>
         </section>
 
-        <!-- ============================= MAP / LOCATIONS ============================= -->
-        <section
-          class="absolute bg-[#fcfcfc]"
-          style="left: 0; top: 6177px; width: 1512px; height: 799px"
-        >
-          <NuxtImg
-            :src="`${IMG}/worldmap.png`"
-            class="absolute opacity-40"
-            style="left: 108px; top: 55px; width: 1300px; height: 689px"
-            alt="Weltkarte mit Bexolutions-Standorten"
-          />
-
-          <p
-            class="absolute whitespace-nowrap text-center text-[28px] font-semibold leading-[39px] tracking-[0.56px] text-black"
-            style="left: 540px; top: 333px; width: 430px"
-          >
-            Wir sind wo Sie uns brauchen.
-          </p>
-
-          <div
-            class="absolute whitespace-nowrap text-center tracking-[0.02em] text-black"
-            style="left: 721px; top: 144px; width: 280px"
-          >
-            <p class="text-[20px] font-semibold leading-[28px]">
-              🇨🇭 Schweiz, Hauptsitz
-            </p>
-            <p class="text-[18px] font-normal leading-[25px]">
-              Fabrikweg 1a
-              <br />
-              5502 Hunzenschwil, Aargau
-            </p>
-          </div>
-          <div
-            class="absolute whitespace-nowrap text-center tracking-[0.02em] text-black"
-            style="left: 761px; top: 236px; width: 200px"
-          >
-            <p class="text-[20px] font-semibold leading-[28px]">
-              🇦🇹 Österreich
-            </p>
-            <p class="text-[18px] font-normal leading-[25px]">Remote-Team</p>
-          </div>
-          <div
-            class="absolute whitespace-nowrap text-center tracking-[0.02em] text-black"
-            style="left: 227px; top: 317px; width: 200px"
-          >
-            <p class="text-[20px] font-semibold leading-[28px]">🇲🇽 Mexiko</p>
-            <p class="text-[18px] font-normal leading-[25px]">Remote-Team</p>
-          </div>
-          <div
-            class="absolute whitespace-nowrap text-center tracking-[0.02em] text-black"
-            style="left: 912px; top: 455px; width: 220px"
-          >
-            <p class="text-[20px] font-semibold leading-[28px]">
-              🇮🇩 Indonesien, Bali
-            </p>
-            <p class="text-[18px] font-normal leading-[25px]">Remote-Team</p>
-          </div>
-        </section>
-
         <!-- ============================= CTA BILLBOARD ============================= -->
         <section
           class="absolute overflow-hidden rounded-t-[200px]"
-          style="left: 0; top: 6851px; width: 1512px; height: 679px"
+          style="left: 0; top: 6133px; width: 1512px; height: 679px"
         >
           <NuxtImg
             :src="`${HOME}/billboard.jpg`"
@@ -834,7 +775,7 @@
           </a>
         </section>
 
-        <BexoFooter :top="7495" />
+        <BexoFooter :top="6777" />
       </div>
     </template>
   </BexoPageShell>
@@ -848,7 +789,7 @@
   .canvas {
     position: relative;
     width: 1512px;
-    height: 8149px;
+    height: 7431px;
     flex: none;
     background: #ffffff;
   }

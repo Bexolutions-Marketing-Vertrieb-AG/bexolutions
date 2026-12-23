@@ -128,15 +128,27 @@ test.describe("Business details (NAP)", () => {
     expect(html).not.toContain("Indonesien")
   })
 
-  test("Über uns mentions the remote team without foreign addresses", async ({
-    page,
-  }) => {
+  test("Über uns no longer shows the location map", async ({ page }) => {
     await page.goto("/ueber-uns")
     const html = await page.content()
-    for (const place of ["Österreich", "Mexiko", "Indonesien, Bali"]) {
-      expect(html).toContain(place)
+    for (const removed of [
+      "worldmap",
+      "Wir sind wo Sie uns brauchen",
+      "Remote-Team",
+      "Mexiko",
+      "Indonesien",
+    ]) {
+      expect(html).not.toContain(removed)
     }
-    expect(html).toContain("Remote-Team")
+  })
+
+  test("Zofingen reference names the current Orbitype partner status", async ({
+    page,
+  }) => {
+    await page.goto("/referenz-zofingen")
+    const html = await page.content()
+    expect(html).toMatch(/Orbitype\s+Premium-Partner/)
+    expect(html).not.toContain("Reseller-Partner")
   })
 
   test("llms.txt uses the legal name", async ({ request }) => {

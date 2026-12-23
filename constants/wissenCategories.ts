@@ -62,3 +62,11 @@ export function getWissenFilterPath(chip: WissenFilterChip): string {
   if (chip === "Alle") return "/wissen"
   return `/wissen?kategorie=${WISSEN_CATEGORY_SLUGS[chip]}`
 }
+
+/**
+ * Label shown on the desktop `/wissen` page where it differs from the stored
+ * category. The category values and URLs stay unchanged.
+ */
+export function getWissenCategoryLabel(chip: string): string {
+  return chip === "KI & GEO" ? "KI-Sichtbarkeit" : chip
+}

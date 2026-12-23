@@ -29,6 +29,8 @@ test.describe("Wissen desktop", () => {
       "Sichtbarkeitsanalyse",
       "Termin vereinbaren",
       "E-Mail-Adresse",
+      "Neues Wissen direkt in Ihr Postfach",
+      "Anmelden",
     ]) {
       await expect(desktop).not.toContainText(removed)
     }
@@ -74,7 +76,6 @@ test.describe("Wissen desktop", () => {
     for (const name of [
       "Kundenwert berechnen",
       ...sections.map(([label]) => label),
-      "Neues Wissen direkt in Ihr Postfach.",
       "Sie möchten umsetzen, was Sie hier lesen?",
       "Gefunden. Verstanden. Angefragt.",
     ]) {
@@ -113,7 +114,6 @@ test.describe("Wissen desktop", () => {
     for (const [name, href] of [
       ["Gespräch buchen", calendly],
       ["20 Minuten Gespräch buchen", calendly],
-      ["Anmelden", "/kontakt"],
     ] as const) {
       await expect(
         desktop.getByRole("link", { name, exact: true }),

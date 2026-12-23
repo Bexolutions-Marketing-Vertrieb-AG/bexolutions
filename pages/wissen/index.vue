@@ -47,6 +47,11 @@
   const CARDS_TO_NEXT_DIVIDER = 64
   const GRID_TO_NEWSLETTER = 96
   const NEWSLETTER_TO_BILLBOARD = 470
+  /**
+   * Hidden until a newsletter exists. Before setting this to true, connect a
+   * real sign-up and add the newsletter to the privacy policy.
+   */
+  const SHOW_NEWSLETTER = false
   const BILLBOARD_H = 679
 
   const {
@@ -130,7 +135,7 @@
     () => gridContentEnd.value + GRID_TO_NEWSLETTER,
   )
   const billboardTop = computed(
-    () => newsletterTop.value + NEWSLETTER_TO_BILLBOARD,
+    () => newsletterTop.value + (SHOW_NEWSLETTER ? NEWSLETTER_TO_BILLBOARD : 0),
   )
   const footerTop = computed(() => billboardTop.value + BILLBOARD_H)
   const canvasHeight = computed(() => footerTop.value + BEXO_FOOTER_H)
@@ -428,6 +433,7 @@
 
         <!-- ============================= NEWSLETTER ============================= -->
         <section
+          v-if="SHOW_NEWSLETTER"
           class="absolute rounded-[80px] bg-[#ecf6ff]"
           :style="{
             left: '219px',

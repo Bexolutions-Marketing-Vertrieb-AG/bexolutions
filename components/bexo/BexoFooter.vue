@@ -73,7 +73,7 @@
         Kontakt:
       </p>
       <p class="footer-mono text-[14px] font-medium leading-[21px] text-white">
-        062 897 22 44
+        +41 62 897 22 44
       </p>
       <a
         href="mailto:info@bexolutions.ch"
@@ -102,7 +102,7 @@
       class="footer-legal absolute text-[16px] leading-[24px] text-white"
       style="left: 120px; top: 534px"
     >
-      © 2026 Bexolutions. Alle Rechte vorbehalten.
+      © 2026 Bexolutions Marketing und Vertrieb AG. Alle Rechte vorbehalten.
     </p>
     <div class="absolute flex" style="left: 907px; top: 534px; gap: 24px">
       <a

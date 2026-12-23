@@ -9,7 +9,7 @@
   import { useCanvasScale } from "~/composables/useCanvasScale"
   import { useMarketingPageSeo } from "~/composables/useMarketingPageSeo"
   import { BEXO_FOOTER_H } from "~/constants/bexoFooter"
-  import { BEXO_CTA_TERMIN } from "~/constants/bexoNav"
+  import { BEXO_CTA_ANALYSE, BEXO_CTA_TERMIN } from "~/constants/bexoNav"
   import { BEXO_VIDEOS } from "~/constants/bexoVideos"
 
   definePageMeta({ layout: false })
@@ -22,20 +22,13 @@
   const featScrollRef = ref<HTMLElement | null>(null)
   const featTrackRef = ref<HTMLElement | null>(null)
   const featSectionRef = ref<HTMLElement | null>(null)
-  const introSectionRef = ref<HTMLElement | null>(null)
-  const darkSectionRef = ref<HTMLElement | null>(null)
   const faqListRef = ref<HTMLElement | null>(null)
 
   const featTranslateX = ref(0)
-  const introTranslateY = ref(0)
-  const introExtraH = ref(0)
-  const darkTranslateY = ref(0)
-  const darkExtraH = ref(0)
 
-  const STEPS_SECTION_TOP = 6456
-  const OVERLAP_PX = 140
+  const STEPS_SECTION_TOP = 4870
 
-  const FAQ_SECTION_TOP = 9431
+  const FAQ_SECTION_TOP = 7845
   const FAQ_LIST_TOP = 206
   const BILLBOARD_H = 679
 
@@ -78,28 +71,6 @@
       const progress = clamp01((startY - galleryTop) / (startY - endY))
       const maxX = Math.max(0, featTrack.scrollWidth - featScroll.clientWidth)
       featTranslateX.value = -(progress * maxX)
-    }
-
-    const vh = window.innerHeight || 1
-    const start = vh * 0.92
-    const end = vh * 0.28
-
-    const intro = introSectionRef.value
-    if (intro) {
-      const rect = intro.getBoundingClientRect()
-      const progress = clamp01((start - rect.top) / (start - end))
-      const extra = progress * OVERLAP_PX
-      introExtraH.value = extra
-      introTranslateY.value = -extra
-    }
-
-    const dark = darkSectionRef.value
-    if (dark) {
-      const rect = dark.getBoundingClientRect()
-      const progress = clamp01((start - rect.top) / (start - end))
-      const extra = progress * OVERLAP_PX
-      darkExtraH.value = extra
-      darkTranslateY.value = -extra
     }
   }
 
@@ -156,55 +127,86 @@
     { l: "Treuhänder", to: "/treuhaender" },
   ]
 
+  // Case study figures: periods as given in the design (Nov. 2024 – July 2026).
   const stats = [
-    { label: "mehr Klicks pro Monat", value: "+200%", left: 0, w: 510 },
-    { label: "mehr Google-Impressionen", value: "+302%", left: 510, w: 505 },
-    { label: "organische Besucher", value: "1'704", left: 1015, w: 502 },
-    { label: "Engagement-Rate", value: "60%", left: 0, w: 510 },
+    {
+      label: "mehr Klicks pro Monat (Nov. 2024 bis Feb. 2026)",
+      value: "+200%",
+      left: 0,
+      top: 1957,
+      w: 504,
+    },
+    {
+      label: "mehr Google-Impressionen",
+      value: "+302%",
+      left: 504,
+      top: 1957,
+      w: 504,
+    },
+    {
+      label: "organische Sitzungen (Feb. bis Juli 2026)",
+      value: "5'394",
+      left: 1008,
+      top: 1957,
+      w: 504,
+    },
     {
       label: "Google-Rankings (Kernbegriffe)",
       value: "Top 3",
-      left: 510,
-      w: 505,
+      left: 0,
+      top: 2300,
+      w: 756,
     },
-    { label: "bis zur Teamvergrösserung", value: "16 Mt.", left: 1015, w: 502 },
+    {
+      label:
+        "Engagement-Rate organische Suche (rund, Google Analytics, Feb. bis Juli 2026)",
+      value: "60%",
+      left: 756,
+      top: 2300,
+      w: 756,
+    },
   ]
 
   const features = [
     {
-      title: "Digitale Präsenz",
-      body: "Professionelle, verkaufsstarke Website auf StoryBrand-Framework & KI-Technologie. Keine Visitenkarte — Ihre stärkste Verkaufsmaschine.",
+      title: "Website und Profile als Fundament",
+      body: "Eine Website, die Besucher versteht und zur Anfrage führt, dazu Google- und LinkedIn-Profil. Die Gratis Website-Analyse zeigt sofort, wo Sie starten.",
       img: `${IMG}/feat-digitale.png`,
       imgTop: true,
+      imgH: 255,
       bg: "#ecf6ff",
     },
     {
       title: "Local SEO & Google Sichtbarkeit",
-      body: "Top-Ergebnisse bei Google — organisch, ohne Werbebudget. Google Business Profile, lokale Plattformen, Ranking-Tracking bis auf Quartier-Ebene.",
+      body: "Suchmaschinenoptimierung für Ihre Region, damit Sie bei Google und Maps gefunden werden, mit Profil, Verzeichnissen und Bewertungen.",
       img: `${IMG}/feat-localseo.png`,
       imgTop: false,
+      imgH: 211,
       bg: "#ffffff",
     },
     {
-      title: "Content & Thought Leadership",
-      body: "SEO-Fachbeiträge, LinkedIn, Newsletter — Inhalte, die Vertrauen aufbauen und qualifizierte Anfragen generieren. Monatlich messbar.",
+      title: "Botschaft & Beweis",
+      body: "Fachbeiträge, LinkedIn und Newsletter erklären, was Sie lösen, und belegen es mit Beispielen. So vertrauen Interessenten Ihnen.",
       img: `${IMG}/feat-content.jpg`,
       video: BEXO_VIDEOS.homeFeatureContent,
       imgTop: true,
+      imgH: 241,
       bg: "#ffeef4",
     },
     {
-      title: "Performance \n& Skalierung",
-      body: "Wenn das Fundament steht: Google Ads, LinkedIn Outreach, Podcast, Social Media — systematisch, um Reichweite zu multiplizieren.",
+      title: "Aktive Ansprache",
+      body: "Wir sprechen passende Kunden direkt an, per LinkedIn und E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Ziel sind Termine.",
       img: `${IMG}/feat-performance.png`,
       imgTop: false,
+      imgH: 211,
       bg: "#ffffff",
     },
     {
-      title: "KI-Sichtbarkeit & GEO Readiness",
-      body: "93% der KI-Suchen enden ohne Klick. Wer in ChatGPT, Google AI Mode oder Perplexity nicht erwähnt wird, existiert nicht. Wir bereiten Sie jetzt vor — bevor Ihre Mitbewerber es tun.",
+      title: "Sichtbar in KI-Antworten",
+      body: "Immer mehr Menschen fragen ChatGPT, Perplexity oder Google AI Mode. Wir bereiten Ihre Inhalte so vor, dass diese sie nutzen können. Erwähnungen garantieren wir nicht.",
       img: `${IMG}/feat-ki.png`,
       imgTop: true,
+      imgH: 205,
       bg: "#ecf6ff",
     },
   ]
@@ -214,100 +216,80 @@
     {
       n: "1",
       title: "Analyse",
-      body: "Wir analysieren Ihre Google-Sichtbarkeit, Mitbewerber und die Suchanfragen Ihrer Zielkunden. Klare Übersicht: Wo stehen Sie — wo liegt das Potenzial?",
+      body: "Die Gratis Website-Analyse prüft Sicherheit, Barrierefreiheit, Google, KI-Assistenten, Ladezeit, Recht und Qualität. Sie sehen sofort, wo Ihre Website Anfragen verliert und welche fünf Massnahmen zuerst zählen.",
       left: 152,
-      top: 6663 - STEPS_SECTION_TOP,
+      top: 5077 - STEPS_SECTION_TOP,
     },
     {
       n: "2",
       title: "Strategie",
-      body: "Keine Standardlösung. Massgeschneiderter Plan für Ihre Branche, Region und Wachstumsziele — mit klaren Prioritäten.",
+      body: "Wir klären, wonach Ihre Kunden suchen und welche Seiten Sie dafür brauchen. Der Plan passt zu Ihrer Branche und Region, mit klarer Reihenfolge.",
       left: 330,
-      top: 7177 - STEPS_SECTION_TOP,
+      top: 5591 - STEPS_SECTION_TOP,
     },
     {
       n: "3",
       title: "Umsetzung",
-      body: "Website, SEO-Inhalte, Google Business Profile, LinkedIn — systematisch, KI-gestützt, termingerecht. Monatlich nachvollziehbar.",
+      body: "Wir bauen Website, Google-Profil, Fachbeiträge und LinkedIn. Auf Wunsch kommt aktive Ansprache dazu. Sie wählen.",
       left: 662,
-      top: 6723 - STEPS_SECTION_TOP,
+      top: 5137 - STEPS_SECTION_TOP,
     },
     {
       n: "4",
       title: "Ergebnisse",
-      body: "Monatliche Reports: Klicks, Rankings, Anfragen, KI-Sichtbarkeit. Kein Bauchgefühl. Was funktioniert, wird skaliert.",
+      body: "Sie sehen, was wirkt. Sichtbarkeit und aktive Ansprache werden laufend gemessen und im vereinbarten Rhythmus besprochen. Wir passen an, wo es nötig ist.",
       left: 932,
-      top: 7224 - STEPS_SECTION_TOP,
+      top: 5638 - STEPS_SECTION_TOP,
     },
   ]
 
   const warumCards = [
     {
-      title: "Alles aus einer Hand",
-      body: "Website, SEO, Content, LinkedIn, Ads — ein Team, ein Ansprechpartner, ein Reporting. Keine Koordination zwischen drei Agenturen.",
-      left: 710,
-      top: 8026,
+      title: "Auch für die KI-Suche vorbereitet",
+      body: "Viele Interessenten fragen heute zuerst einen KI-Assistenten. Wir schreiben Ihre Inhalte so, dass sie bei Google und in KI-Antworten verständlich und auffindbar sind.",
     },
     {
-      title: "Bereit für die KI-Suche von morgen",
-      body: "51% der B2B-Käufer starten ihre Recherche mit einem KI-Chatbot. Unsere GEO Readiness-Methode bringt Sie in Google-Rankings und KI-Antworten.",
-      left: 710,
-      top: 8231,
+      title: "Preise im Voraus, keine Überraschungen",
+      body: "Sie kennen den Preis vor dem Start. Einzelne Leistungen sind möglich, wenn sie zu Ihrer Ausgangslage passen. Kein Stundenhonorar.",
     },
     {
-      title: "SEMrush-zertifiziert",
-      body: "Unsere Local-SEO-Methodik ist offiziell von SEMrush zertifiziert. Anerkannte Expertise, keine leeren Versprechen.",
-      left: 710,
-      top: 8492,
+      title: "Lokal gefunden werden",
+      body: "Wir optimieren Ihr Google-Unternehmensprofil, damit Kunden aus Ihrer Region Sie finden und anrufen.",
     },
     {
-      title: "Fixe Monatsrate, keine Überraschungen",
-      body: "Sie wissen von Anfang an, was Sie investieren. Kein Stundenhonorar, kein versteckter Aufwand. Volle Planbarkeit.",
-      left: 1053,
-      top: 8026,
-    },
-    {
-      title: "Monatliches Reporting \n— klassisch & KI",
-      body: "Zwei Blickwinkel: klassische SEO-Metriken und KI-Visibility-Tracking. Transparenz auf beiden Ebenen.",
-      left: 1053,
-      top: 8243,
-    },
-    {
-      title: "Ergebnisse, keine Versprechen",
-      body: "Datenbasiert und transparent. Funktioniert etwas nicht, sagen wir es — und passen an. Messbar, monatlich dokumentiert.",
-      left: 1053,
-      top: 8460,
+      title: "Messung und Report, verständlich erklärt",
+      body: "Sie sehen Klicks, Rankings und Anfragen in einfachen Zahlen, mit Empfehlung für den nächsten Schritt. Funktioniert etwas nicht, sagen wir es und passen an.",
     },
   ]
 
   const faqs = [
     {
       q: "Was macht Bexolutions genau?",
-      a: "Wir bauen das komplette Marketingsystem für Ihr KMU — Website, SEO, Content und KI-Sichtbarkeit aus einer Hand. Ein Ansprechpartner, eine fixe Monatsrate, monatlich messbare Resultate.",
+      a: "Wir helfen KMU, online gefunden zu werden und mehr Anfragen zu erhalten, mit Website, Google-Profil, SEO, Fachbeiträgen, LinkedIn und aktiver Ansprache. Klare Verantwortung, Preis vor Start klar, klare Messung.",
     },
     {
       q: "Was kostet die Zusammenarbeit mit Bexolutions?",
-      a: "Fixe Monatspauschalen ohne versteckte Kosten. Die Rate hängt vom Leistungsumfang und Ihren Zielen ab. Bester Einstieg: kostenlose 20-minütige Sichtbarkeitsanalyse mit klarer Empfehlung.",
+      a: "Der Einstieg ist die Gratis Website-Analyse. Danach arbeiten wir mit klaren Preisankern. Fundament ab CHF 5'490 einmalig. Sichtbarkeit ab CHF 1'890 pro Monat. Botschaft und Beweis ab CHF 2'990 einmalig. Aktive Ansprache ab CHF 1'490 pro Monat. Den genauen Preis kennen Sie vor dem Start.",
     },
     {
       q: "Wie schnell sehe ich erste Resultate?",
-      a: "Erste Verbesserungen nach 4–8 Wochen messbar, signifikante Resultate nach 3–6 Monaten. Zofingen Treuhand AG: +200% Klicks nach 16 Monaten, Team verstärkt.",
+      a: "Das hängt von Branche, Ausgangslage und Wettbewerb ab. Zeiträume nennen wir nach der Gratis Website-Analyse. Ein Beispiel ist Zofingen Treuhand AG mit +200% Klicks pro Monat von November 2024 bis Februar 2026 und verstärktem Team.",
     },
     {
       q: "Was ist der Unterschied zu einer klassischen Werbeagentur?",
-      a: "Klassische Agenturen liefern Einzelmassnahmen. Bexolutions baut ein zusammenhängendes System, bei dem alle Bausteine ineinandergreifen. Ein Ansprechpartner, ein Reporting, kein Koordinationsaufwand.",
+      a: "Klassische Agenturen liefern oft Einzelmassnahmen. Wir bauen ein System entlang der Customer Journey, vom Gefundenwerden über das Überzeugen bis zur Anfrage. Klare Verantwortung, klare Messung, klare nächste Schritte.",
     },
     {
       q: "Brauche ich ein Werbebudget für Google Ads?",
-      a: "Nein — nicht am Anfang. Schwerpunkt ist organische Sichtbarkeit. Google Ads ist ein optionales Add-on, wenn das Fundament steht.",
+      a: "Nicht am Anfang. Zuerst sorgen wir dafür, dass Ihre Website und Ihr Google-Profil gefunden werden und überzeugen. Google Ads können später dazukommen, wenn das Fundament steht.",
     },
     {
       q: "Was bedeutet KI-Sichtbarkeit und warum ist das wichtig?",
-      a: "51% der B2B-Käufer starten ihre Recherche mit einem KI-Chatbot. Erscheinen Sie dort nicht, existieren Sie für einen wachsenden Teil Ihrer Zielgruppe nicht. Unsere GEO Readiness-Methode bereitet Sie gezielt vor.",
+      a: "Immer mehr Menschen fragen einen KI-Assistenten wie ChatGPT, bevor sie anrufen. Wir bereiten Ihre Inhalte so vor, dass sie dort verständlich und auffindbar sind. Erwähnungen garantieren können wir nicht.",
     },
     {
       q: "Für welche Branchen arbeitet Bexolutions?",
-      a: "Schwerpunkt: Schweizer KMU in der Deutschschweiz — Treuhand/Steuerberatung, Gastronomie/Hotellerie, Gesundheit/Medizin sowie lokale Dienstleister. Für etablierte KMU, die systematisch wachsen wollen.",
+      a: "Wir arbeiten für KMU in der Deutschschweiz, vor allem für B2B und lokale Dienstleister, etwa Treuhand und Steuerberatung, Gesundheit, Gastronomie und Hotellerie. Für Unternehmen, die gezielt mehr Anfragen gewinnen wollen.",
     },
   ]
 </script>
@@ -322,7 +304,7 @@
         <!-- ============================= HERO ============================= -->
         <section
           class="absolute z-0 overflow-hidden rounded-[60px]"
-          style="left: 5px; top: 9px; width: 1503px; height: 970px"
+          style="left: 5px; top: 9px; width: 1503px; height: 928px"
         >
           <BackgroundMedia
             :poster="`${IMG}/hero-bg.jpg`"
@@ -350,7 +332,7 @@
             <NuxtImg
               :src="`${IMG}/logo-mark.png`"
               class="absolute"
-              style="left: 112px; top: 60px; width: 107px; height: 107px"
+              style="left: 112px; top: 64px; width: 107px; height: 107px"
               alt="Bexolutions"
             />
           </a>
@@ -358,7 +340,7 @@
           <!-- nav links -->
           <nav
             class="absolute flex items-center"
-            style="left: 564px; top: 104px; height: 44px; gap: 24px"
+            style="left: 564px; top: 95px; height: 44px; gap: 24px"
           >
             <a
               v-for="n of navLinks"
@@ -373,7 +355,7 @@
           <!-- nav buttons -->
           <div
             class="absolute flex items-center"
-            style="left: 990px; top: 104px; gap: 10px"
+            style="left: 985px; top: 95px; gap: 10px"
           >
             <a href="/kontakt" class="btn-white" style="width: 153px">
               Kontakt
@@ -381,135 +363,62 @@
             <a
               :href="BEXO_CTA_TERMIN.href"
               class="btn-primary"
-              style="width: 237px"
+              style="width: 229px"
             >
-              Termin vereinbaren
+              Gespräch buchen
             </a>
           </div>
 
-          <!-- tagline -->
           <p
-            class="absolute text-[40px] font-semibold leading-[50px] text-white"
-            style="left: 117px; top: 633px; width: 945px"
+            class="absolute text-[16px] font-normal leading-[22px] tracking-[0.32px] text-white"
+            style="left: 112px; top: 469px; width: 760px"
           >
-            Better Marketing Systems.
-            <br />
-            Better than yesterday.
+            Gefunden. Verstanden. Angefragt.
           </p>
-
-          <!-- wordmark -->
-          <NuxtImg
-            :src="`${IMG}/wordmark.png`"
-            class="absolute"
-            style="left: 117px; top: 767px; width: 1271px; height: 108px"
-            alt="BEXOLUTIONS"
-          />
-        </section>
-
-        <!-- ============================= INTRO ============================= -->
-        <section
-          ref="introSectionRef"
-          class="absolute z-[1] overflow-hidden bg-white will-change-transform"
-          :style="{
-            left: '0',
-            top: '1001px',
-            width: '1512px',
-            height: 711 + introExtraH + 'px',
-            transform: `translateY(${introTranslateY}px)`,
-          }"
-        >
-          <div
-            class="absolute rounded-full opacity-90"
-            style="
-              left: 337px;
-              top: 0;
-              width: 773px;
-              height: 647px;
-              background: radial-gradient(
-                closest-side,
-                #bde0fe 0%,
-                rgba(189, 224, 254, 0) 100%
-              );
-            "
-          ></div>
-          <h2
-            class="absolute text-[40px] font-semibold leading-[50px] text-[#0e2138]"
-            style="left: 550px; top: 154px; width: 730px"
+          <h1
+            class="absolute text-[52px] font-semibold leading-[66px] text-white"
+            style="left: 112px; top: 527px; width: 945px"
           >
-            Mehr Kunden über Google und KI. Systematisch. Messbar.
-            <br />
-            <span class="text-[#a7c8ef]">Ohne Werbebudget.</span>
-          </h2>
+            Online Marketing für inhabergeführte KMU in der Deutschschweiz
+          </h1>
           <p
-            class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-black"
-            style="left: 550px; top: 340px; width: 730px"
+            class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-white"
+            style="left: 112px; top: 695px; width: 760px"
           >
-            Bexolutions entwickelt das komplette Marketingsystem für Ihr KMU —
-            von der Website über Local SEO bis zur KI-Sichtbarkeit. Heute bei
-            Google gefunden. Morgen in ChatGPT, Perplexity und Google AI Mode
-            erwähnt. Alles aus einer Hand. Eine fixe Monatsrate.
+            Wir sorgen dafür, dass die richtigen Kunden Sie finden, verstehen
+            und anfragen. Start ist die Gratis Website-Analyse.
           </p>
-          <a
-            :href="BEXO_CTA_TERMIN.href"
-            class="btn-outline absolute"
-            style="left: 550px; top: 476px; width: 237px"
-          >
-            Termin vereinbaren
-          </a>
-        </section>
-
-        <!-- ============================= DARK STATEMENT ============================= -->
-        <section
-          ref="darkSectionRef"
-          class="absolute z-[2] rounded-t-[60px] bg-[#0e2138] will-change-transform"
-          :style="{
-            left: '0',
-            top: '1712px',
-            width: '1512px',
-            height: 775 + darkExtraH + 'px',
-            transform: `translateY(${darkTranslateY}px)`,
-          }"
-        >
-          <div
-            class="absolute rounded-full opacity-40"
-            style="
-              left: 365px;
-              top: 64px;
-              width: 773px;
-              height: 647px;
-              background: radial-gradient(
-                closest-side,
-                #bde0fe 0%,
-                rgba(189, 224, 254, 0) 100%
-              );
-            "
-          ></div>
-          <p
-            class="absolute text-center text-[24px] font-normal leading-[38px] text-white"
-            style="left: 286px; top: 312px; width: 941px"
-          >
-            Bexolutions ist die Schweizer Marketing-Agentur für KMU, die
-            systematisch mehr Kunden über
-            <span class="font-bold">Google und KI</span>
-            gewinnen wollen — ohne teure Werbebudgets. Wir übernehmen Website,
-            SEO, Content und KI-Sichtbarkeit als komplettes System: ein
-            Ansprechpartner, eine fixe Monatsrate, monatlich messbare Resultate.
-          </p>
+          <div class="absolute flex" style="left: 112px; top: 781px; gap: 16px">
+            <a
+              :href="BEXO_CTA_ANALYSE.href"
+              class="btn-primary"
+              style="width: 331px"
+            >
+              {{ BEXO_CTA_ANALYSE.label }}
+            </a>
+            <a
+              href="/referenz-zofingen"
+              class="btn-outline-white"
+              style="width: 234px"
+            >
+              Fallstudie ansehen
+            </a>
+          </div>
         </section>
 
         <!-- ============================= LOGOS ============================= -->
         <section
-          class="absolute z-[3] overflow-hidden rounded-t-[60px] bg-white"
-          style="left: 0; top: 2487px; width: 1512px; height: 480px"
+          class="absolute z-[1] overflow-hidden rounded-t-[60px] bg-white"
+          style="left: 0; top: 979px; width: 1512px; height: 561px"
         >
-          <h3
-            class="absolute text-center text-[36px] font-normal leading-[44px] tracking-[0.72px] text-[#0e2138]"
-            style="left: 120px; top: 86px; width: 1272px"
+          <h2
+            class="absolute text-center text-[36px] font-bold leading-[44px] tracking-[0.72px] text-[#0e2138]"
+            style="left: 120px; top: 127px; width: 1272px"
           >
-            Über 100 KMU in der Deutschschweiz
-          </h3>
+            Diese KMU vertrauen uns
+          </h2>
 
-          <div class="marquee" style="top: 194px">
+          <div class="marquee" style="top: 235px">
             <div class="marquee-track marquee-left">
               <NuxtImg
                 :src="`${IMG}/logos-row1.png`"
@@ -528,7 +437,7 @@
               />
             </div>
           </div>
-          <div class="marquee" style="top: 314px">
+          <div class="marquee" style="top: 355px">
             <div class="marquee-track marquee-right">
               <NuxtImg
                 :src="`${IMG}/logos-row2.png`"
@@ -549,10 +458,100 @@
           </div>
         </section>
 
+        <!-- ============================= CASE STUDY ============================= -->
+        <div
+          class="absolute rounded-full"
+          style="
+            left: 365px;
+            top: 1040px;
+            width: 773px;
+            height: 647px;
+            background: radial-gradient(
+              closest-side,
+              rgba(189, 224, 254, 0.22) 0%,
+              rgba(189, 224, 254, 0) 100%
+            );
+          "
+        ></div>
+        <h2
+          class="absolute text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
+          style="left: 771px; top: 1595px; width: 699px"
+        >
+          Zofingen Treuhand AG
+          <br />
+          21 Monate, mehr Anfragen über Google
+        </h2>
+        <p
+          class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-[#0e2138]"
+          style="left: 771px; top: 1712px; width: 451px"
+        >
+          Zofingen Treuhand AG, Kanton Aargau. Messzeitraum: November 2024 bis
+          Juli 2026. Ausgangslage: Website vorhanden, keine Rankings, 0
+          qualifizierte Anfragen über Google.
+        </p>
+
+        <!-- stats grid -->
+        <div
+          v-for="s of stats"
+          :key="s.value"
+          class="stat-cell absolute flex flex-col items-end justify-between border border-black/40"
+          :style="{
+            left: s.left + 'px',
+            top: s.top + 'px',
+            width: s.w + 'px',
+          }"
+        >
+          <span
+            class="text-right text-[18px] font-semibold leading-[44px] tracking-[-0.54px] text-black"
+          >
+            {{ s.label }}
+          </span>
+          <span class="stat-num text-[#13315c]">{{ s.value }}</span>
+        </div>
+
+        <!-- quote -->
+        <div
+          class="absolute rounded-full"
+          style="
+            left: 369px;
+            top: 2581px;
+            width: 773px;
+            height: 647px;
+            background: radial-gradient(
+              closest-side,
+              rgba(189, 224, 254, 0.41) 0%,
+              rgba(189, 224, 254, 0) 100%
+            );
+          "
+        ></div>
+        <p
+          class="absolute text-center text-[18px] font-medium leading-[25px] tracking-[0.36px] text-black"
+          style="left: 362px; top: 2767px; width: 788px"
+        >
+          «Die Anzahl der Anfragen über unsere Website und unser
+          Google-Unternehmensprofil hat sich in den vergangenen 16 Monaten
+          substanziell erhöht. Wir mussten infolgedessen unser Team personell
+          verstärken, um die zusätzlichen Mandate ordnungsgemäss bearbeiten zu
+          können.»
+        </p>
+        <p
+          class="absolute text-center text-[16px] font-normal leading-[22px] tracking-[0.32px] text-black"
+          style="left: 362px; top: 2889px; width: 788px"
+        >
+          — Philippe Bally, Zofingen Treuhand AG
+        </p>
+        <a
+          href="/referenz-zofingen"
+          class="btn-dark absolute"
+          style="left: 607px; top: 2933px; width: 299px"
+        >
+          Zur vollständigen Fallstudie
+        </a>
+
         <!-- ============================= OFFICE / PROBLEM ============================= -->
         <section
           class="absolute overflow-hidden"
-          style="left: 0; top: 2967px; width: 1512px; height: 636px"
+          style="left: 0; top: 3101px; width: 1512px; height: 636px"
         >
           <BackgroundMedia
             :poster="`${IMG}/office.jpg`"
@@ -573,19 +572,17 @@
             class="absolute text-[36px] font-semibold leading-[45px] text-white"
             style="left: 120px; top: 332px; width: 593px"
           >
-            Ihr Unternehmen ist gut.
-            <br />
-            Nur findet es online kaum jemand.
+            Ihre Firma ist gut, aber online kaum zu finden?
           </h2>
           <p
             class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-white"
             style="left: 120px; top: 442px; width: 736px"
           >
-            Neue Kunden kommen fast ausschliesslich über Empfehlungen. Ihre
-            Website steht online, bringt aber kaum qualifizierte Anfragen.
-            Mitbewerber erscheinen bei Google weiter oben — obwohl Ihr Service
-            besser ist. Das ist kein Qualitätsproblem. Es ist ein
-            Sichtbarkeitsproblem. Und es hat ein System.
+            Neue Kunden kommen fast nur über Empfehlungen. Ihre Website steht,
+            bringt aber kaum Anfragen. Mitbewerber erscheinen bei Google weiter
+            oben, obwohl Ihr Angebot besser ist. Das ist ein
+            Sichtbarkeitsproblem, kein Qualitätsproblem. Wir lösen es Schritt
+            für Schritt entlang der Customer Journey.
           </p>
         </section>
 
@@ -593,34 +590,28 @@
         <section
           ref="featSectionRef"
           class="absolute bg-[#f8f8f8]"
-          style="left: 0; top: 3606px; width: 1512px; height: 1034px"
+          style="left: 0; top: 3740px; width: 1512px; height: 1034px"
         >
           <p
             class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-[#0e2138]"
             style="left: 120px; top: 145px; width: 588px"
           >
-            Kein Flickenteppich aus Einzelmassnahmen.
-            <br />
-            Kein Agentur-Wirrwarr. Bexolutions entwickelt ein strukturiertes,
-            KI-gestütztes Marketingsystem — zugeschnitten auf Ihr KMU, Ihre
-            Branche, Ihre Region. Und vorbereitet für die Art, wie Kunden heute
-            und morgen suchen.
+            Kein Flickenteppich aus Einzelmassnahmen, kein Agentur-Wirrwarr. In
+            vier Bausteinen führen wir Interessenten von der ersten Suche bis
+            zur Anfrage. Sie starten einzeln oder bekommen alles zusammen.
           </p>
           <h2
             class="absolute text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
             style="left: 768px; top: 132px; width: 638px"
           >
-            Wir bauen Ihr
-            <span class="text-[#a7c8ef]">Marketingsystem.</span>
-            <br />
-            Sie konzentrieren sich auf Ihr Business.
+            Online Marketing aus einer Hand, das Interessenten zu Anfragen führt
           </h2>
 
           <!-- vertical-scroll drives this horizontal card track -->
           <div
             ref="featScrollRef"
             class="feat-scroll absolute"
-            style="left: 0; top: 384px; width: 1512px"
+            style="left: 0; top: 334px; width: 1512px"
           >
             <div
               ref="featTrackRef"
@@ -634,145 +625,47 @@
               <article
                 v-for="f of features"
                 :key="f.title"
-                class="flex shrink-0 flex-col rounded-[30px] p-[19px]"
+                class="flex shrink-0 flex-col justify-center gap-[22px] rounded-[30px] px-[19px]"
                 style="width: 408px; height: 516px"
                 :style="{ background: f.bg }"
               >
                 <BackgroundMedia
-                  v-if="f.imgTop && f.video"
+                  v-if="f.video"
                   :poster="f.img"
                   :video="f.video"
-                  :poster-alt="f.title.replace(/\n/g, ' ')"
+                  :poster-alt="f.title"
                   loading="lazy"
-                  class="h-[246px] w-full rounded-[22px]"
+                  class="w-full shrink-0 rounded-[22px]"
+                  :style="{ height: f.imgH + 'px' }"
                 />
                 <NuxtImg
-                  v-else-if="f.imgTop"
+                  v-else
                   :src="f.img"
-                  class="w-full rounded-[22px] object-cover"
-                  style="height: 246px"
-                  :alt="f.title.replace(/\n/g, ' ')"
+                  class="w-full shrink-0 rounded-[22px] object-cover"
+                  :class="f.imgTop ? '' : 'order-last'"
+                  :style="{ height: f.imgH + 'px' }"
+                  :alt="f.title"
                   loading="lazy"
                 />
                 <div
-                  class="flex flex-1 flex-col rounded-[22px] border border-[#c4c4c4] p-[12px]"
-                  :class="f.imgTop ? 'mt-[6px]' : ''"
+                  class="rounded-[22px] border border-[#c4c4c4] px-[12px] py-[16px]"
                 >
-                  <h4
-                    class="whitespace-pre-line text-[24px] font-semibold leading-[34px] text-black"
+                  <h3
+                    class="text-[24px] font-semibold leading-[34px] text-black"
                   >
                     {{ f.title }}
-                  </h4>
+                  </h3>
+                  <div class="my-[20px] h-px bg-black"></div>
                   <p
-                    class="mt-[14px] text-[16px] font-medium leading-[22px] text-black"
+                    class="w-[335px] max-w-full text-[16px] font-medium leading-[22px] text-black"
                   >
                     {{ f.body }}
                   </p>
                 </div>
-                <NuxtImg
-                  v-if="!f.imgTop"
-                  :src="f.img"
-                  class="mt-[6px] w-full rounded-[22px] object-cover"
-                  style="height: 211px"
-                  :alt="f.title.replace(/\n/g, ' ')"
-                  loading="lazy"
-                />
               </article>
             </div>
           </div>
         </section>
-
-        <!-- ============ CASE STUDY BACKDROP (white) ============ -->
-        <div
-          class="absolute bg-white"
-          style="left: 0; top: 4640px; width: 1512px; height: 3232px"
-        ></div>
-
-        <!-- faint watercolor textures behind quote / steps — removed; steps section owns one bg -->
-
-        <!-- case heading -->
-        <h2
-          class="absolute whitespace-pre-line text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
-          style="left: 771px; top: 4763px; width: 621px"
-        >
-          Ein Treuhandbüro. 16 Monate. Personell verstärkt wegen Mehranfragen.
-        </h2>
-        <p
-          class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-[#0e2138]"
-          style="left: 771px; top: 4930px; width: 451px"
-        >
-          Inhabergeführtes Büro im Kanton Aargau. Ausgangslage: Website
-          vorhanden, keine Rankings, 0 qualifizierte Anfragen über Google.
-        </p>
-
-        <!-- stats grid -->
-        <div
-          v-for="(s, i) of stats"
-          :key="s.value"
-          class="absolute flex flex-col items-end justify-between border border-black/40"
-          :style="{
-            left: s.left + 'px',
-            top: (i < 3 ? 5125 : 5468) + 'px',
-            width: s.w + 'px',
-            height: '343px',
-            padding: '30px 36px',
-          }"
-        >
-          <span class="text-[18px] font-semibold leading-[22px] text-black">
-            {{ s.label }}
-          </span>
-          <span class="stat-num text-[#13315c]">{{ s.value }}</span>
-        </div>
-
-        <!-- quote -->
-        <div
-          class="absolute rounded-full opacity-90"
-          style="
-            left: 369px;
-            top: 5749px;
-            width: 773px;
-            height: 647px;
-            background: radial-gradient(
-              closest-side,
-              #bde0fe 0%,
-              rgba(189, 224, 254, 0) 100%
-            );
-          "
-        ></div>
-        <p
-          class="absolute text-center text-[18px] font-medium leading-[25px] tracking-[0.36px] text-black"
-          style="left: 362px; top: 5935px; width: 788px"
-        >
-          «Die Anzahl der Anfragen über unsere Website und unser
-          Google-Unternehmensprofil hat sich in den vergangenen 16 Monaten
-          substanziell erhöht. Wir mussten infolgedessen unser Team personell
-          verstärken, um die zusätzlichen Mandate ordnungsgemäss bearbeiten zu
-          können.»
-        </p>
-        <p
-          class="absolute text-center text-[16px] font-normal leading-[22px] tracking-[0.32px] text-black"
-          style="left: 362px; top: 6057px; width: 788px"
-        >
-          — Philippe Bally, Zofingen Treuhand AG
-        </p>
-        <a
-          href="/referenz-zofingen"
-          class="btn-outline absolute"
-          style="left: 607px; top: 6101px; width: 299px"
-        >
-          Zur vollständigen Fallstudie
-        </a>
-
-        <!-- 93% pill -->
-        <div
-          class="absolute grid place-items-center rounded-full bg-[#0e2138] px-[96px] text-center"
-          style="left: 336px; top: 6256px; width: 840px; height: 100px"
-        >
-          <p class="text-[18px] font-medium leading-[23px] text-white">
-            93% der KI-Suchen enden ohne Klick. Wir sorgen dafür, dass Ihr
-            Unternehmen trotzdem — oder gerade deshalb — gefunden wird.
-          </p>
-        </div>
 
         <!-- ============================= STEPS (single bg) ============================= -->
         <section
@@ -802,7 +695,7 @@
             class="absolute text-center text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
             style="left: 440px; top: 66px; width: 633px"
           >
-            Von der Analyse bis zu neuen Kunden — in vier Schritten.
+            Von der Gratis Website-Analyse zur Anfrage in vier Schritten
           </h2>
 
           <article
@@ -834,22 +727,24 @@
         <!-- ============================= WARUM ============================= -->
         <section
           class="absolute bg-[#f9f9f9]"
-          style="left: 0; top: 7738px; width: 1512px; height: 1057px"
+          style="left: 0; top: 6152px; width: 1512px; height: 1057px"
         >
           <p
             class="absolute text-[18px] font-normal leading-[25px] tracking-[0.36px] text-[#0e2138]"
             style="left: 120px; top: 82px; width: 400px"
           >
-            Unser Vorgehen
+            Warum Bexolutions
           </p>
           <h2
-            class="absolute whitespace-pre-line text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
+            class="absolute text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
             style="left: 120px; top: 124px; width: 878px"
           >
-            Warum über 100 KMU in der Deutschschweiz auf Bexolutions setzen.
+            Warum KMU in der Deutschschweiz
+            <br />
+            auf Bexolutions setzen.
           </h2>
 
-          <!-- image collage (relative to section top 7738) -->
+          <!-- image collage (relative to section top) -->
           <NuxtImg
             :src="`${IMG}/warum-1.png`"
             class="absolute rounded-[30px] object-cover"
@@ -870,11 +765,11 @@
           />
           <NuxtImg
             :src="`${IMG}/warum-3.png`"
-            class="absolute rounded-[22px] object-cover"
+            class="absolute rounded-[22px] object-cover object-[50%_78%]"
             style="left: 480px; top: 587px; width: 182px; height: 121px"
             alt="Kreativer Arbeitsplatz mit Designbüchern und Tablet"
             :width="182"
-            :height="121"
+            :height="324"
             loading="lazy"
           />
           <NuxtImg
@@ -887,39 +782,30 @@
             loading="lazy"
           />
 
-          <!-- pale panel -->
           <div
-            class="absolute rounded-[30px] bg-[#ecf6ff]"
+            class="absolute grid grid-cols-2 gap-x-[18px] gap-y-[11px] rounded-[30px] bg-[#ecf6ff] px-[16px] py-[10px]"
             style="left: 694px; top: 278px; width: 700px; height: 697px"
-          ></div>
-
-          <!-- warum cards (top relative to section 7738) -->
-          <div
-            v-for="c of warumCards"
-            :key="c.title"
-            class="absolute"
-            :style="{
-              left: c.left + 'px',
-              top: c.top - 7738 + 16 + 'px',
-              width: '301px',
-            }"
           >
-            <h4
-              class="whitespace-pre-line text-[24px] font-semibold leading-[34px] text-black"
+            <div
+              v-for="c of warumCards"
+              :key="c.title"
+              class="flex flex-col justify-center rounded-[22px] border border-[#c4c4c4] px-[12px]"
             >
-              {{ c.title }}
-            </h4>
-            <div class="my-[14px] h-px w-full bg-[#c4c4c4]"></div>
-            <p class="text-[16px] font-medium leading-[22px] text-black">
-              {{ c.body }}
-            </p>
+              <h3 class="text-[24px] font-semibold leading-[34px] text-black">
+                {{ c.title }}
+              </h3>
+              <div class="my-[20px] h-px bg-black"></div>
+              <p class="text-[16px] font-medium leading-[22px] text-black">
+                {{ c.body }}
+              </p>
+            </div>
           </div>
         </section>
 
         <!-- ============================= TREUHÄNDER BANNER ============================= -->
         <section
-          class="absolute overflow-hidden rounded-[80px]"
-          style="left: 71px; top: 8901px; width: 1371px; height: 434px"
+          class="absolute overflow-hidden rounded-[109px]"
+          style="left: 71px; top: 7315px; width: 1371px; height: 434px"
         >
           <BackgroundMedia
             :poster="`${IMG}/treuhaender-bg.jpg`"
@@ -934,25 +820,27 @@
           ></div>
           <div
             class="absolute inset-0 flex flex-col items-center"
-            style="padding-top: 114px"
+            style="padding-top: 93px"
           >
             <h2
               class="text-center text-[36px] font-semibold leading-[43px] text-white"
             >
-              Sind Sie Treuhänder oder Steuerberater?
+              Treuhänder oder Steuerberater?
+              <br />
+              SEO, die Mandanten bringt!
             </h2>
             <p
               class="mt-[22px] text-center text-[18px] font-normal leading-[25px] text-white"
               style="width: 740px"
             >
-              Wir haben uns auf die digitale Sichtbarkeit von Treuhandbüros in
-              der Deutschschweiz spezialisiert — mit bewährter Methode und
-              nachgewiesenen Resultaten. Mehr Mandanten über Google, ohne
-              Werbebudget.
+              Wir sind auf SEO für Treuhänder und Steuerberatungen in der
+              Deutschschweiz spezialisiert. Das Ziel sind mehr Mandatsanfragen
+              über Google, mit einer Website, die Ihre Arbeit verständlich
+              erklärt.
             </p>
             <a
               href="/treuhaender"
-              class="btn-primary mt-[30px]"
+              class="btn-primary mt-[22px]"
               style="width: 237px"
             >
               Mehr erfahren
@@ -991,12 +879,12 @@
             class="absolute text-center text-[36px] font-semibold leading-[50px] tracking-[0.72px] text-black"
             style="left: 440px; top: 42px; width: 633px"
           >
-            Was KMU-Inhaber uns am häufigsten fragen.
+            Häufige Fragen zu Online Marketing und SEO für KMU
           </h2>
 
           <div
             ref="faqListRef"
-            class="absolute flex flex-col gap-[20px] pb-[70px]"
+            class="absolute flex flex-col gap-[24px] pb-[133px]"
             :style="{
               left: '215px',
               top: FAQ_LIST_TOP + 'px',
@@ -1051,35 +939,41 @@
           />
           <div
             class="absolute inset-0"
-            style="background: rgba(14, 33, 56, 0.5)"
+            style="background: rgba(14, 33, 56, 0.75)"
           ></div>
 
           <h2
             class="absolute text-[36px] font-semibold leading-[50px] text-white"
             style="left: 106px; top: 336px; width: 736px"
           >
-            Bereit zu erfahren,
+            Wo steht Ihre Website heute?
             <br />
-            was für Ihr KMU möglich ist?
+            Wählen Sie Ihren Einstieg.
           </h2>
           <p
             class="absolute text-[18px] font-normal leading-[25px] text-white"
             style="left: 106px; top: 457px; width: 639px"
           >
-            Buchen Sie Ihre kostenlose 20-minütige Sichtbarkeitsanalyse.
-            <br />
-            Wir zeigen Ihnen, wo Sie heute stehen und welche konkreten
-            Massnahmen Ihnen am schnellsten zu neuen Kunden verhelfen.
+            Sie erhalten sofort eine einseitige Website-Prüfung mit
+            Gesamtrisiko, wichtigsten Funden und den fünf Massnahmen mit der
+            grössten Wirkung. Kostenlos und unverbindlich.
           </p>
-          <a
-            :href="BEXO_CTA_TERMIN.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary absolute"
-            style="left: 106px; top: 556px; width: 276px"
-          >
-            Jetzt Termin vereinbaren
-          </a>
+          <div class="absolute flex" style="left: 106px; top: 556px; gap: 16px">
+            <a
+              :href="BEXO_CTA_ANALYSE.href"
+              class="btn-primary"
+              style="width: 331px"
+            >
+              {{ BEXO_CTA_ANALYSE.label }}
+            </a>
+            <a
+              href="/referenz-zofingen"
+              class="btn-outline-white"
+              style="width: 234px"
+            >
+              Fallstudie ansehen
+            </a>
+          </div>
         </section>
 
         <BexoFooter :top="footerTop" />
@@ -1099,7 +993,8 @@
   /* buttons */
   .btn-primary,
   .btn-white,
-  .btn-outline {
+  .btn-dark,
+  .btn-outline-white {
     display: inline-grid;
     place-items: center;
     height: 44px;
@@ -1127,21 +1022,31 @@
   .btn-white:hover {
     background: #f2f2f2;
   }
-  .btn-outline {
-    background: transparent;
-    color: #0e2138;
-    border: 1px solid rgba(19, 49, 92, 0.5);
+  .btn-dark {
+    background: #13315c;
+    color: #ffffff;
   }
-  .btn-outline:hover {
-    background: rgba(19, 49, 92, 0.05);
+  .btn-dark:hover {
+    background: #0e2138;
+  }
+  .btn-outline-white {
+    color: #ffffff;
+    border: 1px solid #ffffff;
+  }
+  .btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
 
   /* stat numbers */
+  .stat-cell {
+    height: 343px;
+    padding: 30px 43px 67px;
+  }
   .stat-num {
-    font-size: 90px;
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -3px;
+    font-size: 100px;
+    font-weight: 600;
+    line-height: 44px;
+    letter-spacing: -5px;
   }
 
   /* step numbers */

@@ -102,8 +102,14 @@ test.describe("Business details (NAP)", () => {
 
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto("/kontakt")
+    // Once in the contact details and once in the footer.
+    const desktopPhones = page
+      .locator(".bexo-canvas-wrap")
+      .getByText("+41 62 897 22 44")
+    await expect(desktopPhones).toHaveCount(2)
+    await expect(desktopPhones.first()).toBeVisible()
     await expect(
-      page.locator(".bexo-canvas-wrap").getByText("+41 62 897 22 44"),
+      page.locator(".bexo-canvas-wrap footer").getByText("+41 62 897 22 44"),
     ).toBeVisible()
   })
 

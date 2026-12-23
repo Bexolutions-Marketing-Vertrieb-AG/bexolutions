@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import {
+    BEXO_FOOTER_CLAIM,
     BEXO_FOOTER_H,
     BEXO_FOOTER_LINKS,
     BEXO_FOOTER_WORDMARK,
@@ -23,10 +24,12 @@
     }"
   >
     <h2
-      class="absolute whitespace-pre-line text-[56px] font-semibold leading-[55px] tracking-[1.12px] text-white"
-      style="left: 120px; top: 140px; width: 491px"
+      class="absolute text-[48px] font-semibold leading-[0.98] tracking-[0.02em] text-white"
+      style="left: 120px; top: 109px; width: 491px"
     >
-      Better than yesterday.
+      <span v-for="line of BEXO_FOOTER_CLAIM" :key="line" class="block">
+        {{ line }}
+      </span>
     </h2>
 
     <div class="absolute" style="left: 787px; top: 96px; width: 160px">

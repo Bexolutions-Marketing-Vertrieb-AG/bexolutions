@@ -1,5 +1,11 @@
 export const BEXO_FOOTER_H = 654
 
+export const BEXO_FOOTER_CLAIM = [
+  "Gefunden.",
+  "Verstanden.",
+  "Angefragt.",
+] as const
+
 export const BEXO_FOOTER_WORDMARK = "/images/startseite/wordmark.png"
 
 export const BEXO_FOOTER_LINKS = [

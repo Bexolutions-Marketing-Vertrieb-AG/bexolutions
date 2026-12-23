@@ -17,7 +17,7 @@ test.describe("Leistungen desktop", () => {
     ).toHaveText([
       "Säule 1 · Fundament · ab CHF 4'997 einmalig",
       "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
-      "Säule 3 · Botschaft und Beweis",
+      "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
       "Säule 4 · Aktive Ansprache · ab CHF 790 pro Monat",
     ])
 
@@ -27,7 +27,6 @@ test.describe("Leistungen desktop", () => {
       "1'704",
       "CHF 5'490",
       "CHF 1'890",
-      "CHF 2'990",
       "CHF 1'490",
       "Sichtbarkeitsanalyse",
       "Termin vereinbaren",

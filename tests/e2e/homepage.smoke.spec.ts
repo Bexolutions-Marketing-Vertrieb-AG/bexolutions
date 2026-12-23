@@ -92,6 +92,7 @@ test.describe("Homepage smoke", () => {
     expect(text.match(/CHF [\d']+/g)).toEqual([
       "CHF 4'997",
       "CHF 1'500",
+      "CHF 2'990",
       "CHF 790",
     ])
   })

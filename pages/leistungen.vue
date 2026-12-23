@@ -47,8 +47,8 @@
   const BLUE_GLOW = "rgba(189, 224, 254, 0.41)"
   const PINK_GLOW = "rgba(255, 238, 244, 0.41)"
 
-  // "From" prices follow the confirmed price list in the Figma sitemap. The
-  // list has no price for pillar 3, so its title shows none.
+  // "From" prices: pillars 1, 2 and 4 follow the confirmed price list in the
+  // Figma sitemap, pillar 3 follows the page design (confirmed 23 Dec 2026).
   const saeulen = [
     {
       top: 1302,
@@ -93,7 +93,7 @@
       h: 575,
       bg: "#ffffff",
       glow: { left: 231, top: 95, color: PINK_GLOW },
-      title: "Säule 3 · Botschaft und Beweis",
+      title: "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
       sub: "Inhalte, die Vertrauen aufbauen\nund gefunden werden.",
       body: "Interessenten wollen wissen, ob Sie ihr Problem wirklich lösen. Fachbeiträge, LinkedIn und Newsletter erklären, was Sie lösen, und belegen es mit Beispielen. Die Themen kommen aus echten Suchanfragen Ihrer Kunden.",
       forWho:

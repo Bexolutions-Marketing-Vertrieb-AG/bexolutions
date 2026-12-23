@@ -50,6 +50,8 @@
 
   // "From" prices: pillars 1, 2 and 4 follow the confirmed price list in the
   // Figma sitemap, pillar 3 follows the page design (confirmed 23 Dec 2026).
+  // The lists of pillars 2 and 3 name only what the price list includes at the
+  // price shown (SEO/GEO and the one-time package, 18 Dec 2026).
   const saeulen = [
     {
       top: 1302,
@@ -76,17 +78,17 @@
       bg: "#f8f8f8",
       glow: { left: 216, top: 40, color: BLUE_GLOW },
       title: "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
-      sub: "Gefunden werden bei Google, in Maps und in KI-Antworten.",
-      body: "Wer in Ihrer Region sucht, entscheidet oft in Sekunden. Wir sorgen dafür, dass Ihr Unternehmen bei Google, in Maps und in KI-Antworten gut gefunden wird. Dazu gehören gepflegtes Unternehmensprofil, saubere Verzeichniseinträge, Bewertungen, Inhalte mit klaren Antworten und strukturierte Daten. Erwähnungen in KI-Antworten können wir nicht garantieren.",
+      sub: "Gefunden werden bei Google und in KI-Antworten.",
+      body: "Wer eine Lösung sucht, entscheidet oft in Sekunden. Wir veröffentlichen laufend Inhalte, die Fragen Ihrer Kunden klar beantworten, auf Ihrer Website, bei Google und auf LinkedIn. So kann Ihr Unternehmen bei Google und in KI-Antworten besser gefunden werden. Garantieren können wir Rankings und Erwähnungen nicht. Die Pflege von Google Unternehmensprofil, Verzeichnissen und Bewertungen ist separat buchbar.",
       forWho:
-        "Für KMU mit regionaler Kundensuche, die mehr Anrufe, Anfragen und Laufkundschaft über Google gewinnen wollen.",
+        "Für KMU, die über Google dauerhaft mehr passende Anfragen gewinnen wollen.",
       bullets: [
-        "Google Unternehmensprofil optimiert und gepflegt",
-        "Einträge in wichtigen Schweizer Verzeichnissen",
-        "Bewertungen im Blick, mit Vorlagen für Ihre Kunden",
-        "Keyword- und Wettbewerbsanalyse für Ihre Region",
-        "Inhalte und strukturierte Daten für KI-Antworten",
-        "Rankings, lokale Sichtbarkeit und KI-Sichtbarkeit gemessen",
+        "Laufend neue Artikel für Ihre Website",
+        "Zu jedem Thema ein Google- und ein LinkedIn-Beitrag",
+        "Inhalte, die auch KI-Assistenten gut verstehen",
+        "Wöchentlicher Bericht per E-Mail",
+        "Persönliche Besprechung einmal pro Monat",
+        "Laufzeit mindestens 6 Monate",
       ],
     },
     {
@@ -96,14 +98,14 @@
       glow: { left: 231, top: 95, color: PINK_GLOW },
       title: "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
       sub: "Inhalte, die Vertrauen aufbauen\nund gefunden werden.",
-      body: "Interessenten wollen wissen, ob Sie ihr Problem wirklich lösen. Fachbeiträge, LinkedIn und Newsletter erklären, was Sie lösen, und belegen es mit Beispielen. Die Themen kommen aus echten Suchanfragen Ihrer Kunden.",
+      body: "Interessenten wollen wissen, ob Sie ihr Problem wirklich lösen. Eine klare Botschaft erklärt, was Sie lösen. Fachbeiträge und eine Fallstudie belegen es mit Beispielen. Das ist ein einmaliger Aufbau. Laufende Inhalte gehören zur Säule Sichtbarkeit.",
       forWho:
         "Für Dienstleister mit erklärungsbedürftigem Angebot, die als Fachleute ihrer Branche wahrgenommen werden und über Suche und Empfehlung neue Anfragen gewinnen wollen.",
       bullets: [
-        "Keyword-Analyse und Themenplan für Ihre Branche",
-        "Fachbeiträge für Ihre Website, mit Ihren Beispielen",
-        "LinkedIn- und Google-Beiträge dazu",
-        "Newsletter auf Wunsch",
+        "Botschaft nach StoryBrand, als Dokument für Sie",
+        "Zwei vertiefte Fachbeiträge mit Interview",
+        "Eine Fallstudie, mit Freigabe Ihres Kunden",
+        "Report während drei Monaten",
         "Foto und Video als optionale Ergänzung",
       ],
     },

@@ -35,6 +35,40 @@ test.describe("Leistungen desktop", () => {
     }
   })
 
+  test("lists only what the price of pillars 2 and 3 includes", async ({
+    page,
+  }) => {
+    const desktop = page.locator(".bexo-canvas-wrap")
+    const pillar = (name: string) =>
+      desktop
+        .locator("section")
+        .filter({ has: page.getByRole("heading", { level: 2, name }) })
+
+    const visibility = pillar("Säule 2 · Sichtbarkeit")
+    await expect(visibility.locator("li")).toHaveText([
+      /Laufend neue Artikel für Ihre Website/,
+      /Zu jedem Thema ein Google- und ein LinkedIn-Beitrag/,
+      /Inhalte, die auch KI-Assistenten gut verstehen/,
+      /Wöchentlicher Bericht per E-Mail/,
+      /Persönliche Besprechung einmal pro Monat/,
+      /Laufzeit mindestens 6 Monate/,
+    ])
+    await expect(visibility).toContainText(
+      "Google Unternehmensprofil, Verzeichnissen und Bewertungen ist separat buchbar",
+    )
+
+    const proof = pillar("Säule 3 · Botschaft und Beweis")
+    await expect(proof.locator("li")).toHaveText([
+      /Botschaft nach StoryBrand, als Dokument für Sie/,
+      /Zwei vertiefte Fachbeiträge mit Interview/,
+      /Eine Fallstudie, mit Freigabe Ihres Kunden/,
+      /Report während drei Monaten/,
+      /Foto und Video als optionale Ergänzung/,
+    ])
+    await expect(proof).not.toContainText("Newsletter")
+    await expect(proof).not.toContainText("Keyword-Analyse")
+  })
+
   test("shows the case study figures with their source", async ({ page }) => {
     const desktop = page.locator(".bexo-canvas-wrap")
     for (const text of [

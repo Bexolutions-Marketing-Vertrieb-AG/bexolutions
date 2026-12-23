@@ -133,7 +133,9 @@ test.describe("Business details (NAP)", () => {
   }) => {
     await page.goto("/ueber-uns")
     const html = await page.content()
-    expect(html).toContain("arbeitet remote aus Mexiko und Bali")
+    for (const place of ["Österreich", "Mexiko", "Indonesien, Bali"]) {
+      expect(html).toContain(place)
+    }
     expect(html).toContain("Remote-Team")
   })
 

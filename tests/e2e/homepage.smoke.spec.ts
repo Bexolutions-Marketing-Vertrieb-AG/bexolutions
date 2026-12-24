@@ -93,8 +93,9 @@ test.describe("Homepage smoke", () => {
       "CHF 5'490",
       "CHF 1'500",
       "CHF 2'990",
-      "CHF 790",
+      "CHF 1'490",
     ])
+    expect(text).not.toContain("Orbitype-Lizenz")
   })
 
   test("desktop home buttons lead to pages that exist", async ({

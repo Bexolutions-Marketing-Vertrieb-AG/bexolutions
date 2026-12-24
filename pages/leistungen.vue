@@ -114,9 +114,9 @@
       h: 503,
       bg: "#ffffff",
       glow: { left: 231, top: 95, color: PINK_GLOW },
-      title: "Säule 4 · Aktive Ansprache · ab CHF 790 pro Monat",
+      title: "Säule 4 · Aktive Ansprache · ab CHF 1'490 pro Monat",
       sub: "Passende Kunden direkt ansprechen.",
-      body: "Sobald Website und Inhalte tragen, gehen wir auf passende Kunden zu, per LinkedIn und E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Jede Ansprache wird auf Zielkunde, Branche und Situation abgestimmt und vor dem Versand freigegeben. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe. Preis zuzüglich Orbitype-Lizenz.",
+      body: "Sobald Website und Inhalte tragen, gehen wir auf passende Kunden zu, per LinkedIn und E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Jede Ansprache wird auf Zielkunde, Branche und Situation abgestimmt und vor dem Versand freigegeben. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe.",
       forWho:
         "Für Kunden, deren Fundament steht und die gezielt neue Gespräche gewinnen wollen.",
       bullets: [

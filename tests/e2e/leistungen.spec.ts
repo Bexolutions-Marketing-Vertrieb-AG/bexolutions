@@ -18,7 +18,7 @@ test.describe("Leistungen desktop", () => {
       "Säule 1 · Fundament · ab CHF 5'490 einmalig",
       "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
       "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
-      "Säule 4 · Aktive Ansprache · ab CHF 790 pro Monat",
+      "Säule 4 · Aktive Ansprache · ab CHF 1'490 pro Monat",
     ])
 
     for (const removed of [
@@ -27,7 +27,8 @@ test.describe("Leistungen desktop", () => {
       "1'704",
       "CHF 4'997",
       "CHF 1'890",
-      "CHF 1'490",
+      "CHF 790",
+      "Orbitype-Lizenz",
       "Sichtbarkeitsanalyse",
       "Termin vereinbaren",
     ]) {

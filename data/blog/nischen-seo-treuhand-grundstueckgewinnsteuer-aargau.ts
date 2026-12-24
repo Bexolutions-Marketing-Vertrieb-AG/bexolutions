@@ -22,7 +22,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -326,7 +326,7 @@ export default {
       type: "callout",
       variant: "highlight",
       title: "Erkenntnis aus der Praxis",
-      body: "«Das häufigste Missverständnis bei SEO in Treuhandkanzleien: Sichtbarkeit entsteht durch Breite. Also: möglichst viele Themen, möglichst allgemeine Begriffe. Das Gegenteil ist wahr. Wer für «Steuerberatung Schweiz» ranken will, kämpft gegen Hunderte von Anbietern, die seit Jahren investieren. Wer für «Grundstückgewinnsteuer Aargau» rankt, spricht genau die Person an, die gerade eine Liegenschaft im Aargau verkauft hat — und heute noch anruft. Weniger Reichweite, aber der richtige Moment.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Das häufigste Missverständnis bei SEO in Treuhandkanzleien: Sichtbarkeit entsteht durch Breite. Also: möglichst viele Themen, möglichst allgemeine Begriffe. Das Gegenteil ist wahr. Wer für «Steuerberatung Schweiz» ranken will, kämpft gegen Hunderte von Anbietern, die seit Jahren investieren. Wer für «Grundstückgewinnsteuer Aargau» rankt, spricht genau die Person an, die gerade eine Liegenschaft im Aargau verkauft hat — und heute noch anruft. Weniger Reichweite, aber der richtige Moment.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

@@ -22,7 +22,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -296,7 +296,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Das Ergebnis bei Zofingen Treuhand AG zeigt etwas, das ich in vielen Treuhandmandaten sehe: Die Fachkompetenz ist immer da. Was fehlt, ist die digitale Sichtbarkeit dieser Kompetenz. Philippe Bally weiss mehr über Grundstückgewinnsteuer im Kanton Aargau als jeder Immobilienmakler und jedes Onlineportal. Unsere Aufgabe war, dass Google das auch weiss.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Das Ergebnis bei Zofingen Treuhand AG zeigt etwas, das ich in vielen Treuhandmandaten sehe: Die Fachkompetenz ist immer da. Was fehlt, ist die digitale Sichtbarkeit dieser Kompetenz. Philippe Bally weiss mehr über Grundstückgewinnsteuer im Kanton Aargau als jeder Immobilienmakler und jedes Onlineportal. Unsere Aufgabe war, dass Google das auch weiss.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

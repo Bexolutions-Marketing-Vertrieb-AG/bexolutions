@@ -19,7 +19,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -431,7 +431,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Treuhandbüros haben einen SEO-Vorteil, den die meisten nicht kennen: Ihre Expertise ist echt, ihre Mandantenbeziehungen sind lang und ihre Bewertungsgrundlage ist solide. Was fehlt, ist die Sichtbarkeit dieser Expertise online. Wer seine 20 Jahre Erfahrung mit KMU-Steuerrecht nur im Gespräch kommuniziert, aber nie auf der Website — verschenkt organisches Potenzial, das direkt in neue Mandatsanfragen übersetzt werden kann.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Treuhandbüros haben einen SEO-Vorteil, den die meisten nicht kennen: Ihre Expertise ist echt, ihre Mandantenbeziehungen sind lang und ihre Bewertungsgrundlage ist solide. Was fehlt, ist die Sichtbarkeit dieser Expertise online. Wer seine 20 Jahre Erfahrung mit KMU-Steuerrecht nur im Gespräch kommuniziert, aber nie auf der Website — verschenkt organisches Potenzial, das direkt in neue Mandatsanfragen übersetzt werden kann.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

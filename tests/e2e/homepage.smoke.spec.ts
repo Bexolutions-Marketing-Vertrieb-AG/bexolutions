@@ -95,6 +95,7 @@ test.describe("Homepage smoke", () => {
       "CHF 1'500",
       "CHF 2'990",
       "CHF 1'490",
+      "CHF 497",
     ])
     expect(text).toContain(
       "Sichtbarkeit als vollständiges System ab CHF 1'890 pro Monat, SEO und GEO allein ab CHF 1'500 pro Monat.",

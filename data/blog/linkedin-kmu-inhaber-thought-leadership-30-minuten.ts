@@ -21,7 +21,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -360,7 +360,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Das grösste Missverständnis bei LinkedIn im KMU-Umfeld: Man muss täglich aktiv sein oder hat verloren. Das Gegenteil ist wahr. Ein substanzieller Post pro Woche, konsequent über 12 Monate, baut mehr Sichtbarkeit auf als täglicher Dünn-Content. Im DACH-Raum wird Qualität belohnt, nicht Quantität. Und Qualität entsteht aus echter Fachkompetenz — nicht aus Content-Formeln.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Das grösste Missverständnis bei LinkedIn im KMU-Umfeld: Man muss täglich aktiv sein oder hat verloren. Das Gegenteil ist wahr. Ein substanzieller Post pro Woche, konsequent über 12 Monate, baut mehr Sichtbarkeit auf als täglicher Dünn-Content. Im DACH-Raum wird Qualität belohnt, nicht Quantität. Und Qualität entsteht aus echter Fachkompetenz — nicht aus Content-Formeln.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

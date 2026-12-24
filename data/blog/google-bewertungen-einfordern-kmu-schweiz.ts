@@ -19,7 +19,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau.",
   },
   toc: [
     {
@@ -308,7 +308,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Das Problem bei Bewertungen ist nie Qualität — es ist das System. Die meisten KMU, die wir begleiten, haben zufriedene Kunden und trotzdem zu wenige Bewertungen. Der Unterschied zwischen 12 und 60 Bewertungen ist fast immer ein einziger Satz, der fehlt: 'Dürfte ich Sie um eine Bewertung bitten?' Wer fragt, bekommt. Wer wartet, bekommt nur die Unzufriedenen.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Das Problem bei Bewertungen ist nie Qualität — es ist das System. Die meisten KMU, die wir begleiten, haben zufriedene Kunden und trotzdem zu wenige Bewertungen. Der Unterschied zwischen 12 und 60 Bewertungen ist fast immer ein einziger Satz, der fehlt: 'Dürfte ich Sie um eine Bewertung bitten?' Wer fragt, bekommt. Wer wartet, bekommt nur die Unzufriedenen.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

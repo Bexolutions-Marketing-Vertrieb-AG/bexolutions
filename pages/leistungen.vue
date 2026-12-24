@@ -51,7 +51,8 @@
   // "From" prices (confirmed 24 Dec 2026): every pillar shows its package price.
   // The lists of pillars 1 to 3 name only what the price list includes at the
   // price shown (price list of 18 Dec 2026). `note` keeps a pillar apart from
-  // the smaller single offer: the website alone, or SEO und GEO alone.
+  // the smaller single offer (the website alone, SEO und GEO alone) or names
+  // the setup fee.
   // Pillar 4 covers one channel; a second one is priced in the offer.
   const saeulen = [
     {
@@ -60,7 +61,7 @@
       bg: "#ffffff",
       glow: { left: 231, top: 95, color: PINK_GLOW },
       title: "Säule 1 · Fundament · ab CHF 5'490 einmalig",
-      note: "Im Fundament sind die Einrichtung des Google Unternehmensprofils und von LinkedIn enthalten. Die Website allein gibt es ab CHF 4'997.",
+      note: "Im Fundament ist die Einrichtung des Google Unternehmensprofils und von LinkedIn enthalten. Die Website allein gibt es ab CHF 4'997.",
       sub: "Eine Website, die Besucher versteht und zur Anfrage führt.",
       body: "Eine unklare Website kostet täglich Anfragen. Wir bauen Websites, die erklären, was Sie lösen, und den nächsten Schritt klar machen. Google Unternehmensprofil, LinkedIn und Messung gehören als Fundament dazu. Die Gratis Website-Analyse zeigt den Start.",
       forWho:
@@ -114,11 +115,12 @@
       ],
     },
     {
-      top: 2875,
-      h: 503,
+      top: 2851,
+      h: 527,
       bg: "#ffffff",
       glow: { left: 231, top: 95, color: PINK_GLOW },
       title: "Säule 4 · Aktive Ansprache · ab CHF 1'490 pro Monat",
+      note: "Einrichtung CHF 497 einmalig.",
       sub: "Passende Kunden direkt ansprechen.",
       body: "Sobald Website und Inhalte tragen, gehen wir auf passende Kunden zu, per LinkedIn oder E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Jede Ansprache wird auf Zielkunde, Branche und Situation abgestimmt und vor dem Versand freigegeben. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe. Den zweiten Kanal gibt es zum Festpreis in der Offerte.",
       forWho:

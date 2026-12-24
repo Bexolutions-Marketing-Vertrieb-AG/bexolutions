@@ -89,7 +89,7 @@ test.describe("Leistungen desktop", () => {
     for (const [n, note, price] of [
       [
         1,
-        "Im Fundament sind die Einrichtung des Google Unternehmensprofils und von LinkedIn enthalten. Die Website allein gibt es ab CHF 4'997.",
+        "Im Fundament ist die Einrichtung des Google Unternehmensprofils und von LinkedIn enthalten. Die Website allein gibt es ab CHF 4'997.",
         "CHF 4'997",
       ],
       [
@@ -103,6 +103,9 @@ test.describe("Leistungen desktop", () => {
     }
 
     const outreach = pillar(4)
+    await expect(
+      outreach.getByText("Einrichtung CHF 497 einmalig.", { exact: true }),
+    ).toBeVisible()
     await expect(outreach).toContainText("per LinkedIn oder E-Mail")
     await expect(outreach).toContainText(
       "Den zweiten Kanal gibt es zum Festpreis in der Offerte.",
@@ -119,6 +122,11 @@ test.describe("Leistungen desktop", () => {
         expect(box!.y + box!.height, `pillar ${n}`).toBeLessThan(next!.y - 10)
       }
     }
+    const lastText = await outreach.locator("p").last().boundingBox()
+    const section = await outreach.boundingBox()
+    expect(lastText!.y + lastText!.height).toBeLessThan(
+      section!.y + section!.height - 10,
+    )
   })
 
   test("shows the case study figures with their source", async ({ page }) => {

@@ -18,7 +18,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     { id: "was-ist-geo", label: "Was ist GEO?" },
@@ -252,7 +252,7 @@ export default {
     {
       type: "callout",
       variant: "navy",
-      body: "«Wir beobachten bei Klienten, die konsequent auf LinkedIn publizieren und gleichzeitig ihr GBP aktuell halten, eine deutlich höhere Präsenz in KI-Antworten als bei Unternehmen mit perfekter Website, aber geringer externer Sichtbarkeit. KI lernt aus dem Web — und das Web ist grösser als Ihre eigene Domain.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Wir beobachten bei Klienten, die konsequent auf LinkedIn publizieren und gleichzeitig ihr GBP aktuell halten, eine deutlich höhere Präsenz in KI-Antworten als bei Unternehmen mit perfekter Website, aber geringer externer Sichtbarkeit. KI lernt aus dem Web — und das Web ist grösser als Ihre eigene Domain.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

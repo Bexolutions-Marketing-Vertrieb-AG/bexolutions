@@ -26,7 +26,7 @@ test.describe("Leistungen desktop", () => {
       "Fixe Rate",
       "1'704",
       "CHF 790",
-      "Orbitype-Lizenz",
+      "Lizenz",
       "Sichtbarkeitsanalyse",
       "Termin vereinbaren",
     ]) {

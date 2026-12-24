@@ -146,7 +146,7 @@
   const darkCards = [
     {
       title: "Preise im Voraus,\nkeine Überraschungen",
-      body: "Sie kennen den Preis vor dem Start. Der genaue Preis hängt von Ausgangslage, Umfang und Markt ab. Benötigte Lizenzen werden vor dem Start ausgewiesen. Kein Stundenhonorar.",
+      body: "Sie kennen den Preis vor dem Start. Der genaue Preis hängt von Ausgangslage, Umfang und Markt ab. Kein Stundenhonorar.",
       left: 131,
     },
     {

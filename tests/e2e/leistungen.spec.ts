@@ -16,7 +16,7 @@ test.describe("Leistungen desktop", () => {
       desktop.getByRole("heading", { level: 2, name: /^Säule \d/ }),
     ).toHaveText([
       "Säule 1 · Fundament · ab CHF 5'490 einmalig",
-      "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
+      "Säule 2 · Sichtbarkeit · ab CHF 1'890 pro Monat",
       "Säule 3 · Botschaft und Beweis · ab CHF 2'990 einmalig",
       "Säule 4 · Aktive Ansprache · ab CHF 1'490 pro Monat",
     ])
@@ -25,8 +25,6 @@ test.describe("Leistungen desktop", () => {
       "Säule 5",
       "Fixe Rate",
       "1'704",
-      "CHF 4'997",
-      "CHF 1'890",
       "CHF 790",
       "Orbitype-Lizenz",
       "Sichtbarkeitsanalyse",
@@ -57,16 +55,15 @@ test.describe("Leistungen desktop", () => {
 
     const visibility = pillar("Säule 2 · Sichtbarkeit")
     await expect(visibility.locator("li")).toHaveText([
-      /Laufend neue Artikel für Ihre Website/,
-      /Zu jedem Thema ein Google- und ein LinkedIn-Beitrag/,
+      /Laufend Artikel, Google- und LinkedIn-Beiträge/,
       /Inhalte, die auch KI-Assistenten gut verstehen/,
-      /Wöchentlicher Bericht per E-Mail/,
-      /Persönliche Besprechung einmal pro Monat/,
-      /Laufzeit mindestens 6 Monate/,
+      /Google-Profil überarbeitet und gepflegt/,
+      /Über 30 Einträge in Verzeichnissen und Karten/,
+      /Antworten auf Bewertungen und Vorlage für neue/,
+      /Report und persönliche Besprechung jeden Monat/,
+      /Laufzeit mindestens 12 Monate/,
     ])
-    await expect(visibility).toContainText(
-      "Google Unternehmensprofil, Verzeichnissen und Bewertungen ist separat buchbar",
-    )
+    await expect(visibility).not.toContainText("separat buchbar")
 
     const proof = pillar("Säule 3 · Botschaft und Beweis")
     await expect(proof.locator("li")).toHaveText([
@@ -78,6 +75,50 @@ test.describe("Leistungen desktop", () => {
     ])
     await expect(proof).not.toContainText("Newsletter")
     await expect(proof).not.toContainText("Keyword-Analyse")
+  })
+
+  test("keeps each pillar price apart from the smaller single offer", async ({
+    page,
+  }) => {
+    const desktop = page.locator(".bexo-canvas-wrap")
+    const pillar = (n: number) =>
+      desktop.locator("section").filter({
+        has: page.getByRole("heading", { level: 2, name: `Säule ${n} ·` }),
+      })
+
+    for (const [n, note, price] of [
+      [
+        1,
+        "Im Fundament sind die Einrichtung des Google Unternehmensprofils und von LinkedIn enthalten. Die Website allein gibt es ab CHF 4'997.",
+        "CHF 4'997",
+      ],
+      [
+        2,
+        "Die Säule Sichtbarkeit ist das vollständige System. SEO und GEO allein gibt es ab CHF 1'500 pro Monat.",
+        "CHF 1'500",
+      ],
+    ] as const) {
+      await expect(pillar(n).getByText(note, { exact: true })).toBeVisible()
+      await expect(desktop.getByText(price)).toHaveCount(1)
+    }
+
+    const outreach = pillar(4)
+    await expect(outreach).toContainText("per LinkedIn oder E-Mail")
+    await expect(outreach).toContainText(
+      "Den zweiten Kanal gibt es zum Festpreis in der Offerte.",
+    )
+
+    // The texts and the list of a pillar end above the next section.
+    for (const n of [1, 2, 3]) {
+      const next = await pillar(n + 1).boundingBox()
+      for (const part of [
+        pillar(n).locator("p").last(),
+        pillar(n).locator("ul").locator(".."),
+      ]) {
+        const box = await part.boundingBox()
+        expect(box!.y + box!.height, `pillar ${n}`).toBeLessThan(next!.y - 10)
+      }
+    }
   })
 
   test("shows the case study figures with their source", async ({ page }) => {

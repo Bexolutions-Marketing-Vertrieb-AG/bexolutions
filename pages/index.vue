@@ -274,7 +274,7 @@
     },
     {
       q: "Was kostet die Zusammenarbeit mit Bexolutions?",
-      a: "Der Einstieg ist die Gratis Website-Analyse. Danach arbeiten wir mit klaren Preisankern. Fundament ab CHF 5'490 einmalig. Sichtbarkeit ab CHF 1'500 pro Monat. Botschaft und Beweis ab CHF 2'990 einmalig. Aktive Ansprache ab CHF 1'490 pro Monat. Den genauen Preis kennen Sie vor dem Start.",
+      a: "Der Einstieg ist die Gratis Website-Analyse. Danach arbeiten wir mit klaren Preisankern. Fundament ab CHF 5'490 einmalig. Sichtbarkeit als vollständiges System ab CHF 1'890 pro Monat, SEO und GEO allein ab CHF 1'500 pro Monat. Botschaft und Beweis ab CHF 2'990 einmalig. Aktive Ansprache ab CHF 1'490 pro Monat. Den genauen Preis kennen Sie vor dem Start.",
     },
     {
       q: "Wie schnell sehe ich erste Resultate?",

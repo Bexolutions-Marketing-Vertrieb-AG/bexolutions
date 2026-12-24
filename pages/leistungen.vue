@@ -48,10 +48,11 @@
   const BLUE_GLOW = "rgba(189, 224, 254, 0.41)"
   const PINK_GLOW = "rgba(255, 238, 244, 0.41)"
 
-  // "From" prices (confirmed 23 Dec 2026): pillars 1 and 3 show the one-time
-  // package, pillars 2 and 4 the service prices in the Figma sitemap.
+  // "From" prices (confirmed 24 Dec 2026): every pillar shows its package price.
   // The lists of pillars 1 to 3 name only what the price list includes at the
-  // price shown (price list of 18 Dec 2026).
+  // price shown (price list of 18 Dec 2026). `note` keeps a pillar apart from
+  // the smaller single offer: the website alone, or SEO und GEO alone.
+  // Pillar 4 covers one channel; a second one is priced in the offer.
   const saeulen = [
     {
       top: 1302,
@@ -59,6 +60,7 @@
       bg: "#ffffff",
       glow: { left: 231, top: 95, color: PINK_GLOW },
       title: "Säule 1 · Fundament · ab CHF 5'490 einmalig",
+      note: "Im Fundament sind die Einrichtung des Google Unternehmensprofils und von LinkedIn enthalten. Die Website allein gibt es ab CHF 4'997.",
       sub: "Eine Website, die Besucher versteht und zur Anfrage führt.",
       body: "Eine unklare Website kostet täglich Anfragen. Wir bauen Websites, die erklären, was Sie lösen, und den nächsten Schritt klar machen. Google Unternehmensprofil, LinkedIn und Messung gehören als Fundament dazu. Die Gratis Website-Analyse zeigt den Start.",
       forWho:
@@ -77,18 +79,20 @@
       h: 603,
       bg: "#f8f8f8",
       glow: { left: 216, top: 40, color: BLUE_GLOW },
-      title: "Säule 2 · Sichtbarkeit · ab CHF 1'500 pro Monat",
-      sub: "Gefunden werden bei Google und in KI-Antworten.",
-      body: "Wer eine Lösung sucht, entscheidet oft in Sekunden. Wir veröffentlichen laufend Inhalte, die Fragen Ihrer Kunden klar beantworten, auf Ihrer Website, bei Google und auf LinkedIn. So kann Ihr Unternehmen bei Google und in KI-Antworten besser gefunden werden. Garantieren können wir Rankings und Erwähnungen nicht. Die Pflege von Google Unternehmensprofil, Verzeichnissen und Bewertungen ist separat buchbar.",
+      title: "Säule 2 · Sichtbarkeit · ab CHF 1'890 pro Monat",
+      note: "Die Säule Sichtbarkeit ist das vollständige System. SEO und GEO allein gibt es ab CHF 1'500 pro Monat.",
+      sub: "Gefunden werden bei Google, in Maps und in KI-Antworten.",
+      body: "Wer in Ihrer Region sucht, entscheidet oft in Sekunden. Wir veröffentlichen laufend Inhalte, pflegen Ihr Google Unternehmensprofil und Ihre Verzeichniseinträge und antworten auf Bewertungen. So kann Ihr Unternehmen bei Google, in Maps und in KI-Antworten besser gefunden werden. Garantieren können wir das nicht.",
       forWho:
-        "Für KMU, die über Google dauerhaft mehr passende Anfragen gewinnen wollen.",
+        "Für KMU mit regionaler Kundensuche, die mehr Anrufe, Anfragen und Laufkundschaft über Google gewinnen wollen.",
       bullets: [
-        "Laufend neue Artikel für Ihre Website",
-        "Zu jedem Thema ein Google- und ein LinkedIn-Beitrag",
+        "Laufend Artikel, Google- und LinkedIn-Beiträge",
         "Inhalte, die auch KI-Assistenten gut verstehen",
-        "Wöchentlicher Bericht per E-Mail",
-        "Persönliche Besprechung einmal pro Monat",
-        "Laufzeit mindestens 6 Monate",
+        "Google-Profil überarbeitet und gepflegt",
+        "Über 30 Einträge in Verzeichnissen und Karten",
+        "Antworten auf Bewertungen und Vorlage für neue",
+        "Report und persönliche Besprechung jeden Monat",
+        "Laufzeit mindestens 12 Monate",
       ],
     },
     {
@@ -116,13 +120,14 @@
       glow: { left: 231, top: 95, color: PINK_GLOW },
       title: "Säule 4 · Aktive Ansprache · ab CHF 1'490 pro Monat",
       sub: "Passende Kunden direkt ansprechen.",
-      body: "Sobald Website und Inhalte tragen, gehen wir auf passende Kunden zu, per LinkedIn und E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Jede Ansprache wird auf Zielkunde, Branche und Situation abgestimmt und vor dem Versand freigegeben. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe.",
+      body: "Sobald Website und Inhalte tragen, gehen wir auf passende Kunden zu, per LinkedIn oder E-Mail, mit nachvollziehbarer Herkunft der Kontakte. Jede Ansprache wird auf Zielkunde, Branche und Situation abgestimmt und vor dem Versand freigegeben. Umfang und Takt richten sich nach Markt, Zielgruppe und Aufgabe. Den zweiten Kanal gibt es zum Festpreis in der Offerte.",
       forWho:
         "Für Kunden, deren Fundament steht und die gezielt neue Gespräche gewinnen wollen.",
       bullets: [
         "Zielkunden und Ansprache gemeinsam festlegen",
-        "LinkedIn-Nachrichten mit Ihrer Freigabe",
-        "E-Mail nur an Kontakte mit klarer Herkunft",
+        "Ein Kanal, LinkedIn oder E-Mail",
+        "Nachrichten nur mit Ihrer Freigabe",
+        "Kontakte mit klarer Herkunft",
         "Termine mit passenden Interessenten als Ziel",
         "Report mit Antworten und Terminen",
       ],
@@ -415,8 +420,22 @@
           >
             {{ s.title }}
           </h2>
+          <p
+            v-if="s.note"
+            class="absolute text-[20px] font-normal leading-[28px] text-black"
+            style="left: 115px; top: 135px; width: 1282px"
+          >
+            {{ s.note }}
+          </p>
           <!-- left column -->
-          <div class="absolute" style="left: 115px; top: 159px; width: 624px">
+          <div
+            class="absolute"
+            :style="{
+              left: '115px',
+              top: s.note ? '183px' : '159px',
+              width: '624px',
+            }"
+          >
             <h3
               class="w-[600px] whitespace-pre-line text-[32px] font-semibold leading-[40px] text-[#0e2138]"
             >
@@ -438,7 +457,7 @@
             class="absolute rounded-[20px] border border-[#8b8b8b] p-[20px]"
             :style="{
               left: '809px',
-              top: '159px',
+              top: s.note ? '183px' : '159px',
               width: '506px',
               background: `radial-gradient(closest-side, ${PINK_GLOW} 0%, rgba(255, 238, 244, 0) 100%)`,
             }"

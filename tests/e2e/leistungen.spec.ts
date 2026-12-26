@@ -26,7 +26,6 @@ test.describe("Leistungen desktop", () => {
       "Fixe Rate",
       "1'704",
       "CHF 790",
-      "Lizenz",
       "Orbitype",
       "Sichtbarkeitsanalyse",
       "Termin vereinbaren",
@@ -202,12 +201,10 @@ test.describe("Leistungen desktop", () => {
   })
 })
 
-test("Leistungen names no licence or platform on desktop or mobile", async ({
-  page,
-}) => {
+test("Leistungen names no platform on desktop or mobile", async ({ page }) => {
   await page.goto("/leistungen")
   const text = await page.locator("body").textContent()
   expect(text).toContain("StoryBrand kombiniert mit KI-Technologie.")
+  expect(text).toContain("Benötigte Lizenzen werden vor dem Start ausgewiesen.")
   expect(text).not.toContain("Orbitype")
-  expect(text).not.toContain("Lizenz")
 })

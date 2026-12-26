@@ -27,6 +27,7 @@ test.describe("Leistungen desktop", () => {
       "1'704",
       "CHF 790",
       "Lizenz",
+      "Orbitype",
       "Sichtbarkeitsanalyse",
       "Termin vereinbaren",
     ]) {
@@ -47,7 +48,7 @@ test.describe("Leistungen desktop", () => {
     await expect(foundation.locator("li")).toHaveText([
       /Gratis Website-Analyse als Start/,
       /Website-Aufbau nach StoryBrand/,
-      /Schnelle Website mit Nuxt und Orbitype/,
+      /Schnelle Website mit Nuxt/,
       /Technik und Messung für Google eingerichtet/,
       /Kontaktwege, die zur Anfrage führen/,
       /Google- und LinkedIn-Profil eingerichtet/,
@@ -199,4 +200,14 @@ test.describe("Leistungen desktop", () => {
     }
     await expect(desktop.locator('a[href="#"]')).toHaveCount(0)
   })
+})
+
+test("Leistungen names no licence or platform on desktop or mobile", async ({
+  page,
+}) => {
+  await page.goto("/leistungen")
+  const text = await page.locator("body").textContent()
+  expect(text).toContain("StoryBrand kombiniert mit KI-Technologie.")
+  expect(text).not.toContain("Orbitype")
+  expect(text).not.toContain("Lizenz")
 })

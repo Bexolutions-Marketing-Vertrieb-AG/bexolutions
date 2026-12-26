@@ -69,7 +69,7 @@
       bullets: [
         "Gratis Website-Analyse als Start, mit klarer Reihenfolge",
         "Website-Aufbau nach StoryBrand",
-        "Schnelle Website mit Nuxt und Orbitype",
+        "Schnelle Website mit Nuxt",
         "Technik und Messung für Google eingerichtet",
         "Kontaktwege, die zur Anfrage führen",
         "Google- und LinkedIn-Profil eingerichtet",

@@ -18,8 +18,8 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    jobTitle: "CEO",
-    bio: "Balaram Furrer ist CEO der Bexolutions Marketing und Vertrieb AG in Hunzenschwil. Er begleitet Schweizer KMU dabei, Marketing und Vertrieb so aufzubauen, dass aus Sichtbarkeit planbar Kunden werden.",
+    jobTitle: "Geschäftsführer und Marketingexperte",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU dabei, Marketing und Vertrieb so aufzubauen, dass aus Sichtbarkeit planbar Kunden werden.",
   },
   toc: [
     {

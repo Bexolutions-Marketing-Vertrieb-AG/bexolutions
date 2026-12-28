@@ -91,10 +91,16 @@ test.describe("Homepage smoke", () => {
     const text = (await answer.textContent()) ?? ""
     expect(text.match(/CHF [\d']+/g)).toEqual([
       "CHF 5'490",
+      "CHF 1'890",
       "CHF 1'500",
       "CHF 2'990",
-      "CHF 790",
+      "CHF 1'490",
+      "CHF 497",
     ])
+    expect(text).toContain(
+      "Sichtbarkeit als vollständiges System ab CHF 1'890 pro Monat, SEO und GEO allein ab CHF 1'500 pro Monat.",
+    )
+    expect(text).not.toContain("Orbitype-Lizenz")
   })
 
   test("desktop home buttons lead to pages that exist", async ({

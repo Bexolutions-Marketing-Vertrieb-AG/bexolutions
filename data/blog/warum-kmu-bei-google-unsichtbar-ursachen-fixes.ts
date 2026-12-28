@@ -20,7 +20,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -368,7 +368,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Wenn ein KMU-Inhaber zu uns kommt und sagt ‹wir werden bei Google nicht gefunden›, dann ist in 8 von 10 Fällen eine Kombination aus drei Ursachen die Antwort: Die Seite lädt zu langsam auf dem Handy, die Inhalte beschreiben das Unternehmen statt die Kundenprobleme, und das Google Business Profile ist entweder nicht vorhanden oder nie gepflegt worden. Das sind drei Dinge, die man in einem Nachmittag starten kann — ohne Agentur, ohne Budget.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Wenn ein KMU-Inhaber zu uns kommt und sagt ‹wir werden bei Google nicht gefunden›, dann ist in 8 von 10 Fällen eine Kombination aus drei Ursachen die Antwort: Die Seite lädt zu langsam auf dem Handy, die Inhalte beschreiben das Unternehmen statt die Kundenprobleme, und das Google Business Profile ist entweder nicht vorhanden oder nie gepflegt worden. Das sind drei Dinge, die man in einem Nachmittag starten kann — ohne Agentur, ohne Budget.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

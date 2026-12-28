@@ -22,7 +22,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -384,7 +384,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Viele KMU-Inhaber haben die LinkedIn-Betreuung an jemanden delegiert, der die Firmenseite bespielt. Das fühlt sich wie Tun an — erzeugt aber kaum Wirkung. Was wirklich funktioniert, lässt sich nicht vollständig delegieren: die persönliche Stimme des Inhabers. Ein Post von Ihnen, mit Ihrer Meinung, aus Ihrer Erfahrung, erreicht Entscheider auf eine Art, die kein Firmenseiten-Post je erreichen wird.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Viele KMU-Inhaber haben die LinkedIn-Betreuung an jemanden delegiert, der die Firmenseite bespielt. Das fühlt sich wie Tun an — erzeugt aber kaum Wirkung. Was wirklich funktioniert, lässt sich nicht vollständig delegieren: die persönliche Stimme des Inhabers. Ein Post von Ihnen, mit Ihrer Meinung, aus Ihrer Erfahrung, erreicht Entscheider auf eine Art, die kein Firmenseiten-Post je erreichen wird.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

@@ -20,7 +20,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -605,7 +605,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Die Frage ist nie: ‘Haben wir genügend Themen?’ Die Frage ist: ‘Welche unserer Themen werden tatsächlich gesucht?’ Jede Treuhandkanzlei mit KMU-Mandanten hat 30+ rankbare Themen. Das Problem ist Priorisierung, nicht Ideenmangel. Und die Priorität liegt immer bei dem Thema, das der Mandant in dem Moment googelt, in dem er ein Problem hat — nicht dem Thema, das die Kanzlei intern für besonders wichtig hält.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Die Frage ist nie: ‘Haben wir genügend Themen?’ Die Frage ist: ‘Welche unserer Themen werden tatsächlich gesucht?’ Jede Treuhandkanzlei mit KMU-Mandanten hat 30+ rankbare Themen. Das Problem ist Priorisierung, nicht Ideenmangel. Und die Priorität liegt immer bei dem Thema, das der Mandant in dem Moment googelt, in dem er ein Problem hat — nicht dem Thema, das die Kanzlei intern für besonders wichtig hält.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

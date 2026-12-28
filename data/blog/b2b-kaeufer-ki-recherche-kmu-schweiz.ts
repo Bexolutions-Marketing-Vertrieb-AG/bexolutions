@@ -18,7 +18,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     { id: "die-zahl-und-ihre-quelle", label: "Die Zahl und ihre Quelle" },
@@ -216,7 +216,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Die Unternehmen, die von dieser Verschiebung profitieren, sind nicht die grössten — sie sind die sichtbarsten. Wer heute strukturiert in KI-Antworten investiert, baut einen Vorsprung auf, den Mitbewerber mit traditionellem Marketing kaum mehr aufholen können. Im B2B-Markt, wo die Shortlist oft vor dem ersten Anruf feststeht, ist das kein Luxus — es ist Pflicht.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Die Unternehmen, die von dieser Verschiebung profitieren, sind nicht die grössten — sie sind die sichtbarsten. Wer heute strukturiert in KI-Antworten investiert, baut einen Vorsprung auf, den Mitbewerber mit traditionellem Marketing kaum mehr aufholen können. Im B2B-Markt, wo die Shortlist oft vor dem ersten Anruf feststeht, ist das kein Luxus — es ist Pflicht.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

@@ -20,7 +20,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -402,7 +402,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«SEO ohne Budget ist nicht SEO für nichts — es ist SEO für Zeit. Und Zeit ist für viele Schweizer KMU tatsächlich die günstigere Ressource als CHF 1’500 Klickkosten pro Monat. Ein KMU-Inhaber, der 4–8 Stunden pro Monat konsequent in Inhalte und sein GBP investiert, hat nach 12 Monaten etwas, das ein reiner Ads-Nutzer nicht hat: organische Sichtbarkeit, die auch ohne laufendes Budget weiterläuft. Das ist kein Versprechen über Traffic-Zahlen — es ist ein struktureller Vorteil, der mit der Zeit wächst.» — Balaram Furrer, CEO Bexolutions",
+      body: "«SEO ohne Budget ist nicht SEO für nichts — es ist SEO für Zeit. Und Zeit ist für viele Schweizer KMU tatsächlich die günstigere Ressource als CHF 1’500 Klickkosten pro Monat. Ein KMU-Inhaber, der 4–8 Stunden pro Monat konsequent in Inhalte und sein GBP investiert, hat nach 12 Monaten etwas, das ein reiner Ads-Nutzer nicht hat: organische Sichtbarkeit, die auch ohne laufendes Budget weiterläuft. Das ist kein Versprechen über Traffic-Zahlen — es ist ein struktureller Vorteil, der mit der Zeit wächst.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

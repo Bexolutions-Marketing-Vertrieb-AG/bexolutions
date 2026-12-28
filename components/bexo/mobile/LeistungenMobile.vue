@@ -11,7 +11,7 @@
     {
       title: "Säule 1 · Digitale Präsenz & Website",
       sub: "Ihre Website als stärkste Verkaufsmaschine.",
-      body: "Wir bauen Websites, die verkaufen — Basis ist StoryBrand kombiniert mit KI-Technologie auf Orbitype-Basis.",
+      body: "Wir bauen Websites, die verkaufen — Basis ist StoryBrand kombiniert mit KI-Technologie.",
       bullets: [
         "Professionelles Webdesign nach StoryBrand-Methodik",
         "Mobiloptimierte, schnell ladende Umsetzung",

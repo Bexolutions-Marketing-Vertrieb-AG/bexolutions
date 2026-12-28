@@ -19,7 +19,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -499,7 +499,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Die meisten Schweizer KMU, die zu uns kommen, haben eine Website. Was sie nicht haben, ist eine SEO-Strategie. Der Unterschied: Eine Website ist ein Schaufenster. Eine SEO-Strategie entscheidet, ob dieses Schaufenster an einer Hauptstrasse steht oder in einer Seitengasse. Und in der Schweiz, wo nur 36 % der KMU überhaupt online sind, ist der Vorteil für jene, die jetzt starten, enorm.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Die meisten Schweizer KMU, die zu uns kommen, haben eine Website. Was sie nicht haben, ist eine SEO-Strategie. Der Unterschied: Eine Website ist ein Schaufenster. Eine SEO-Strategie entscheidet, ob dieses Schaufenster an einer Hauptstrasse steht oder in einer Seitengasse. Und in der Schweiz, wo nur 36 % der KMU überhaupt online sind, ist der Vorteil für jene, die jetzt starten, enorm.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

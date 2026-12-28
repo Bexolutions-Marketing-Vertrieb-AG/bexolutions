@@ -19,7 +19,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau.",
   },
   toc: [
     { id: "local-pack", label: "Warum das Local Pack so entscheidend ist" },
@@ -393,7 +393,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Local SEO in der Schweiz ist kein Kopierauftrag aus Deutschland. Wer «Coiffeur» statt «Friseur» schreibt, wer kantonale Feiertage pflegt, wer auf local.ch und Zefix präsent ist — der hat einen strukturellen Vorteil, den viele KMU noch nicht nutzen. Die Schweizer Suchlandschaft hat ihre eigenen Regeln. Wer sie kennt, kommt schneller ins Local Pack.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Local SEO in der Schweiz ist kein Kopierauftrag aus Deutschland. Wer «Coiffeur» statt «Friseur» schreibt, wer kantonale Feiertage pflegt, wer auf local.ch und Zefix präsent ist — der hat einen strukturellen Vorteil, den viele KMU noch nicht nutzen. Die Schweizer Suchlandschaft hat ihre eigenen Regeln. Wer sie kennt, kommt schneller ins Local Pack.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

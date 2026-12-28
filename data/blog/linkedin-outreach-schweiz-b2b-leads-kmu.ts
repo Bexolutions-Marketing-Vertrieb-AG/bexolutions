@@ -19,7 +19,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -441,7 +441,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Der Fehler, den die meisten beim LinkedIn-Outreach machen: Sie schreiben, wie sie verkaufen möchten — nicht, wie ihr Gegenüber angesprochen werden will. Ein Schweizer KMU-Inhaber erhält täglich mehrere Vernetzungsanfragen. Was ihn dazu bringt, Ja zu sagen, ist nicht das Angebot — es ist das Gefühl, dass jemand seinen Kontext verstanden hat. Das braucht 30 Sekunden Recherche. Und diese 30 Sekunden machen den Unterschied zwischen Ablehnung und Gespräch.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Der Fehler, den die meisten beim LinkedIn-Outreach machen: Sie schreiben, wie sie verkaufen möchten — nicht, wie ihr Gegenüber angesprochen werden will. Ein Schweizer KMU-Inhaber erhält täglich mehrere Vernetzungsanfragen. Was ihn dazu bringt, Ja zu sagen, ist nicht das Angebot — es ist das Gefühl, dass jemand seinen Kontext verstanden hat. Das braucht 30 Sekunden Recherche. Und diese 30 Sekunden machen den Unterschied zwischen Ablehnung und Gespräch.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

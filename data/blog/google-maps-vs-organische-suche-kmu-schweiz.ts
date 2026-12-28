@@ -20,7 +20,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er betreut über 100 KMU in der Deutschschweiz bei SEO, KI-Sichtbarkeit und digitalem Marketing.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er betreut über 100 KMU in der Deutschschweiz bei SEO, KI-Sichtbarkeit und digitalem Marketing.",
   },
   toc: [
     {
@@ -325,7 +325,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Die Frage ist nicht Google Maps oder organische Suche — die Frage ist: Was hat mehr Wirkung in den nächsten 60 Tagen? Für die meisten Schweizer KMU mit lokalem Kundenstamm ist die Antwort fast immer das Google Business Profile. Es ist kostenlos, es bringt die meisten Klicks bei lokalen Suchen, und 2026 ist es auch der Hauptdatenpunkt, aus dem KI-Systeme lokale Empfehlungen generieren. Wer dort investiert, gewinnt auf drei Fronten gleichzeitig.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Die Frage ist nicht Google Maps oder organische Suche — die Frage ist: Was hat mehr Wirkung in den nächsten 60 Tagen? Für die meisten Schweizer KMU mit lokalem Kundenstamm ist die Antwort fast immer das Google Business Profile. Es ist kostenlos, es bringt die meisten Klicks bei lokalen Suchen, und 2026 ist es auch der Hauptdatenpunkt, aus dem KI-Systeme lokale Empfehlungen generieren. Wer dort investiert, gewinnt auf drei Fronten gleichzeitig.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

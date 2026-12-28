@@ -20,7 +20,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -524,7 +524,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Der häufigste Fehler, den wir bei Schweizer KMU sehen: Sie optimieren auf die Begriffe, die sie selbst benutzen — nicht auf die, die ihre Kunden tippen. Ein Treuhandbüro schreibt «Steueroptimierung» auf der Website, aber ihre Kunden googeln «Steuern sparen Aargau KMU». Ein Coiffeur schreibt «Haarpflege», aber seine Kunden suchen «Coiffeur Aarau». Keyword-Recherche ist im Kern Empathie: Denken wie Ihre Kunden, nicht wie Ihr Berufsstand.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Der häufigste Fehler, den wir bei Schweizer KMU sehen: Sie optimieren auf die Begriffe, die sie selbst benutzen — nicht auf die, die ihre Kunden tippen. Ein Treuhandbüro schreibt «Steueroptimierung» auf der Website, aber ihre Kunden googeln «Steuern sparen Aargau KMU». Ein Coiffeur schreibt «Haarpflege», aber seine Kunden suchen «Coiffeur Aarau». Keyword-Recherche ist im Kern Empathie: Denken wie Ihre Kunden, nicht wie Ihr Berufsstand.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 

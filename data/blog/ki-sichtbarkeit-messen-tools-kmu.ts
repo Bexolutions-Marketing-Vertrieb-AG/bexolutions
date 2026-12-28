@@ -18,7 +18,7 @@ export default {
   },
   author: {
     name: "Balaram Furrer",
-    bio: "Balaram Furrer ist CEO von Bexolutions Marketing und Vertrieb AG. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
+    bio: "Balaram Furrer ist Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau. Er begleitet Schweizer KMU bei der digitalen Sichtbarkeit im Zeitalter der KI-Suche.",
   },
   toc: [
     {
@@ -365,7 +365,7 @@ export default {
       type: "callout",
       variant: "navy",
       title: "Erkenntnis aus der Praxis",
-      body: "«Die meisten KMU, die zu uns kommen, haben noch nie systematisch geprüft, ob sie in KI-Antworten erscheinen. Der manuelle Test dauert 15 Minuten und ist oft der Moment, der alles verändert — weil die Antwort in 80 % der Fälle lautet: Ich bin nicht sichtbar, aber mein Mitbewerber schon.» — Balaram Furrer, CEO Bexolutions",
+      body: "«Die meisten KMU, die zu uns kommen, haben noch nie systematisch geprüft, ob sie in KI-Antworten erscheinen. Der manuelle Test dauert 15 Minuten und ist oft der Moment, der alles verändert — weil die Antwort in 80 % der Fälle lautet: Ich bin nicht sichtbar, aber mein Mitbewerber schon.» — Balaram Furrer, Geschäftsführer und Marketingexperte von Bexolutions Marketing & Vertrieb AG sowie BNI Partner Direktor Aufbau",
     },
     { type: "divider" },
 
